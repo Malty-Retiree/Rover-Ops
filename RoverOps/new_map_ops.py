@@ -151,7 +151,7 @@ def start_new_map(root, container, run, docker, ros_base, snapshot, start_mappin
             raise RuntimeError('Fresh session did not return a verified database and DISARMED state')
         result = {**saved, **verified, 'test_mapping': test_mode, 'message': ('Test map' if test_mode else 'Fresh map') + ' started; motors DISARMED. ' +
                   ('Previous-map backup skipped; existing files retained. ' if test_mode else 'Previous map saved and verified. ' if saved else 'No previous mapping database was found. ') +
-                  'Wait for healthy sensors, then choose Explore.'}
+                  'Verify healthy sensors and center the sticks. Connect the controller, confirm the floor is clear, then explicitly arm manual drive.'}
         return result
     except Exception as error:
         location = ' Previous verified map: ' + saved['database'] if saved.get('integrity') == 'ok' else ''

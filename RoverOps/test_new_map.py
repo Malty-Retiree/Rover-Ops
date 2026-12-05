@@ -106,6 +106,8 @@ class NewMap(unittest.TestCase):
         self.assertEqual(order,['disarm','save','close','inspect','container-stop','start','verify'])
         self.assertEqual(result['database'],saved['database'])
         self.assertTrue(result['new_map_ready'])
+        self.assertIn('explicitly arm manual drive',result['message'])
+        self.assertNotIn('Explore',result['message'])
         self.assertEqual(result['guard'],'DISARMED')
 
     def test_stopped_rotation_saves_before_launch(self):

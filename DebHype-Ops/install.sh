@@ -5,7 +5,6 @@ set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 DEST=${ROVER_OPS_INSTALL_DIR:-"$HOME/.local/share/rover-ops"}
-VENV="$DEST/.venv"
 COMMUNICATIONS=""
 DEVELOPER=0
 START_SERVICE=1
@@ -64,8 +63,20 @@ if [ "$ASSUME_YES" -eq 0 ] && [ -t 0 ] && [ "$DEVELOPER" -eq 0 ]; then
   if ask "Include controller and audio inspection tools? [y/N]" 1; then DEVELOPER=1; fi
 fi
 
+# Resolve relative destinations in the caller's directory. Unit directives
+# are line-oriented, including when a symlink resolves to the actual target.
+DEST=$(python3 - "$DEST" <<'PYTHON'
+import sys
+from pathlib import Path
+dest = str(Path(sys.argv[1]).resolve())
+if any(ord(ch) < 32 or ord(ch) == 127 for ch in dest):
+    sys.exit("Install directory contains a control character")
+print(dest)
+PYTHON
+)
 echo "Installing Rover Ops into $DEST"
 mkdir -p "$DEST"
+VENV="$DEST/.venv"
 
 # Core station: dashboard, guarded manual link, configuration, and read-only
 # readiness checks. Communications and developer tools are added below.
@@ -101,13 +112,29 @@ if [ "$COMMUNICATIONS" -eq 1 ]; then
   fi
 fi
 
-PY_FILES="server.py settings.py joystick_service.py manual_link.py ggwave_store.py audio_service.py preflight.py"
+PY_FILES="cli.py rover_control.py server.py settings.py joystick_service.py manual_link.py ggwave_store.py audio_service.py preflight.py"
 if [ "$DEVELOPER" -eq 1 ]; then PY_FILES="$PY_FILES audio_probe.py controller_profile.py joystick_inspect.py"; fi
-"$VENV/bin/python" -m py_compile $PY_FILES
+(cd "$DEST" && "$VENV/bin/python" -m py_compile $PY_FILES)
 
 mkdir -p "$HOME/.config/systemd/user" "$HOME/.local/bin"
-install -m 0644 "$DEST/rover-ops.service" "$HOME/.config/systemd/user/rover-ops.service"
-printf '%s\n' '#!/bin/sh' 'exec "$HOME/.local/share/rover-ops/.venv/bin/python" "$HOME/.local/share/rover-ops/cli.py" "$@"' > "$HOME/.local/bin/rover-ops"
+python3 - "$DEST" <<'PY'
+import shlex
+import sys
+from pathlib import Path
+
+dest = Path(sys.argv[1])
+home = Path.home()
+# WorkingDirectory takes a single path. Escape specifiers and keep any
+# trailing spaces inside the path by ending it with a slash and dot.
+unit = (dest / "rover-ops.service").read_text()
+service = home / ".config/systemd/user/rover-ops.service"
+working_dir = "WorkingDirectory=" + str(dest).replace("%", "%%") + "/."
+unit = unit.replace("WorkingDirectory=%h/.local/share/rover-ops", working_dir)
+service.write_text(unit)
+launcher = home / ".local/bin/rover-ops"
+args = [str(dest / ".venv/bin/python"), str(dest / "cli.py")]
+launcher.write_text('#!/bin/sh\nexec ' + ' '.join(map(shlex.quote, args)) + ' "$@"\n')
+PY
 chmod 0700 "$HOME/.local/bin/rover-ops"
 printf 'version=%s\ncommunications=%s\ndeveloper_tools=%s\n' "$(cat "$DEST/VERSION")" "$COMMUNICATIONS_STATUS" "$DEVELOPER" > "$DEST/install-manifest"
 chmod 0600 "$DEST/install-manifest"

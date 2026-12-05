@@ -134,7 +134,41 @@ def stop_factory_app():
         except ProcessLookupError: continue
         os.kill(pid,signal.SIGKILL)
 
+def wait_for_mapping_container():
+    deadline = time.monotonic() + 15
+    first_running = None
+    started_at = None
+    initial = True
+    while time.monotonic() < deadline:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        result = run(['sudo', '-n', 'docker', 'inspect', '--format', '{{json .State}}', CONTAINER],
+                     timeout=remaining)
+        state = json.loads(result.stdout)
+        status = state['Status']
+        now = time.monotonic()
+        if now >= deadline:
+            break
+        if status == 'running' and state['Running'] is True and state['StartedAt']:
+            if first_running is None:
+                first_running, started_at = now, state['StartedAt']
+            elif state['StartedAt'] != started_at:
+                raise RuntimeError('ROS container restarted during readiness check')
+            elif now - first_running >= 3:
+                return
+        elif initial and status in {'created', 'exited'}:
+            run(['sudo', '-n', 'docker', 'start', CONTAINER], timeout=deadline - now)
+        elif first_running is not None or status != 'created':
+            raise RuntimeError(f"ROS container {status} during startup "
+                               f"(exit={state.get('ExitCode')}, OOMKilled={state.get('OOMKilled')})")
+        initial = False
+        time.sleep(min(0.25, max(0, deadline - time.monotonic())))
+    raise RuntimeError('Timed out waiting for three seconds of stable ROS container readiness')
+
+
 def start_mapping(launch_path=None):
+    manual_session = launch_path is not None
     launch_path = launch_path or ROOT/'rover_mapping.launch.py'
     required=['rover_mapping.launch.py','rover_bringup.launch.py','rover_sensor_guard.py','rover_manual.py','rover_manual_relay.py','rover_manual_connect.py','rover_preview.py','rover_navigation_feedback.py','rover_oak.yaml','rover_fastdds.xml']
     for f in required:
@@ -142,26 +176,18 @@ def start_mapping(launch_path=None):
     # The operator confirms the lead is clear in the app. Remove only the manual charging hold.
     if (ROOT/'rover_charging.lock').exists(): raise RuntimeError('Charging hold active. Confirm supply disconnected in the app first.')
     stop_factory_app()
-    running = run(['sudo','-n','docker','inspect','--format','{{.State.Running}}',CONTAINER],check=False)
-    if running.returncode:
-        raise RuntimeError('Cannot determine ROS container state')
-    if running.stdout.strip() != 'true':
-        run(['sudo','-n','docker','start',CONTAINER])
-    # Docker reports the start request before the interactive ROS base process
-    # has finished its entrypoint.  Do not race a detached launch into it.
-    for _ in range(20):
-        state = run(['sudo','-n','docker','inspect','--format','{{.State.Running}}',CONTAINER],check=False)
-        if state.returncode == 0 and state.stdout.strip() == 'true':
-            break
-        time.sleep(.25)
-    else:
-        raise RuntimeError('ROS container did not stay running after start')
-    time.sleep(1)
-    run(['sudo','-n','docker','exec','-d',CONTAINER,'bash','-lc',
-         'source /opt/ros/humble/setup.bash; source /home/ws/ugv_ws/install/setup.bash; '
-         'export UGV_MODEL=ugv_rover LDLIDAR_MODEL=ld19; '
-         'exec ros2 launch '+str(launch_path)+' use_rviz:=false '
-         '>> /home/ws/ugv_ws/rover-ops-mapping.log 2>&1'])
+    wait_for_mapping_container()
+    try:
+        run(['sudo','-n','docker','exec','-d',CONTAINER,'bash','-lc',
+             'source /opt/ros/humble/setup.bash; source /home/ws/ugv_ws/install/setup.bash; '
+             'export UGV_MODEL=ugv_rover LDLIDAR_MODEL=ld19; '
+             'exec ros2 launch '+str(launch_path)+' use_rviz:=false '
+             '>> /home/ws/ugv_ws/rover-ops-mapping.log 2>&1'])
+    except (RuntimeError, subprocess.TimeoutExpired, OSError) as error:
+        raise RuntimeError('Mapping launch unconfirmed. Inspect the session before retrying. '
+                           + str(error)) from error
+    if manual_session:
+        return {'message': 'Mapping launch requested. Waiting for DISARMED confirmation.'}
     # Explorer waits for the map; immediately pause it. Guard starts disarmed regardless.
     run(['sudo','-n','docker','exec','-d',CONTAINER,'bash','-lc',
          'source /opt/ros/humble/setup.bash; source /home/ws/ugv_ws/install/setup.bash; '
