@@ -102,7 +102,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('use_rviz', default_value='false'),
         LogInfo(msg=f'Database for this run: {database}'),
-        LogInfo(msg='Browser map: http://100.118.151.26:5100 ; websocket port 5001'),
+        LogInfo(msg='Browser map: configure the rover hostname or address; websocket port 5001'),
         LogInfo(msg='Exploration is NOT started. No navigation goals are sent by this launcher.'),
         IncludeLaunchDescription(PythonLaunchDescriptionSource(str(workspace / 'rover_bringup.launch.py')),
             launch_arguments={'use_rviz':'false'}.items()),

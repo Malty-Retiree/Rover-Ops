@@ -1,0 +1,22 @@
+# Compatibility and current scope
+
+## Validated project configuration
+
+- Waveshare UGV Rover Pi ROS 2 platform using the vendor ROS 2 Humble environment.
+- A rover-side `ws` account with an operator-approved SSH key and a pinned host key.
+- RTAB-Map, OAK camera, LiDAR, odometry, and the supplied guarded ROS mapping resources.
+- Debian 12 Linux operations station with a browser, Python 3.9+, systemd user service support, and a Bluetooth or USB controller.
+- DualSense-class wireless controller mapping: Options = Ready, Cross/X = Stop, left stick = travel, right stick = yaw. The previously tested Saitek profile remains diagnostic-only.
+- macOS 14+ Apple Silicon for the native Rover Ops app and local map-review workflow.
+
+## Deliberate limitations
+
+- The first factory AP-to-network transition remains a vendor setup task. Rover Ops remembers the resulting address and turns it into a repeatable station workflow.
+- A fresh installation needs rover-side SSH authorization and a reviewed mapping deployment; this repository does not bypass the rover's access control.
+- Manual mapping is the current priority. Autonomous Explore is excluded from that path.
+- Camera lights are requested values; physical brightness is not measured. Pan/tilt stays locked while ROS mapping is active to protect camera alignment.
+- Live compatibility must be verified on each new rover before a floor drive. The readiness check is read-only and is not a motion commissioning test.
+
+## Recommended operating network
+
+Use a stable address: a DHCP reservation, a local DNS name, or a Tailscale address. Enter that address in Rover Ops once. The station remains local-only by default; it does not expose the dashboard through a public URL.

@@ -11,8 +11,10 @@ import time
 import unicodedata
 import urllib.error
 import urllib.request
+from settings import load_config, ssh_options, target
 BASE='http://127.0.0.1:9475'
 ROOT=Path(__file__).resolve().parent
+CONFIG=load_config(ROOT)
 
 
 def safe(text):
@@ -149,9 +151,7 @@ def robot(action,speed=0.5):
     if action not in ('status','stop','save','prepare','new_map','explore','control','clear_hold'):raise ValueError('Unknown robot operation')
     payload={'forward_mps':speed} if action=='new_map' else {}
     encoded=base64.b64encode(json.dumps(payload).encode()).decode()
-    args=['ssh','-T','-i',str(Path.home()/'.ssh/id_ed25519_rover_ops'),'-o','IdentitiesOnly=yes','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes',
-          '-o','UserKnownHostsFile='+str(Path.home()/'.ssh/rover_ops_known_hosts'),'-o','ConnectTimeout=6','-o','ServerAliveInterval=5','-o','ServerAliveCountMax=2',
-          'ws@100.118.151.26','python3 - '+action+' '+encoded]
+    args=['ssh','-T','-i',CONFIG['ssh_key_path'],*ssh_options(CONFIG),target(CONFIG),'python3 - '+action+' '+encoded]
     p=subprocess.run(args,input=(ROOT/'rover_control.py').read_text(),text=True,capture_output=True,timeout=660)
     try:result=json.loads(p.stdout)
     except ValueError:raise RuntimeError('Robot operation result unconfirmed; inspect rover status before retrying')

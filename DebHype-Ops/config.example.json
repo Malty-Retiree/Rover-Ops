@@ -1,0 +1,9 @@
+{
+  "rover_host": "rover.local",
+  "rover_user": "ws",
+  "ssh_key_path": "~/.ssh/id_ed25519_rover_ops",
+  "known_hosts_path": "~/.ssh/rover_ops_known_hosts",
+  "factory_camera_port": 5000,
+  "capture_device": "default",
+  "playback_device": "default"
+}

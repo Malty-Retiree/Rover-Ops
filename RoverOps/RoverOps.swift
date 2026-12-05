@@ -88,7 +88,7 @@ struct Grid {
 }
 
 @MainActor final class Rover: ObservableObject {
-    @Published var host=UserDefaults.standard.string(forKey:"roverHost") ?? "100.118.151.26"
+    @Published var host=UserDefaults.standard.string(forKey:"roverHost") ?? "rover.local"
     @Published var user=UserDefaults.standard.string(forKey:"roverUser") ?? "ws"
     @Published var evidence=MissionEvidence()
     @Published var journal=MissionJournal(url:nil)

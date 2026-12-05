@@ -1,12 +1,14 @@
 # DebHype Rover Ops — Human Handoff
 
-## Current live state (end of session)
+## Baseline and live-state rule
 
-- Rover is in ROS mapping mode, **RTAB-Map is running**, and the sensor guard reports `DISARMED`.
-- No Explorer/autonomous operation was requested.
-- Manual limit for the current session is `0.10 m/s`.
-- The previous map was saved and verified before restart. Latest verified copy: `/home/ws/ugv_ws/rtabmap-ops_20261204_131119_6cc592f39ef34b9192560bf33415bdca_saved_20261204_213329_8824c1fab3064ad48717235d2e47b7f0.db` (plus `.pgm`/`.yaml`).
-- DebHype service runs at `http://127.0.0.1:9475/`. It is local-only.
+- This document describes the **0.10.0** operator workflow, not a claim about
+  the rover's current power or ROS state. Verify the dashboard and physical
+  rover before every session.
+- No map, recording, password, private key, or rover address is part of the
+  product baseline. Run artifacts stay on the operator's station.
+- The DebHype service is local-only at `http://127.0.0.1:9475/`.
+- No autonomous Explore operation is part of the manual-mapping workflow.
 
 ## Operator workflow
 
@@ -31,14 +33,20 @@ R2 is intentionally unused for mapping drive. Continuous proportional stick driv
 
 Local source: `/Users/andrewr.tucker/Documents/ChatGPT/ROS`.
 
-Deploy DebHype after changes:
+For a fresh Debian station, install locally:
 
 ```sh
-cd /Users/andrewr.tucker/Documents/ChatGPT/ROS/DebHype-Ops
+sh DebHype-Ops/install.sh
+```
+
+For a provisioned station, deploy after changes with an explicit target:
+
+```sh
+cd Rover-Ops/DebHype-Ops
 python3 build_control.py
 python3 -m unittest discover -s . -p 'test_*.py'
-python3 deploy.py
-ssh winhype@100.126.170.84 'systemctl --user restart rover-ops'
+python3 deploy.py --station winhype@station.local
+ssh winhype@station.local 'systemctl --user restart rover-ops'
 ```
 
 `deploy.py` creates timestamped backups at `~/.local/share/rover-ops/backups/` on DebHype. The service must be restarted after deployment; a successful file install alone does not reload its Python process.

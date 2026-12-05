@@ -194,7 +194,7 @@ def main():
     import os
     os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--bind',default='100.118.151.26');parser.add_argument('--port',type=int,default=9474)
+    parser.add_argument('--bind',default='127.0.0.1');parser.add_argument('--port',type=int,default=9474)
     parser.add_argument('--state-dir',type=Path,default=Path.home()/'.local/state/rover-ggwave')
     parser.add_argument('--socket',type=Path,default=Path('/run/rover-ggwave/control.sock'))
     parser.add_argument('--spool-dir',type=Path,default=Path('/home/ws/ugv_rpi/sounds/others'))

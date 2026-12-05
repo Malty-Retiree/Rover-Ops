@@ -1,8 +1,9 @@
-import base64,json,shlex,subprocess
+import argparse,base64,json,os,shlex,subprocess
 from pathlib import Path
 r=Path(__file__).resolve().parent
-names=['cli.py','server.py','joystick_service.py','manual_link.py','audio_service.py','ggwave_store.py','rover_control.py','index.html','app.js','style.css','config.json','rover-ops.service']
-files={n:base64.b64encode((r/n).read_bytes()).decode() for n in names}
+names=['cli.py','server.py','joystick_service.py','manual_link.py','audio_service.py','ggwave_store.py','rover_control.py','settings.py','index.html','app.js','style.css','config.json','rover-ops.service']
+names.append('VERSION')
+files={n:base64.b64encode((r/n).read_bytes()).decode() for n in names if (r/n).is_file()}
 script=r"""
 import base64,datetime,json,os,shutil,subprocess,sys
 from pathlib import Path
@@ -34,4 +35,9 @@ subprocess.run(['systemctl','--user','daemon-reload'],check=True)
 subprocess.run(['systemctl','--user','enable','--now','rover-ops'],check=True)
 print(json.dumps({'installed':str(r),'backup':str(backup),'console':'http://127.0.0.1:9475/','autostart':'desktop login','launcher':str(Path.home()/'Desktop/Rover Ops.desktop')}))
 """
-subprocess.run(['ssh','-o','BatchMode=yes','winhype@100.126.170.84','python3 -c '+shlex.quote(script)],input=json.dumps(files),text=True,check=True)
+parser=argparse.ArgumentParser(description='Deploy Rover Ops to an already provisioned Linux station.')
+parser.add_argument('--station',default=os.environ.get('ROVER_OPS_STATION'),help='SSH target such as winhype@station.local (required)')
+args=parser.parse_args()
+if not args.station:
+    parser.error('provide --station or set ROVER_OPS_STATION; no station is assumed')
+subprocess.run(['ssh','-o','BatchMode=yes',args.station,'python3 -c '+shlex.quote(script)],input=json.dumps(files),text=True,check=True)

@@ -11,11 +11,13 @@ import subprocess
 import tempfile
 import threading
 import time
+from settings import load_config, ssh_options, target
 
 
 class ManualLink:
     def __init__(self, stop, joystick):
         self.stop, self.joystick = stop, joystick
+        self.config = load_config()
         self.lock = threading.RLock()
         self.wanted = False
         self.process = None
@@ -34,6 +36,13 @@ class ManualLink:
                 report.update(connected=False,guard_mode='UNCONFIRMED',manual_armed=None,
                               reason='Rover acknowledgement stale; manual lease expires on rover')
             return {**report, 'ack_age_seconds': age if self.updated else None}
+
+    def reconfigure(self, config):
+        """Accept a new station destination only while no rover lease exists."""
+        with self.lock:
+            if self.wanted or self.process is not None:
+                raise ValueError('Disconnect the controller before changing rover connection settings')
+            self.config = dict(config)
 
     def publish(self, report, generation):
         with self.lock:
@@ -99,11 +108,9 @@ class ManualLink:
                 self.stop.wait(.1);continue
             process=None
             try:
-                key=Path.home()/'.ssh/id_ed25519_rover_ops'
-                command=['ssh','-T','-i',str(key),'-o','IdentitiesOnly=yes','-o','BatchMode=yes',
-                         '-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path.home()/'.ssh/rover_ops_known_hosts'),
+                command=['ssh','-T','-i',self.config['ssh_key_path'],*ssh_options(self.config),
                          '-o','ConnectTimeout=4','-o','ServerAliveInterval=1','-o','ServerAliveCountMax=1',
-                         'ws@100.118.151.26','python3 /home/ws/ugv_ws/rover_manual_connect.py']
+                         target(self.config),'python3 /home/ws/ugv_ws/rover_manual_connect.py']
                 with tempfile.TemporaryFile() as errors:
                     process=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=errors,bufsize=0)
                     with self.lock:self.process=process

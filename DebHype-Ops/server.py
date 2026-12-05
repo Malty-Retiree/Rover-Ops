@@ -5,21 +5,23 @@ from pathlib import Path
 from audio_service import AudioService
 from joystick_service import JoystickService
 from manual_link import ManualLink
+from settings import camera_url, load_config, save_connection, ssh_options, target
 ROOT=Path(__file__).resolve().parent
+PRODUCT_VERSION=(ROOT/'VERSION').read_text().strip() if (ROOT/'VERSION').is_file() else '0.10.0'
 os.umask(0o077)
 DATA=Path.home()/'.local/state/rover-ops';DATA.mkdir(parents=True,exist_ok=True)
 SPOOL=DATA/'sounds';SPOOL.mkdir(exist_ok=True)
 STOP=threading.Event();TOKEN=secrets.token_urlsafe(32)
 joystick=JoystickService(STOP)
 manual=ManualLink(STOP,joystick)
-config=json.loads((ROOT/'config.json').read_text())
+config=load_config(ROOT)
 audio=AudioService(DATA,SPOOL,STOP,capture_device=config['capture_device'],playback_device=config['playback_device'],factory_url=None)
 stock={'updated_at':0};stock_socket=None
 lock=threading.RLock();rover={'connected':False,'error':'Connecting to rover','checked_at':0};sending=False
 
 def ssh(action,payload=None):
     encoded=base64.b64encode(json.dumps(payload or {}).encode()).decode()
-    command=['ssh','-T','-i',str(Path.home()/'.ssh/id_ed25519_rover_ops'),'-o','IdentitiesOnly=yes','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path.home()/'.ssh/rover_ops_known_hosts'),'-o','ConnectTimeout=6','-o','ServerAliveInterval=5','-o','ServerAliveCountMax=2','ws@100.118.151.26','python3 - '+action+' '+encoded]
+    command=['ssh','-T','-i',config['ssh_key_path'],*ssh_options(config),target(config),'python3 - '+action+' '+encoded]
     p=subprocess.run(command,input=(ROOT/'rover_control.py').read_text(),text=True,capture_output=True,timeout=20)
     if p.returncode:raise RuntimeError('Rover connection failed; check message history before retrying a send')
     result=json.loads(p.stdout)
@@ -41,7 +43,7 @@ def stock_reader():
     import websocket
     while not STOP.is_set():
         try:
-            stock_socket=websocket.create_connection('ws://100.118.151.26:5000/socket.io/?EIO=4&transport=websocket',timeout=8,suppress_origin=True)
+            stock_socket=websocket.create_connection('ws://'+config['rover_host']+':'+str(config['factory_camera_port'])+'/socket.io/?EIO=4&transport=websocket',timeout=8,suppress_origin=True)
             while not STOP.is_set():
                 packet=stock_socket.recv()
                 if not packet:break
@@ -73,7 +75,7 @@ def status():
     for p in Path('/sys/class/input').glob('js*/device/name'):
         try:devices.append(p.read_text().strip())
         except OSError:pass
-    return {'station':audio.snapshot(),'rover':r,'joysticks':devices,'joystick':joystick_status(),'manual':manual.snapshot(),'stock':stock if time.time()-stock.get('updated_at',0)<15 else {},'csrf_token':TOKEN,'station_name':'DebHype','updated_at':time.time()}
+    return {'station':audio.snapshot(),'rover':r,'joysticks':devices,'joystick':joystick_status(),'manual':manual.snapshot(),'stock':stock if time.time()-stock.get('updated_at',0)<15 else {},'csrf_token':TOKEN,'station_name':'DebHype','product_version':PRODUCT_VERSION,'station_connection':{'rover_host':config['rover_host'],'rover_user':config['rover_user']},'camera_url':camera_url(config),'updated_at':time.time()}
 
 class Handler(BaseHTTPRequestHandler):
     def authorized(self):
@@ -86,6 +88,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.authorized():self.send_error(403);return
         if self.path=='/api/state':self.reply(status());return
+        if self.path=='/api/health':self.reply({'ok':True,'service':'rover-ops','product_version':PRODUCT_VERSION,'updated_at':time.time()});return
         if self.path=='/api/joystick':self.reply(joystick_status());return
         if self.path not in ('/','/app.js','/style.css'):self.send_error(404);return
         file='index.html' if self.path=='/' else self.path[1:]
@@ -95,13 +98,22 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized() or self.headers.get('X-CSRF-Token')!=TOKEN:self.send_error(403);return
         if self.headers.get('Origin')!='http://'+self.headers.get('Host'):self.send_error(403);return
-        if self.path not in ('/api/send','/api/manual','/api/robot'):self.send_error(404);return
+        if self.path not in ('/api/send','/api/manual','/api/robot','/api/station'):self.send_error(404);return
         try:
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=4096:raise ValueError('Invalid request size')
             if self.headers.get_content_type()!='application/json':raise ValueError('JSON required')
             request=json.loads(self.rfile.read(n))
             if self.path=='/api/manual':self.reply(manual.action(request));return
+            if self.path=='/api/station':
+                if request.get('action')!='connection' or set(request)!={'action','rover_host','rover_user'}:
+                    raise ValueError('Enter a rover address and Linux account')
+                global config
+                updated=save_connection(ROOT,request['rover_host'],request['rover_user'])
+                manual.reconfigure(updated)
+                config=updated
+                self.reply({'message':'Station connection saved. Checking the rover is read-only; no drive link was opened.','camera_url':camera_url(config)})
+                return
             if self.path=='/api/robot':
                 action=request.get('action')
                 if action not in ('status','stop','save','new_map','control','lights','camera_start'):

@@ -1,7 +1,7 @@
 import Foundation
 @main struct TestCapabilities {
  @MainActor static func main(){
-    let model=RoverCapabilities();let connection=SSH(host:"100.118.151.26",user:"ws")
+    let model=RoverCapabilities();let connection=SSH(host:"rover.local",user:"ws")
     model.bind(connection.account)
     let sample:[String:Any]=["audio":["available":true,"state":"Listening","totals":["received":3,"sent":1],"queue_depth":0,"last_rx_age":10,"recent_messages":[["id":"one","text":"name that tune","direction":"RX","status":"received","updated_at":Date().timeIntervalSince1970]]],"mesh":["connected":true,"temperature":21.8,"humidity":55.7,"environment_age":30,"position_age":30,"satellites":5]]
     model.apply(sample);model.draft="hello"
