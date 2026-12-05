@@ -1,4 +1,4 @@
-# DebHype Rover Ops — Human Handoff
+# DebHype Rover Ops — Field Operations Guide
 
 ## Baseline and live-state rule
 
@@ -55,7 +55,7 @@ ssh winhype@station.local 'systemctl --user restart rover-ops'
 
 The bundled `new-map` path sometimes races the Docker container lifecycle: it stops the old interactive container and immediately injects the ROS launch. A readiness wait was added in `RoverOps/rover_control.py`, but the automated path still exited with Docker code 137 in this session.
 
-The proven safe workaround, used tonight, is:
+The previously validated safe workaround is:
 
 1. Start `ugv_rpi_ros_humble`.
 2. Confirm it remains running for at least three seconds.

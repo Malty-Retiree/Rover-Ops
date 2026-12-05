@@ -1,6 +1,6 @@
 OPERATOR ACCESS POLICY — NOVEMBER 30, 2026
 LATEST DECEMBER 1: live joystick ownership/timeout code installed, default
-STANDBY, not motion-commissioned. See ../Joystick-Live-Control-2026-12-01.txt
+STANDBY, not motion-commissioned. See ../docs/archive/Controller-Live-Control-Notes-2026-12-01.txt
 on the Mac for the current workflow. Earlier rehearsal-only descriptions below
 are historical. Ready still NEVER arms. Headless joystick connect/disconnect,
 stop and explicit arm subcommands now exist. No production arm/motion/mode change

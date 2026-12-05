@@ -1,7 +1,7 @@
 ROVER OPS — MAC DEVELOPMENT BUILD
 
 Installed: /Users/andrewr.tucker/Applications/Rover Ops.app
-Full operating guide: ../HyperView-Handoff.txt, section 16.
+Full operating guide: ../DebHype-Ops/FIELD-OPERATIONS.md.
 
 Open Connection & access and connect with the rover's SSH login.
 The rover password is held in memory for this app session; no Keychain lookup is used.

@@ -2,7 +2,7 @@ DAYTIME JOYSTICK COMMISSIONING PLAN — DEBHYPE / WAVESHARE ROVER
 Prepared November 30, 2026 · Proposal, not an installed drive mapping
 
 DECEMBER 1 INPUT IDENTIFICATION UPDATE
-Read-only headless identification is recorded in Joystick-Mapping-2026-12-01.txt
+Read-only headless identification is recorded in Controller-Mapping-Notes-2026-12-01.txt
 and DebHype-Ops/saitek-st290-identification.json. All 6 axes and 6 buttons mapped.
 No drive bridge installed, armed or exercised. Throttle drifts significantly;
 leave it unassigned. Main X had an unexplained temporary offset but final
@@ -13,9 +13,9 @@ headless `rover-ops joystick` and shared local webpage readings. Forward/trigger
 release and top-left Stop physically observed in simulation. All six axes0 at
 final check (including throttle center). 18 local tests pass. Live motion
 ownership/rover-side watchdog integration remains unimplemented; no driving
-enabled. Read Joystick-Mapping-2026-12-01.txt before continuing.
+enabled. Read Controller-Mapping-Notes-2026-12-01.txt before continuing.
 Latest: ownership and timeout connection installed but not armed or physically
-commissioned. See Joystick-Live-Control-2026-12-01.txt for current architecture,
+commissioned. See Controller-Live-Control-Notes-2026-12-01.txt for current architecture,
 test evidence and future wheels-up procedure. Default link STANDBY; normal ROS
 remains stopped. Manual mapping can continue in the same ROS session after the
 wheels-up check, supporting the user's untethered battery-powered mapping goal.
@@ -127,7 +127,7 @@ DONE WHEN
 - Implementation, rollback and service controls are documented locally.
 
 FIRST DAYTIME PROMPT
-"Continue from Tonight-Progress-2026-11-30.txt and Joystick-Daytime-Plan.txt.
+"Continue from Development-Progress-2026-11-30.txt and Controller-Commissioning-Plan-2026-12-01.txt.
 Inspect the current rover state, then start with read-only Saitek input mapping
 on DebHype. Do not arm or drive until the mapping and stop contract are reviewed."
 
@@ -140,5 +140,5 @@ COMPLETED LATER DECEMBER1
 Actual supported-wheel forward/twist and trigger-release stop proven, followed
 by an operator-driven short floor map at0.10m/s. Clean finish/verified save/ROS
 stop/Standard return and hash-verified local Mac transfer completed. See
-Joystick-Run-Checklist.txt and Maps/2026-12-01-Joystick-Workflow/verification.json.
+docs/CONTROLLER-MAPPING-CHECKLIST.txt and Maps/2026-12-01-Joystick-Workflow/verification.json.
 Keep physical USB/network fault tests marked unperformed; do not assume them.

@@ -14,7 +14,7 @@ not confirmation that all notebook files or the installed firmware match.
 
 Existing application
 Reviewed RoverOps.swift, rover_control.py, rover_sensor_guard.py,
-rover_bringup.launch.py, and the Rover Ops section of HyperView-Handoff.txt.
+rover_bringup.launch.py, and the Rover Ops section of ../WAVESHARE-OVERVIEW.md.
 The native Mac app currently shows a ground map, plan, voltage, speed, loop
 closures, sensor readiness and mission state. It prepares mapping, requests
 exploration, disarms motors, saves verified map snapshots and exports them.

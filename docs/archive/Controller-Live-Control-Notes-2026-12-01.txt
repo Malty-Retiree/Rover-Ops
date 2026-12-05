@@ -120,7 +120,7 @@ Do not restore staged .new files. No map databases, credentials or audio history
 were changed. Source, test evidence and this document stay local on the Mac.
 
 LATER DECEMBER1 — ACTUAL WORKFLOW PROVEN WITH THE OPERATOR
-See Joystick-Run-Checklist.txt. User confirmed wheels supported/lead clear, then
+See ../CONTROLLER-MAPPING-CHECKLIST.txt. User confirmed wheels supported/lead clear, then
 Ready; explicit wheels-up arms issued only after physical readiness. Forward
 test reached0.07318m/s; user confirmed correct wheel direction then stop.
 Twist test reached0.25rad/s; user confirmed sides opposed then stopped. Real
@@ -150,7 +150,7 @@ Standalone review ready under Maps/2026-12-01-Joystick-Workflow/Review/review.ht
 Ground preview inspected; database hash unchanged after export. Original DB,
 PGM/YAML and SHA256/integrity manifest retained. Native library import was not
 confirmed because CUA picker lost focus; no app-hang claim. Review opens locally
-without rover/network. End-to-end workflow and commands in Joystick-Run-Checklist.
+without rover/network. End-to-end workflow and commands in ../CONTROLLER-MAPPING-CHECKLIST.txt.
 Final Ops service restarted in STANDBY; API manual-output field now reflects
 confirmed guard state and uses null when unconfirmed instead of static false.
 ROS battery fallback in DebHype UI is a follow-up: existing stock-reader data

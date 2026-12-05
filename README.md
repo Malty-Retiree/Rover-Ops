@@ -20,7 +20,8 @@ Rover Ops brings the factory web page, ROS launch terminals, camera views, and m
 1. Read the [first-run guide](GETTING_STARTED.md). It covers the normal Waveshare AP-to-network step without assuming you are a developer.
 2. Check the [supported setup and limits](COMPATIBILITY.md).
 3. On a Debian station, run [`DebHype-Ops/install.sh`](DebHype-Ops/install.sh), enter the rover address in its local `config.json`, then run the read-only readiness check before a field session.
-4. Use the [operator runbook](DebHype-Ops/OPERATOR-HANDOFF-2026-12-04.md) for the current mapping sequence.
+4. Use the [field operations guide](DebHype-Ops/FIELD-OPERATIONS.md) for the current mapping sequence.
+5. Keep the [controller mapping checklist](docs/CONTROLLER-MAPPING-CHECKLIST.txt) beside the station during a first commissioning run.
 
 For a concise partner-facing description, see [Waveshare partner overview](WAVESHARE-OVERVIEW.md).
 
@@ -30,6 +31,7 @@ For a concise partner-facing description, see [Waveshare partner overview](WAVES
 | --- | --- |
 | `RoverOps/` | Native macOS mission-control app and local saved-map review. |
 | `DebHype-Ops/` | Local Linux station dashboard, controller bridge, configuration, and service. |
+| `docs/` | Human-facing controller checklist and archived engineering records. |
 | Root `rover_*.py` | Shared mapping, sensor guard, manual-lease, camera-preview, and speed-control resources deployed to the rover. |
 
 ## Safety model

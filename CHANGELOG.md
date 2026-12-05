@@ -10,3 +10,4 @@
 - Added a public-safe Debian installer and made station deployment target explicit instead of assuming a private host.
 - Added product version reporting, a local health endpoint, and a partner overview suitable for a Waveshare review.
 - Removed the personal rover address from new-station defaults and corrected the readiness check so an uninstalled service is reported as a check.
+- Reorganized operator documentation under stable names and moved dated session records into `docs/archive/`.

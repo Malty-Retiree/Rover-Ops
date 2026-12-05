@@ -1,9 +1,9 @@
-ROVER OPS — TONIGHT'S PROGRESS AND DAYTIME HANDOFF
+ROVER OPS — DEVELOPMENT PROGRESS AND NEXT-SESSION NOTES
 November 30, 2026 · America/Los_Angeles
 Saved locally in the ROS workspace. No new document upload or publication.
 
 WHERE TO PICK UP
-Read Joystick-Daytime-Plan.txt next. Joystick commissioning is deferred to
+Read Controller-Commissioning-Plan-2026-12-01.txt next. Joystick commissioning is deferred to
 daytime hours. No joystick driving, motor arming or mapping-mode transition
 was performed by the assistant during tonight's workstation/audio work.
 The robot's current physical state and operating mode must be checked afresh.
@@ -145,8 +145,8 @@ No joystick calibration, drive mapping, wireless bridge or movement validation.
 Audio tests do not establish range or reliability with motors/fans in operation.
 
 LOCAL REFERENCES
-  Joystick-Daytime-Plan.txt                    Next-session commissioning plan
-  HyperView-Handoff.txt                       Full project history
+  Controller-Commissioning-Plan-2026-12-01.txt Next-session commissioning plan
+  FIELD-OPERATIONS.md                           Current operator guide
   HyperView-Reorganization/OPERATIONS.txt      Dashboard layout and backups
   RoverOps/README.txt                         Native app operating guide
   Rover-GGWave/SERVICE-OPERATIONS.txt          Rover audio service and semantics

@@ -78,7 +78,7 @@ It is local documentation, not a loaded controller configuration. Browser index
 equivalence and a drive mapping have not been tested.
 
 FUTURE CONTROL CONTRACT
-See Joystick-Daytime-Plan.txt. Input identification does not authorize or
+See Controller-Commissioning-Plan-2026-12-01.txt. Input identification does not authorize or
 implement driving. Explicit manual ownership, hold-to-drive, independent Stop,
 neutral/release requirements and a rover-side stale-command watchdog must be
 implemented and verified before any supported wheels-clear commissioning.
@@ -118,7 +118,7 @@ Live rover-side manual ownership and expiry are still to be implemented before
 motor commissioning. Do not describe the rehearsal Stop as the actual rover Stop.
 
 LATEST — LIVE OWNERSHIP/TIMEOUT CODE INSTALLED, STILL NOT COMMISSIONED
-See Joystick-Live-Control-2026-12-01.txt. Current live link left disconnected;
+See Controller-Live-Control-Notes-2026-12-01.txt. Current live link left disconnected;
 no production arm/motion/mode change or ROS start. Ownership/expiry integrated
 at the existing motor guard, with no competing serial/cmd_vel sender. DebHype
 and native map helpers updated together.86 local tests plus isolated fake-serial

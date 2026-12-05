@@ -17,3 +17,10 @@ Rover Ops is an operator product with safety-critical control boundaries. Small,
 6. Test motion only with an operator physically ready, an accessible stop, and an explicit test plan. A passing offline test never authorizes a drive test.
 
 For dashboard changes, favor a clear sequence over adding more controls. The operator should be able to tell: **what is connected, whether drive is disarmed, what they can do next, and how to stop.**
+
+## Documentation naming
+
+Use stable, human-facing names for current guides (`FIELD-OPERATIONS.md`,
+`GETTING_STARTED.md`, and `docs/CONTROLLER-MAPPING-CHECKLIST.txt`). Put dated
+session notes, audits, and experiments under `docs/archive/`. Avoid labels such
+as “handoff,” “tonight,” or “daytime plan” in current operator documentation.

@@ -1,4 +1,4 @@
-DEBHYPE — SHORT MANUAL MAPPING WORKFLOW
+CONTROLLER MAPPING CHECKLIST — DEBHYPE / WAVESHARE ROVER
 Proven with the operator December1,2026. Keep the controls centered for a full
 second BEFORE tapping Ready; release Ready and all other buttons afterward.
 
@@ -48,4 +48,4 @@ short untethered floor pass. Real guard caps and trigger-release disarm observed
 Final floor odometry approximately x0.431m,y0.197m (pose, not path length);
 last observed voltage under load9.91V. No percentage/runtime claim. Data includes
 the stationary setup and wheels-up checks before the floor pass.
-Read Joystick-Live-Control-2026-12-01.txt for implementation, limits and rollback.
+Read archive/Controller-Live-Control-Notes-2026-12-01.txt for implementation, limits and rollback.
