@@ -1,0 +1,6 @@
+{
+  "stage": "/tmp/rover-serial-fix-983d021ac99e48019180ea0cc4d7d674",
+  "returncode": 0,
+  "stdout": "PASS: actual vendor callback 134 timeout contained; zero requested; ROS status responsive; fault latched\nPASS: actual vendor callback 132 timeout contained; zero requested; ROS status responsive; fault latched\nPASS: persistent serial outage keeps ROS executor alive; no recursion or automatic rearm; no nonzero motor writes\n\n",
+  "stderr": "[ERROR] [1796350679.110815530] [rover_guard_test_serial.ugv_driver]: Serial write failed: Injected write timeout\n[ERROR] [1796350679.949144922] [rover_guard_test_serial.ugv_driver]: Serial write failed: Injected write timeout\n[ERROR] [1796350680.789245996] [rover_guard_test_serial.ugv_driver]: Serial write failed: Injected write timeout\n\n"
+}

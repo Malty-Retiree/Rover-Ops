@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run at DebHype's own local console; this does not change enrollment or PAM.
+set -u
+account=$(id -un)
+printf '%s\n' 'DebHype fingerprint check — no login settings will be changed.'
+printf '%s\n' 'Step 1: list enrolled finger names (no fingerprint templates are displayed).'
+if ! fprintd-list "$account"; then
+    printf '%s\n' 'If Not Authorized appears, run this at DebHype itself in an active local session.'
+    exit 1
+fi
+printf '\n%s\n' 'Step 2: follow the reader prompt and use an already enrolled finger.'
+printf '%s\n' 'If no fingers are enrolled, stop here and report that result; this check does not enroll or replace any finger.'
+fprintd-verify "$account"

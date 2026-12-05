@@ -1,0 +1,43 @@
+ROVER OPS 0.9.3 — EXPLICIT LOW-BANDWIDTH PREVIEW — DECEMBER 3, 2026
+
+Video starts OFF. Only Show preview requests a stream. Hide preview, leaving
+the Rover panel, app hide/minimize or view disappearance, changing connection
+and main-app reconnect clear demand. Returning does not restore demand.
+Factory MJPEG viewing is also gated by Show preview; its encoding is unchanged.
+
+ROS: separate /rover/preview/image/compressed topic, at most 640 x 360, 1 fps,
+32 KiB JPEG. No raw or full-resolution-compressed fallback. The lazy helper
+subscribes to /oak/rgb/image_rect only while preview has a viewer, retains
+only the newest source frame, and releases the input within a one-second tick
+when the last viewer leaves. It does not open hardware or change camera/SLAM
+parameters. The commissioned launcher adds only the independent helper process;
+removing that process/import addition reproduces the original launcher hash.
+
+Validation:
+- Four isolated real ROS/image tests passed: noisy-scene byte cap, dimensions,
+  color, no upscale, source immutability, one-fps rate and demand lifecycle.
+- Native policy/JPEG decode harness passed: video defaults off, reconnect remains
+  off, and subscription is only the capped compressed topic.
+- 51 existing app/helper regressions passed; signed production build verified.
+- Live 20-second preview test: 19 frames; 302,724 WebSocket bytes; 224,061 JPEG
+  bytes; largest JPEG 11,851 bytes; 640 x 360. Prior raw test was 70,046,557
+  bytes/20 sec: 99.5678% reduction in observed preview bytes. Scene and exact
+  frame counts differ; this is an observed trial, not a universal bitrate claim.
+- After viewer disconnect: zero preview viewers, no preview RGB subscription,
+  motor guard DISARMED with zero output.
+- Original live RGB and depth remained 1280 x 720, approximately 10 Hz, in a
+  four-second baseline check. Camera configuration and serial guard hashes
+  remained unchanged. Mapper /info was already stale during that baseline;
+  no mapper resume, camera parameter change or arm request was issued.
+
+The rover was unexpectedly armed at the start of this request. Disarm was
+requested and confirmed before installation/testing, as instructed by the
+operator. No nonzero motor command or exploration resume was sent.
+
+Final control-state clarification: after app installation, the guard was
+observed ARMED again. The operator confirmed they were testing controls; this
+is not evidence of automatic rearming. To honor the original keep-stopped
+instruction, the existing manual hold file was set with maintenance text and
+disarm was confirmed. The UI calls this a charging hold; it is a software
+maintenance hold, not measured charging. Operator clearance through the existing
+lead-clear control is required before the next Explore request.

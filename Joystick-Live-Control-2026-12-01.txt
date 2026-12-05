@@ -1,0 +1,157 @@
+DEBHYPE JOYSTICK — CONNECTION INSTALLED, WHEELS-UP TEST STILL REQUIRED
+December 1, 2026 · Notes kept locally on the Mac
+
+CURRENT STATE
+Ownership and timeout handling are installed in the existing rover ROS motor
+guard. DebHype has the authenticated connection, status and explicit arm controls.
+Live link left OFF/STANDBY. Normal ROS container remains stopped; Standard app
+remains running. No production arm, motion, mode switch or new map was requested.
+Only isolated fake drivers were armed in automated tests.
+
+UNTETHERED MAPPING GOAL
+Use ONE ROS mapping session for the wheels-up check and later manual floor
+mapping. RTAB-Map continues recording while manual ownership pauses exploration
+and cancels navigation. No need to alternate Standard/ROS modes during the run.
+LiDAR, camera, odometry, mapping, charging and low-voltage interlocks stay active.
+Camera alignment remains fixed during ROS mapping. Battery readings observed:
+10.83V initially,11.40V later. Voltage does not establish percentage or runtime.
+
+ROVER-SIDE CONTROL CONTRACT
+- Existing guarded ROS driver remains the only motor writer; no second serial
+  connection and no competing joystick cmd_vel publisher.
+- Manual claim disarms/zeros and pauses/cancels navigation. While claimed,
+  navigation velocity and autonomous arm requests are rejected. Expiry/release
+  leaves the guard disarmed; autonomy never resumes automatically.
+- Lease expires after0.40s without a valid frame, checked by the20Hz guard timer.
+  This is a command timeout, not a physical stopping-time/distance guarantee.
+- Round-trip challenge valid0.25s; increasing sequence, session secret, bounded
+  frames and station input age<=0.15s reject delayed/replayed/stale commands.
+- Trigger release, Stop, mode change, reader restart, SSH loss or malformed data
+  prevent continued motion. Safety counters preserve brief events between frames.
+- No automatic reconnect or rearm. Physical Ready alone NEVER arms the rover.
+- Arm needs explicit operator confirmation, released buttons, Drive/READY and
+  centered controls for1s, healthy sensors, no charging hold, no active nav goal.
+- Manual limits +/-0.10m/s, +/-0.25rad/s. Existing minimum in-place yaw0.20rad/s
+  still applies; small turn requests may not yield gentle spins. Test actual
+  response and signs with wheels supported. Throttle stays unassigned.
+
+DEBHYPE INTERFACE
+  ~/.local/bin/rover-ops joystick
+  ~/.local/bin/rover-ops joystick --json
+Or console key j / refresh DebHype's local webpage. Both show the same Linux
+inputs, guard status, owner and last guard command (not measured wheel speed).
+No fresh acknowledgement means UNCONFIRMED, not a confirmed physical stop.
+Ops stays127.0.0.1:9475, using the previously approved dedicated SSH identity.
+No new TCP listener/Tailscale publication. Link starts off after service restart.
+
+FUTURE WHEELS-UP PROCEDURE — NOT EXECUTED DURING THIS WORK
+Only proceed with the rover securely supported, wheels clear, supply disconnected
+and lead clear, and an operator ready at the existing Stop/physical access.
+Use one physical action at a time; combined rehearsal instructions were confusing.
+
+1. Start a fresh DISARMED ROS mapping session using the existing New map flow.
+   Equivalent explicit DebHype command, for later use:
+     ~/.local/bin/rover-ops robot new-map --confirm --lead-clear --speed 0.10
+   It saves the prior map and starts ROS disarmed. An uncertain result must be
+   checked before retrying. This command was NOT executed during development.
+
+2. Connect manual ownership, still disarmed:
+     ~/.local/bin/rover-ops joystick connect
+     ~/.local/bin/rover-ops joystick --json
+   Require connected=true, guard_mode=DISARMED, manual_armed=false and healthy
+   bad_sources/charging_hold state. Existing stable-sensor window is10 seconds.
+   Standard mode is deliberately refused; connect does not start ROS itself.
+
+3. Center stick/twist/hat and release buttons. Tap/release CENTER THUMB (Ready).
+   Wait at least1s. Only when physically ready for a wheels-up test, explicitly:
+     ~/.local/bin/rover-ops joystick arm --confirm --lead-clear --wheels-up
+   Queued is not confirmation: require a fresh ARMED guard acknowledgement.
+   Hold TRIGGER while centered, then test a small forward input only. Release
+   trigger: guard must disarm and zero. Neutral/Ready/explicit arm required again.
+   Test twist separately, then Stop, unplug, station exit and network loss.
+   Verify actual wheel stopping and no automatic rearm before floor use.
+
+4. After successful commissioning, lower into a clear workspace; keep the same
+   mapping session. Future explicit floor setup confirmation:
+     ~/.local/bin/rover-ops joystick arm --confirm --lead-clear --floor-clear
+   Provided for later use, not an instruction to drive now. Trigger + stick Y
+   controls travel, twist turns. Release/Stop/mode change requires explicit arm.
+
+5. Stop and save before battery depletion:
+     ~/.local/bin/rover-ops joystick stop
+     ~/.local/bin/rover-ops joystick disconnect
+     ~/.local/bin/rover-ops robot control --confirm
+   Check the saved result. If link unavailable, its Stop cannot be confirmed;
+   control saves, closes the mapper, stops ROS and restores Standard; robot save
+   alone is a paused checkpoint. Use existing active-controller Stop/physical
+   access if the link is unavailable. Software Stop is not a
+   hardware emergency-stop claim. Explore later requires manual disconnect and
+   its own explicit guarded mission request.
+
+HAT / TURRET IDEA
+Fifth/sixth axes in one-based display = Linux4/5: hat left/right pan, up/down
+tilt for the two turret motors. Recorded as a planned camera mapping; no turret
+command added here. ROS camera lock retained; live pan/tilt is a Standard feature.
+
+VALIDATION / LIMITS
+86 local tests passed:18 rover lease/sensor,25 station/input/CLI,43 existing
+map/speed/native-helper regressions. JS syntax and native app signature verified.
+On-rover isolated ROS tests used fake serial, no hardware devices and no network:
+startup disarm, charging hold, all four sensor losses, command timeout, explicit
+disarm, manual claim, autonomous-arm rejection, competing cmd_vel rejection,
+manual cap and lease expiry despite ongoing navigation passed. A short final
+test also verified the framed relay and EOF. Production ROS remained stopped.
+Real wheel direction, stopping distance and physical/network faults still need
+commissioning. Live DebHype audio/SSH, standby, token/origin rejection, Standard
+connection refusal and final disconnect passed. Shared New map helpers updated
+in DebHype and installed Mac app to preserve the new guard; Mac app not relaunched.
+
+FILES / ROLLBACK
+Rover:/home/ws/ugv_ws/{rover_sensor_guard,rover_manual,rover_manual_relay,
+rover_manual_connect}.py. No separate resident motor daemon added.
+Station:DebHype-Ops/manual_link.py and existing service/terminal/page integration.
+Rover backup:/home/ws/ugv_ws/backups/manual-20261201T201603Z/
+DebHype backup:~/.local/share/rover-ops/backups/manual-20261201T201850Z/
+Mac helper backup:RoverOps/Backups/rover_control.before-manual.py.
+Rollback only with ROS stopped/manual disconnected: restore prior guard and
+remove three helpers; restore six station files/remove manual_link.py; restore
+matching Mac helper and re-sign app. Keep guard/map-launch versions together.
+Do not restore staged .new files. No map databases, credentials or audio history
+were changed. Source, test evidence and this document stay local on the Mac.
+
+LATER DECEMBER1 — ACTUAL WORKFLOW PROVEN WITH THE OPERATOR
+See Joystick-Run-Checklist.txt. User confirmed wheels supported/lead clear, then
+Ready; explicit wheels-up arms issued only after physical readiness. Forward
+test reached0.07318m/s; user confirmed correct wheel direction then stop.
+Twist test reached0.25rad/s; user confirmed sides opposed then stopped. Real
+trigger release returned DISARMED/zero in both cases. Neutral capture:79 samples
+over4s, X/Y/twist/hat all exactly0; no center offset/dead-zone change needed.
+Operator kept twist steering; throttle unassigned.
+Startup fixes: initial unowned hello now waits up to4s for SSH/docker startup;
+claimed exchanges still0.6s, rover lease0.4s/challenge0.25s unchanged. New-map
+verification retries only its read-only DDS parameter query, not map creation.
+The initially uncertain session was independently matched to its unique launch
+path and all four0.10m/s limits verified without restarting the map.
+Ready now remains selected while centering; off-neutral trigger still locks and
+rover arm still requires continuously centered/released Drive/READY for1s.
+Ready must be tapped AFTER that initial centering interval; placement+Ready was
+originally bundled too closely and refused correctly. Instructions separated.
+User then confirmed clear floor/lead and Ready. Explicit floor arm, short manual
+pass, peak0.10m/s, healthy sensors/map updates; final odometry x0.430805,y0.197306,
+map ref1043, battery9.91V under load. Pose is not total travel distance.
+User parked/released; real guard DISARMED with zero output. Manual disconnected.
+robot control completed verified save, clean mapper exit, ROS stop and Standard
+restart. Snapshot669741056 bytes plus PGM/YAML. No autonomous Explore requested.
+Physical USB/network-loss commissioning still not performed; fake timeout tested.
+
+LOCAL REVIEW FINISHED
+Standalone review ready under Maps/2026-12-01-Joystick-Workflow/Review/review.html:
+25155 colored points,19 optimized poses,8.16m² observed ground cells at5cm.
+Ground preview inspected; database hash unchanged after export. Original DB,
+PGM/YAML and SHA256/integrity manifest retained. Native library import was not
+confirmed because CUA picker lost focus; no app-hang claim. Review opens locally
+without rover/network. End-to-end workflow and commands in Joystick-Run-Checklist.
+Final Ops service restarted in STANDBY; API manual-output field now reflects
+confirmed guard state and uses null when unconfirmed instead of static false.
+ROS battery fallback in DebHype UI is a follow-up: existing stock-reader data
+expires during ROS mode; this run monitored /voltage read-only via rosbridge.

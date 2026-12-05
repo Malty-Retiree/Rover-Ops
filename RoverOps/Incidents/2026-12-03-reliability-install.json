@@ -1,0 +1,5 @@
+{
+  "returncode": 0,
+  "out": "{\"collector_backup\": \"/home/ws/.local/share/rover-meshtastic/collect_metrics.py.before-optional-radio-20261204_103556\", \"health_recorder\": \"installed and enabled\", \"mapping_running\": false}\n",
+  "err": "Created symlink /etc/systemd/system/multi-user.target.wants/rover-health-recorder.service \u2192 /etc/systemd/system/rover-health-recorder.service.\n"
+}

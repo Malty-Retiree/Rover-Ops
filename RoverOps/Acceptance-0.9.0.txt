@@ -1,0 +1,34 @@
+ROVER OPS 0.9.0 — DECEMBER 3, 2026
+
+Installed alongside the existing app at:
+/Users/andrewr.tucker/Applications/Rover Ops 0.9.app
+The installed update was not launched. No remote robot operation was issued.
+The current run and the original app were left untouched. Quit the old app
+and launch 0.9 only after the operator has stopped the current run.
+
+Test mapping: unique rtabmap-test_ database; no snapshot or offline backup.
+Existing database files retained. Disarm, clean close, container restart,
+database identity, DISARMED confirmation and speed verification retained.
+Explore and Test mapping are one-click requests after lead clearance; explicit
+lead-clear confirmation no longer requests biometric authorization.
+Other local authorization and motor interlocks remain as documented.
+
+Persistent diagnostics: host-filtered historical snapshots, maximum 50 records,
+24,000 characters per snapshot, separate target identities and route-update
+counts, motor transitions, explorer exhaustion, target failures, route failures,
+connection/guard loss, and 30-second forward inactivity. No automatic recovery.
+Archive is not reused as live safety evidence. Requires the app to be connected.
+
+Validation: 51 Python regressions passed. Native mission-status harness passed
+including archive restart, host isolation, bounded retention, corrupted archive
+preservation, inactivity deduplication, retained terminal goal suppression and
+local-authorization policy. Existing native mission/camera/pose harness passed.
+Signed build, installed signature and bundled Python helper verified. Actual
+console and status panel rendered and inspected offline. No live hardware test
+or startup-latency measurement was performed for this release.
+
+Independent stop remains unresolved: current Meshtastic integration and GGWave
+listener do not provide a motor cutoff independent of the main computer. A
+controller/independent-hardware heartbeat stop and latched remote stop require
+implementation and restrained-wheel validation. The cause of the reported
+SSH/app outage is not established by this update.

@@ -1,0 +1,144 @@
+DAYTIME JOYSTICK COMMISSIONING PLAN — DEBHYPE / WAVESHARE ROVER
+Prepared November 30, 2026 · Proposal, not an installed drive mapping
+
+DECEMBER 1 INPUT IDENTIFICATION UPDATE
+Read-only headless identification is recorded in Joystick-Mapping-2026-12-01.txt
+and DebHype-Ops/saitek-st290-identification.json. All 6 axes and 6 buttons mapped.
+No drive bridge installed, armed or exercised. Throttle drifts significantly;
+leave it unassigned. Main X had an unexplained temporary offset but final
+hands-off X/Y/twist/hat values were zero. Repeat handling/release tests before
+commissioning. Next stage remains the control contract below, without movement.
+Later today: integrated no-output rehearsal deployed to DebHype Ops, including
+headless `rover-ops joystick` and shared local webpage readings. Forward/trigger
+release and top-left Stop physically observed in simulation. All six axes0 at
+final check (including throttle center). 18 local tests pass. Live motion
+ownership/rover-side watchdog integration remains unimplemented; no driving
+enabled. Read Joystick-Mapping-2026-12-01.txt before continuing.
+Latest: ownership and timeout connection installed but not armed or physically
+commissioned. See Joystick-Live-Control-2026-12-01.txt for current architecture,
+test evidence and future wheels-up procedure. Default link STANDBY; normal ROS
+remains stopped. Manual mapping can continue in the same ROS session after the
+wheels-up check, supporting the user's untethered battery-powered mapping goal.
+
+GOAL
+Make DebHype a comfortable, dedicated operator station: deliberate low-speed
+manual driving, yaw/spin, an independent Stop control, and camera control where
+the current robot mode supports it. The physical stick has useful buttons;
+button roles and axis numbers must be identified on this actual unit first.
+
+KNOWN BASELINE
+Saitek ST290 Pro is attached directly to DebHype by USB. Linux reports 6 axes
+and 6 buttons. This does not identify which axis is twist, throttle or hat,
+or prove the visible physical control count. Browser input monitoring exists;
+headless operations work. No joystick-to-motor bridge is installed or armed.
+Start with the direct USB link. A wireless controller bridge is optional later.
+
+PROPOSED FIRST MAPPING — SUBJECT TO CALIBRATION
+Physical control         Proposed initial function
+Stick forward/back       Requested forward/reverse speed in Drive mode.
+Stick twist              Requested yaw rate, including low-speed spin in place.
+Stick left/right         Unassigned initially in Drive mode; pan in Camera mode.
+Held trigger/button      Hold-to-drive enable (dead-man), exact button TBD.
+Separate clear button    STOP / disarm, independent of mode and enable button.
+Mode button              Explicit Drive / Camera selection, shown prominently.
+Hat/remaining buttons    Candidates: camera pan/tilt, center, lights, status.
+Throttle axis            Leave unassigned until its range/rest behavior is known.
+
+Use one yaw source at first; do not add X-steering and twist together by default.
+Drive and Camera modes should be exclusive for initial commissioning. Changing
+mode requires released enable and neutral motion controls. No camera-mode input
+may leak into wheel motion. Test combined drive/camera operation only after the
+separate modes are reliable and the operator requests that extension.
+
+Camera caveat: the existing pan/tilt controls are commissioned only in Standard
+mode when module_type 2 is reported. ROS-mode camera movement remains locked to
+preserve mapping alignment. Do not remove that restriction to make a joystick
+button work. Requested servo angles are not measured physical positions.
+
+PHASE 1 — OBSERVE INPUT ONLY
+1. Check actual robot mode, battery voltage, active guard limits, workspace,
+   supply cable and operator position. Do not assume tonight's state persists.
+2. Disconnect charging supply and clear its lead before any later motion test.
+3. Read each physical control one at a time. Record Linux/browser axis/button
+   IDs, sign, min/max, neutral, jitter and spring-return behavior. Include twist,
+   hat and throttle. Record buttons pressed/released; identify a dedicated Stop.
+4. Repeat without a desktop using the intended headless input path. A browser
+   button activation requirement must not become a hidden dependency for driving.
+5. Save an explicit device profile keyed to stable device identity, not js0 alone.
+   Require the recognized profile; reject an unknown or changed controller.
+
+PHASE 2 — IMPLEMENT THE CONTROL CONTRACT, WITHOUT MOVEMENT
+Route through the active robot controller. Never open a second chassis serial
+connection, publish competing autonomous/manual commands, or use GGWave as a
+motor-control channel. Decide and document the manual/autonomous ownership
+handoff before implementing it. A joystick input monitor is not a drive bridge.
+Prefer the existing rover-side guarded command path for initial ROS commissioning.
+Standard-mode driving needs its own documented controller/safety behavior.
+
+Required behavior:
+- Neutral/dead-zone calibration, bounded speed/yaw, and deliberate hold-to-drive.
+- Begin DISARMED; opening Ops, plugging in the stick or reconnecting never arms.
+- Operator explicitly selects manual ownership; exploration relinquishes motion.
+- Release enable, disconnect stick, lose workstation/network, receive stale
+  input, change mode or fault the rover: command zero and disarm as appropriate.
+- A watchdog on the ROVER must stop stale manual commands even if DebHype dies.
+  A station-only timer is insufficient. Choose/test an expiry from measured
+  latency rather than silently borrowing an unrelated telemetry interval.
+- Recovery never automatically rearms. Require neutral + release + explicit arm.
+- Stop stays available in every mode and during other operations. Treat this
+  as a software Stop; no hardware emergency stop or bump sensor is claimed.
+- Existing charging hold, sensor-loss protection and speed limits remain active.
+- Show control owner, mode, armed/disarmed state, requested/observed speed,
+  link/input age, stop/fault reason and active limits in the headless interface.
+
+PHASE 3 — BENCH / WHEELS CLEAR
+With the rover securely supported and wheels clear, verify single-axis signs,
+neutral, enable release, Stop, repeated presses, unplug/replug, network loss,
+client exit, stale input and reconnect. Confirm no surprise motion during startup
+or mode change. Test that manual and autonomous commands cannot compete.
+Use readback and driver telemetry; a sent command alone is not confirmation.
+Do not progress to floor tests until these behaviors are demonstrated.
+
+PHASE 4 — CLEAR FLOOR, LOW SPEED, DAYLIGHT
+Proposed first forward/reverse request ceiling: 0.10 m/s, subject to verified
+active limits. Use a similarly cautious turn rate. These are test proposals,
+not changes to the configured mapping speed or guard profile.
+First test straight creep and release; then steering and deliberate spin with
+clearance for the rover's whole body, protrusions and nearby objects. Measure
+actual stopping behavior. Keep an operator at the existing Stop/physical access.
+Increase limits only after reviewing the evidence and explicitly choosing them.
+
+PHASE 5 — CAMERA, BUTTONS AND DAILY USE
+In a supported mode, test pan and tilt separately at bounded existing targets,
+then center, stop and mode transitions. Preserve mapping-camera alignment.
+Assign spare buttons only after observing their physical IDs and reachability.
+Lights/status/audio shortcuts are candidates; none should arm motion by accident.
+Speech/GGWave playback must coordinate with the existing audio service.
+Camera centering is a request, not proof of surveyed alignment.
+
+DONE WHEN
+- The physical mapping and neutral values are recorded and repeatable.
+- Headless Drive/Camera/Stop states are unmistakable.
+- Startup, enable release, unplugging, network loss and mode changes stop safely.
+- Manual/autonomous ownership is exclusive; reconnect never resumes movement.
+- Camera behavior obeys mode limits; no unintended wheel motion occurs.
+- Low-speed floor behavior and stopping results are recorded.
+- The operator approves the final mapping and useful button assignments.
+- Implementation, rollback and service controls are documented locally.
+
+FIRST DAYTIME PROMPT
+"Continue from Tonight-Progress-2026-11-30.txt and Joystick-Daytime-Plan.txt.
+Inspect the current rover state, then start with read-only Saitek input mapping
+on DebHype. Do not arm or drive until the mapping and stop contract are reviewed."
+
+NOT TONIGHT
+No joystick bridge installation, axis binding, motor test or automatic rearming.
+No fingerprint gating, driver replacement or PAM cleanup. Fingerprint repair is
+a separate future task; the user account/password remains the accepted Ops gate.
+
+COMPLETED LATER DECEMBER1
+Actual supported-wheel forward/twist and trigger-release stop proven, followed
+by an operator-driven short floor map at0.10m/s. Clean finish/verified save/ROS
+stop/Standard return and hash-verified local Mac transfer completed. See
+Joystick-Run-Checklist.txt and Maps/2026-12-01-Joystick-Workflow/verification.json.
+Keep physical USB/network fault tests marked unperformed; do not assume them.

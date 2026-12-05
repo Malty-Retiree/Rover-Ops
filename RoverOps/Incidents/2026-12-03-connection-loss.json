@@ -1,0 +1,601 @@
+{
+  "last_rover_host_samples": [
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "1868693504",
+      "_field": "active",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "357711872",
+      "_field": "available",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "8.423875299019986",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "7798784",
+      "_field": "buffered",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "489619456",
+      "_field": "cached",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "2332770304",
+      "_field": "commit_limit",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "7977254912",
+      "_field": "committed_as",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "49152",
+      "_field": "dirty",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "173142970368",
+      "_field": "free",
+      "_measurement": "disk"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "145162240",
+      "_field": "free",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "884736",
+      "_field": "free",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "high_free",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "high_total",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "huge_page_size",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "huge_pages_free",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "huge_pages_total",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "3387392",
+      "_field": "in",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "1952694272",
+      "_field": "inactive",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "14905404",
+      "_field": "inodes_free",
+      "_measurement": "disk"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "15345792",
+      "_field": "inodes_total",
+      "_measurement": "disk"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "440388",
+      "_field": "inodes_used",
+      "_measurement": "disk"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "2.869763906613618",
+      "_field": "inodes_used_percent",
+      "_measurement": "disk"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "5.28",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "8.43",
+      "_field": "load15",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "8.85",
+      "_field": "load5",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "low_free",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "low_total",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "261144576",
+      "_field": "mapped",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "4",
+      "_field": "n_cpus",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "4",
+      "_field": "n_physical_cpus",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "n_unique_users",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "n_users",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "37576704",
+      "_field": "out",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "22609920",
+      "_field": "page_tables",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "99926016",
+      "_field": "shared",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "141180928",
+      "_field": "slab",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "68272128",
+      "_field": "sreclaimable",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "72908800",
+      "_field": "sunreclaim",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "8552448",
+      "_field": "swap_cached",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "884736",
+      "_field": "swap_free",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "209567744",
+      "_field": "swap_total",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "74.35",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "56.634",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "251297128448",
+      "_field": "total",
+      "_measurement": "disk"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "4246405120",
+      "_field": "total",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "209567744",
+      "_field": "total",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "1921",
+      "_field": "uptime",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": " 0:32",
+      "_field": "uptime_format",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "19.864898674005513",
+      "_field": "usage_idle",
+      "_measurement": "cpu"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "7.405554165624191",
+      "_field": "usage_iowait",
+      "_measurement": "cpu"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "11.608706529897315",
+      "_field": "usage_system",
+      "_measurement": "cpu"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "59.96997748311259",
+      "_field": "usage_user",
+      "_measurement": "cpu"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "70427459584",
+      "_field": "used",
+      "_measurement": "disk"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "3888693248",
+      "_field": "used",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "208683008",
+      "_field": "used",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "28.914618083105992",
+      "_field": "used_percent",
+      "_measurement": "disk"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "91.57612470098002",
+      "_field": "used_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "99.5778281604253",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "vmalloc_chunk",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "70090636656640",
+      "_field": "vmalloc_total",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "52412416",
+      "_field": "vmalloc_used",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "write_back",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:06:10Z",
+      "_value": "0",
+      "_field": "write_back_tmp",
+      "_measurement": "mem"
+    }
+  ],
+  "collector_last_state": {
+    "connected": false,
+    "observedAt": 1796350201.586,
+    "voltage": 11.210000038146973,
+    "cpuPercent": 6.2,
+    "hostTemperature": 41.7,
+    "memoryPercent": 27,
+    "database": "/home/ws/ugv_ws/rtabmap-ops_20261204_093656_88eedfbdfd734e5d8a311bbeac6e31b3.db",
+    "sensorGuard": {
+      "mode": "FAULT",
+      "reason": "Serial write failed: Write timeout",
+      "charging_hold": false,
+      "forward_limit_mps": 0.25,
+      "test_transport": false,
+      "bad_sources": [
+        "mapping: stale/invalid frame"
+      ],
+      "receive_age": {
+        "scan": 0.003,
+        "odom": 0.018,
+        "camera": 0.057,
+        "mapping": 273.696
+      },
+      "last_output": [
+        0,
+        0
+      ],
+      "command_timeout": true,
+      "owner": "NONE",
+      "manual_armed": false,
+      "manual_reason": "Operator guard Stop; explicit manual arm required",
+      "lease_remaining_seconds": 0,
+      "lease_timeout_seconds": 0.4,
+      "manual_forward_limit_mps": 0.1,
+      "manual_yaw_limit_rad_s": 0.25,
+      "guard_mode": "FAULT",
+      "guard_reason": "Serial write failed: Write timeout",
+      "control_owner": "NONE"
+    },
+    "goal": {
+      "id": "qXlwvSuOKlwgaaMX0u6nig==",
+      "state": "canceled",
+      "started": 1796349642.26242
+    },
+    "speed": 0,
+    "workingMemoryNodes": 695,
+    "events": [
+      {
+        "sequence": 610753,
+        "time": 1796349907.262,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610754,
+        "time": 1796349908.285,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610755,
+        "time": 1796349909.29,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610756,
+        "time": 1796349910.33,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610757,
+        "time": 1796349911.384,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610758,
+        "time": 1796349911.687,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "warning",
+        "message": "rtabmap: Did not receive data since 5 seconds! Make sure the input topics are published (\"$ ros2 topic hz my_topic\") and the timestamps in their header are set. If topics are coming from different computers, make sure the clocks of the computers are synchronized (\"ntpdate\"). If topics are not published at the same rate, you could increase \"sync_queue_size\" and/or \"topic_queue_size\" parameters (current=30 and 10 respectively).\nrtabmap subscribed to (approx sync):\n   /odom \\\n   /oak/rgb/image_rect \\\n   /oak/stereo/image_raw \\\n   /oak/rgb/camera_info \\\n   /scan",
+        "node": "rtabmap"
+      },
+      {
+        "sequence": 610759,
+        "time": 1796349912.425,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610760,
+        "time": 1796349913.432,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610761,
+        "time": 1796349914.481,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610762,
+        "time": 1796349915.526,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610763,
+        "time": 1796349916.617,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610764,
+        "time": 1796349916.686,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "warning",
+        "message": "rtabmap: Did not receive data since 5 seconds! Make sure the input topics are published (\"$ ros2 topic hz my_topic\") and the timestamps in their header are set. If topics are coming from different computers, make sure the clocks of the computers are synchronized (\"ntpdate\"). If topics are not published at the same rate, you could increase \"sync_queue_size\" and/or \"topic_queue_size\" parameters (current=30 and 10 respectively).\nrtabmap subscribed to (approx sync):\n   /odom \\\n   /oak/rgb/image_rect \\\n   /oak/stereo/image_raw \\\n   /oak/rgb/camera_info \\\n   /scan",
+        "node": "rtabmap"
+      },
+      {
+        "sequence": 610765,
+        "time": 1796349917.586,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610766,
+        "time": 1796349918.582,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610767,
+        "time": 1796349919.642,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610768,
+        "time": 1796349920.635,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610769,
+        "time": 1796349921.69,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610770,
+        "time": 1796349922.675,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "warning",
+        "message": "rtabmap: Did not receive data since 5 seconds! Make sure the input topics are published (\"$ ros2 topic hz my_topic\") and the timestamps in their header are set. If topics are coming from different computers, make sure the clocks of the computers are synchronized (\"ntpdate\"). If topics are not published at the same rate, you could increase \"sync_queue_size\" and/or \"topic_queue_size\" parameters (current=30 and 10 respectively).\nrtabmap subscribed to (approx sync):\n   /odom \\\n   /oak/rgb/image_rect \\\n   /oak/stereo/image_raw \\\n   /oak/rgb/camera_info \\\n   /scan",
+        "node": "rtabmap"
+      },
+      {
+        "sequence": 610771,
+        "time": 1796349922.676,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 610772,
+        "time": 1796349972.552,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "connection",
+        "message": "ROS bridge disconnected"
+      }
+    ]
+  },
+  "operator_sequence": "Stopped previous run; quit old app; opened 0.9; Connect timed out before any new Test mapping request.",
+  "checks": [
+    "Mac TCP ports 22/5001/5100/9473/5000 timed out",
+    "Tailscale probes unanswered",
+    "NanoPC independent SSH-port connection failed",
+    "Mac local Tailscale running without reported health issues"
+  ]
+}

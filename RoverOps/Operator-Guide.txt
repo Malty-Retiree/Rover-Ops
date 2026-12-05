@@ -1,0 +1,469 @@
+ROVER OPS — OPERATOR & TROUBLESHOOTING GUIDE
+Revision 0.7.0 · December 1, 2026
+For the commissioned Waveshare Rover UGV in this workspace.
+
+PURPOSE AND READING ORDER
+Use ROVER STATUS first: what is happening, what needs attention, and the next
+operator action. Expand Technical evidence to see the original reports. Save a
+diagnostic report before changing a failed session. This guide explains how to
+interpret that evidence and how the deployed pieces fit together.
+
+1. THE SOFTWARE YOU OPERATE
+
+Rover Ops is the native Mac operator console. It displays data and sends explicit
+requests. Navigation and mapping run on the rover independently of this window.
+Closing the Mac app is NOT a Stop operation. Reopening it does not automatically
+arm or resume exploration. A network failure does not itself guarantee disarm.
+
+Control path:
+  Operator -> Rover Ops -> authenticated SSH -> operation helper -> ROS services
+  Explorer -> Nav2 -> velocity smoother -> guarded chassis driver -> motor base
+
+Observation path:
+  Laser / OAK camera / odometry / RTAB-Map -> ROS topics -> rosbridge -> Rover Ops
+  Component messages (/rosout) -> plain-language notices + technical history
+
+Main components and their jobs:
+  ROS 2 Humble: the message and service system connecting rover components.
+  rosbridge: live WebSocket connection on rover port 5001. It carries telemetry
+    and the existing Stop request. This connection is separate from SSH.
+  LD19 laser scanner: produces /scan obstacle distances. It does not need room
+    lighting. Obstacle visibility still depends on material, geometry and range.
+  OAK-D Lite: RGB/depth camera pipeline. More useful room lighting can improve
+    camera images; a fresh frame is not proof of useful image detail or depth.
+  rf2o / base nodes: laser-derived and base motion/odometry inputs. The displayed
+    pose is an estimate in the named frame, not a surveyed world coordinate.
+  RTAB-Map: builds the map and records its database. /info reports processing;
+    /map is a 2D occupancy grid. Neither alone certifies complete coverage.
+  explore_lite: selects candidate boundaries between known and unknown space
+    and requests navigation targets. It can exhaust its candidates without
+    mapping every part of a room.
+  Nav2: plans a route, follows it, and manages target outcomes/recovery.
+  Velocity smoother: applies configured velocity and acceleration bounds.
+  Sensor guard: the only ROS chassis serial writer. Enforces arm, sensor,
+    charging, voltage, command timeout, ownership and velocity limits.
+  Standard/factory app: separate control mode using port 5000. The mapping
+    workflow stops that controller before starting ROS motor control.
+  DebHype joystick link: can claim the existing guard. Autonomous arming is
+    refused while manual ownership is held; release does not resume autonomy.
+
+A successful SSH connection does not prove that rosbridge works, and live video
+or a map does not prove that a service request has received a reply.
+
+2. BEFORE A RUN
+
+- Check battery supply, physical condition, scanner clearance and camera
+  alignment. Disconnect the charging supply and remove the lead from the path.
+- Use an open operating area you can observe. Choose a speed appropriate to
+  the actual stopping distance. The configured ceiling is not a measured speed.
+- Open Rover Ops and connect the rover login in Connection & access if needed.
+- Confirm live guard telemetry. Confirm supply disconnected/lead clear in Safety.
+- Start New Map saves/verifies the prior database, closes the prior mapper, and
+  starts a unique fresh database with motors DISARMED. It may take minutes.
+- Prepare mapping preserves an already running session. It is not a fresh map
+  and does not erase old explorer/map state.
+- Check fresh laser, camera, position and map data. Explore requires ten
+  continuous healthy seconds. Review the active forward limit, not only the
+  NEXT MAP SPEED slider. That slider applies only to Start New Map.
+- Choose Explore deliberately. A button press is a request; the live guard and
+  navigation reports provide confirmation. Monitor actual movement directly.
+
+During a run, look for map growth, plausible pose/route, useful camera imagery
+and repeat warnings. Fresh sensors prove data flow, not data quality. Turning
+on lights does not prove that camera tracking or mapping quality has improved.
+
+3. READING ROVER STATUS
+
+Stopped · motors disarmed
+  A fresh guard report confirms the motor gate is disabled. Mapping can still
+  update while stationary. This is not a claim that exploration completed.
+  The generic reason “Operator disarmed” does not identify a specific person;
+  the app also uses disarm during preparation and speed checks.
+
+Checking readiness before Explore
+  The helper is checking navigation lifecycle states and matching speed limits,
+  resuming mapping, and waiting for healthy sensors. Movement is not confirmed
+  by this message. Stop remains available while a request is in progress.
+
+Exploring · travel/turn command active
+  The fresh guard reports autonomous ownership and a nonzero accepted command.
+  This is a command, not measured wheel motion. Compare the odometry speed,
+  camera view and your direct observation.
+
+Armed · waiting for movement commands / no navigation target confirmed
+  The guard remains armed, but its current output is zero or its command
+  stream has timed out. Navigation can pause while planning/changing targets.
+  A prolonged idle state requires inspection; it is not shown as successful
+  completion. Use Stop before approaching or repositioning the rover.
+
+Explorer has no remaining targets
+  A new explorer report said all frontiers were traversed or tried. Some may
+  have been blocked or abandoned. Stop, inspect and save the map. This message
+  never asserts full room coverage. If the app connected after the event,
+  it may not have observed the reason; inspect the older rover log if needed.
+
+Stopped by a sensor interlock / low battery
+  The guard latched a fault. Restoring sensor data does not automatically arm.
+  Read the named sensor or voltage reason, correct it, allow the stable sensor
+  interval, then explicitly request Explore. Do not bypass the interlock.
+
+Rover state is unconfirmed
+  Guard telemetry is missing or stale. The app cannot confirm physical Stop.
+  Check the rover directly, request Stop if the connection is available, and
+  require a new DISARMED report. Reconnect after checking power/network.
+
+Attention notices
+  Navigation timing, mapping data/synchronization, route failures and component
+  errors include the source and last report time. Repeat messages are grouped
+  and counted. Notices expire from current Attention 30 seconds after the last
+  report; they remain in recent history for this connection. Absence of a new
+  warning is not proof that a problem is fixed. The motor guard has priority.
+
+Last observed stop and last navigation result are history. Navigation success
+means a target was reached, not that the entire exploration run completed.
+A retained old navigation result is not interpreted as a newly observed stop.
+
+4. WHAT THE GUARD ACTUALLY CHECKS
+
+Motor modes: DISARMED (off), ARMED (commands allowed), FAULT (latched off).
+Freshness limits at the motor boundary:
+  /scan laser:                 2.5 seconds
+  /oak/rgb/camera_info camera:  3.0 seconds
+  /odom position estimate:     2.0 seconds
+  /info mapping:               6.0 seconds
+Both arrival age and source timestamp/validity matter. Camera health here is
+camera calibration/info data, not a visual-quality test or direct RGB exposure
+measurement. Mapping reference IDs must be valid. Source ages in the panel
+come from the guard; they become unconfirmed when guard telemetry is stale.
+
+Other conditions:
+  Ten continuous healthy seconds before arm.
+  Charging lock file blocks arm; only the operator should clear it after
+    physically disconnecting the supply.
+  Base voltage below 9 V latches a voltage fault. Voltage is not a calibrated
+    battery percentage or runtime estimate. Load can change the voltage.
+  No upstream command for 0.4 seconds requests zero output while staying ARMED.
+  Forward ceiling comes from the session speed profile; reverse limit 0.10 m/s,
+    turn ceiling 0.35 rad/s. Minimum in-place turn behavior can produce 0.20 rad/s.
+  Manual lease: 0.4 second timeout, +/-0.10 m/s and +/-0.25 rad/s limits.
+    Manual ownership blocks autonomous arming even while manually disarmed.
+Software timeout is not a guaranteed stopping distance or a hardware emergency
+stop. Navigation and sensing also have practical limits beyond these checks.
+
+5. COMMON PROBLEMS AND THE NEXT CHECK
+
+Explore appears to start, then returns to disarmed
+  Read the request failure in ROVER STATUS; expand Technical evidence. A service
+  timeout means the reply was not confirmed, not “mapping complete.” Version
+  0.6.1 added reply discovery time and bounded retries for reads/Stop only.
+  Arm is never retried automatically. Confirm current motor state before retry.
+
+/sensor_guard/disarm timed out
+  Stop may have executed despite the missing reply. Only fresh DISARMED telemetry
+  confirms the guard state. Do not treat the request error as confirmation.
+
+/controller_server/get_parameters timed out
+  The app could not verify live speed settings. Fresh topics may still work.
+  Check the read-only parameter query in section 8. Preserve the current map;
+  do not keep starting new maps to resolve a communications problem.
+
+Laser scanner needs attention
+  Stop. Check scanner obstruction, scanner rotation/device connection, and
+  /scan. Sensor wiring/configuration work belongs in a stationary session.
+
+Camera or mapping needs attention
+  Check live video, camera alignment, lighting and fresh source ages. Read
+  mapping-data/synchronization messages. Reconnect video only restarts the
+  viewer; Start camera requests the existing camera service, without arming.
+  Do not change the camera alignment during a mapping session.
+
+Navigation timing warnings
+  Nav2 reported missed scheduling targets. This is not a measured CPU diagnosis
+  and does not alone prove failure. Watch for stalling; Stop if behavior is
+  unexpected. Save evidence before investigating processing load or settings.
+
+No usable route / target failed
+  Inspect obstacles, narrow passages, pose and map. Do not increase speed or
+  relax clearance to force progress. Stop before inspecting/repositioning.
+
+Idle with no targets
+  Review unknown areas and candidate boundaries. A previous map or tried-target
+  state can matter. Save the existing run; use Start New Map deliberately when
+  a new map is actually desired. Explore does not reset the map.
+
+Lights do not seem to help
+  The displayed brightness is a requested value, not a measured light level.
+  Room illumination and camera geometry matter. This app does not measure
+  exposure, feature quality or depth quality; inspect images and saved results.
+
+6. ENDING AND PRESERVING A RUN
+
+Stop -> require fresh DISARMED -> Stop & save map.
+Stop & save pauses RTAB-Map and makes a verified SQLite snapshot on the rover.
+The app queues a verified local download and 3D preparation. Keep the database
+if review processing fails; preparation can be retried without driving.
+Standard control mode saves/verifies first, closes the mapper cleanly, stops
+ROS, then starts the factory app. Stop & save alone leaves mapping paused.
+Start New Map also preserves the previous map; never delete a map to fix startup.
+
+Save a diagnostic report when a problem happens. Add your direct observation:
+what the rover physically did, room lighting, floor/obstacles, approximate time,
+and whether you pressed Stop or changed controllers. Commands and odometry
+cannot fully replace an operator's physical observation.
+
+7. DIAGNOSTIC REPORTS AND LIMITS
+
+Save diagnostic report writes a text file where you choose on this Mac. It
+includes app version, rover address, motor state/freshness, source ages, speed
+limit, voltage freshness, command output, last observed target outcome/stop,
+component message times/counts, original errors and bounded app history.
+No password, camera image or map database is intentionally included. Reports
+can contain equipment/network details and file paths; review before sharing.
+Nothing is uploaded automatically.
+
+Recent component evidence is kept in memory for the current connection, with
+up to 30 grouped message types and 50 app operations. Reconnect/app quit clears
+component evidence. Export before reconnecting. This is not an archival fleet
+logger. The rover's existing logs may contain earlier events not seen here.
+
+8. READ-ONLY SERVICE CHECKS (FOR TECHNICAL DIAGNOSIS)
+
+Use a terminal with existing SSH access. These commands read state; they do not
+arm, resume, publish velocity, change parameters or restart a session.
+
+Connect:
+  ssh ws@100.118.151.26
+
+Container state:
+  sudo -n docker ps --filter name=ugv_rpi_ros_humble
+
+Enter an existing running container shell:
+  sudo -n docker exec -it ugv_rpi_ros_humble bash
+  source /opt/ros/humble/setup.bash
+  source /home/ws/ugv_ws/install/setup.bash
+
+Read guard state (Ctrl-C exits a stream; this form takes one sample):
+  ros2 topic echo /sensor_guard/status --once --full-length --qos-durability transient_local
+
+Read the four values that must agree:
+  Guard field forward_limit_mps
+  ros2 param get /controller_server FollowPath.max_vel_x
+  ros2 param get /controller_server FollowPath.max_speed_xy
+  ros2 param get /velocity_smoother max_velocity
+  The first entry of max_velocity is the forward ceiling.
+
+Read navigation component readiness:
+  ros2 lifecycle get /controller_server
+  ros2 lifecycle get /planner_server
+  ros2 lifecycle get /bt_navigator
+  These should be active for Explore. An active component is not proof of a
+  usable route or obstacle clearance.
+
+Inspect earlier logs from the host shell (exit the container shell first):
+  tail -n 120 /home/ws/ugv_ws/rover-ops-explore.log
+  tail -n 200 /home/ws/ugv_ws/rover-ops-mapping.log
+  Logs append across sessions; compare timestamps and the latest launch.
+  These logs may be large. Do not infer current health from an old warning.
+
+9. DEPLOYED CONFIGURATION BASELINE
+
+Observed December 1, 2026 (Pacific time). Recheck after any update.
+Mac app: Rover Ops 0.7.0, local signed development build; macOS 14+ / Apple Silicon.
+Rover host: Debian GNU/Linux 12; Linux 6.12.115+rpt-rpi-2712; aarch64.
+Container: ugv_rpi_ros_humble
+Image: dudulrx0601/ugv_rpi_ros_humble:ugv_rpi_ros_humble
+Image ID: sha256:b377bdd76b6bd7b8558b4e7b7e4095fd4fb4f88e12a4ee05d895c7f724253faf
+Installed package versions queried in the running container:
+  ros-humble-nav2-bringup:       1.1.16-1jammy.20240824.202758
+  ros-humble-rclpy:              3.3.14-1jammy.20240729.110033
+  ros-humble-rmw-fastrtps-cpp:    6.2.7-1jammy.20240729.100132
+  ros-humble-rtabmap-slam:       0.21.5-1jammy.20240825.061955
+The host is Debian; the container packages carry Ubuntu Jammy version labels.
+explore_lite, camera and vendor workspaces are installed under /home/ws/ugv_ws;
+their exact source commits have not been independently inventoried here.
+
+Rover configuration in /home/ws/ugv_ws:
+  rover_bringup.launch.py: sensor/base launch and guarded serial owner
+  rover_mapping.launch.py: commissioned mapping/navigation template
+  rover_ops_session_*.launch.py: per-session database assignment
+  rover_navigation.yaml: generated navigation configuration
+  rover_sensor_guard.py / rover_manual.py: motor interlock and manual lease
+  rover-ops-speed.json: next/session speed profile (observed 0.65 m/s)
+  rover_charging.lock: operator charging hold when present
+  rover-ops-last-save.json: verified most recent save marker
+  rtabmap-ops_*.db / rtabmap-autonomous_*.db: working map databases
+  *_saved_*.db: preserved verified snapshots
+
+SHA-256 fingerprints of observed rover files:
+  rover_sensor_guard.py
+    4a49abaa2d7ca728b9a773d41277cc4388c7ad94a0ff508cac9232a95fcacf95
+  rover_manual.py
+    e55d38d32e9e0254a78feded3640149d686896ced8340c2c603975f12a702a64
+  rover_mapping.launch.py
+    d7afbc671a9f3fff8c280afb01ac35e2b1931bd2d94666875923c96b23044644
+  rover_bringup.launch.py
+    c27e79f62f9121429a7e48f2c801de73a3e87d7cd7f0ccacc784efa20d58a55e
+  rover_fastdds.xml
+    a48c7a1e7799e9cb080d3e50232d5ddfc8ef00496cbf2cd4986ce4d6e06568d1
+
+Local maintenance sources in the ROS workspace:
+  RoverOps/RoverOps.swift: connection, operations and received telemetry
+  RoverOps/MissionStatus.swift: plain-language interpretations and report export
+  RoverOps/rover_control.py: fixed SSH operation helper and service requests
+  RoverOps/speed_ops.py: verify/install matched speed profile
+  RoverOps/new_map_ops.py: preserve old map and verify fresh session
+  RoverOps/build.sh: build, bundle reviewed resources, and locally sign the app
+
+Mac app resources are sent over SSH for each operation; there is no separately
+installed rover-ops resident service required by the Mac app. Changing an app
+helper changes subsequent requests. Guard/navigation changes are a different
+maintenance operation and must be tested while stationary.
+
+10. MAINTENANCE AND ACCEPTANCE RECORD
+
+Before updates: save the map, Stop and confirm disarmed, record versions and
+configuration hashes, retain a working app/configuration backup.
+After updates: verify startup remains disarmed, telemetry freshness is honest,
+read-only service checks work, and error messages preserve original evidence.
+Perform movement acceptance only with an operator ready in a clear area.
+Record results, conditions, changed files and recovery steps; a passing offline
+test does not establish real wheel response or complete field reliability.
+
+This 0.7 update changes Mac observation, explanations, report export and docs.
+It does not change guard thresholds, speed limits, motor ownership, rover launch
+files or map databases. Unknown causes remain explicitly unknown.
+
+COBRAFLEX — STOCK CONTROLLER (VERSION 0.8.0)
+Select CobraFlex in FLEET. Primary computer is Unassigned; the stock ESP32 is
+the chassis controller. No ROS, mapping, navigation, camera or motor guard is
+assumed. Rover and CobraFlex controls target separate devices. Cmd-period Stop
+targets the selected robot; switching robots does not stop either robot.
+
+Telemetry polls only while the CobraFlex panel is shown, at roughly two-second
+intervals plus request time. Battery is volts; M1/M2/M3/M4 are shown in rpm.
+Feedback older than six seconds, failed reads and changed addresses hide current
+measurements. The commissioned MAC must match D8:3B:DA:4D:66:54. Set a new local
+IPv4 address if DHCP changes it; successful addresses are remembered on this Mac.
+Wi-Fi credentials returned by firmware are not retained or logged by the app.
+
+Monitoring never sends drive commands. The sole motor command available is
+L=0,R=0 through Stop; it verifies identity first and checks up to five feedback
+samples. Three successive samples within +/-0.5 rpm are labelled near zero.
+This does not disarm the controller, establish ownership, or prevent remote
+control input. A failed or delayed network request cannot guarantee a stop.
+No driving controls are commissioned in this version. The stock HTTP interface
+retains its existing local-network access; this is not an authenticated motor
+guard or a deployment approval. Session event history is bounded and in memory.
+
+Physical movement was previously observed with a 20 rpm, 0.6-second pulse.
+Lower 1 rpm/0.2-second and 5 rpm/0.3-second pulses gave no visible displacement.
+These are observations, not commissioned speed limits. User subsequently
+required no movement because cats are surrounding the chassis. Primary compute
+selection awaits internal clearance, top mounting and available power details.
+
+TEST MAPPING AND SAVED STOP DIAGNOSTICS (0.9.0)
+For disposable runs: connect, confirm Supply disconnected; lead clear, click
+Test mapping, wait for DISARMED and healthy sensors, then click Explore.
+Test mapping skips the previous-map backup and creates a fresh rtabmap-test_
+database. It leaves existing files in place. The mapper must still close cleanly.
+Explore and Test mapping do not ask for biometric authorization. Sensor checks
+and explicit fault resumption still apply. Start New Map retains save-first
+behavior; Stop & save remains available when a test run is worth retaining.
+
+Saved stop diagnostics appear in Rover Status and survive reconnects and app
+restarts. Expand a saved incident or export a diagnostic report to inspect the
+state at that time. They are historical, never a claim about current safety.
+Up to 50 incidents across rovers are stored locally. The app must be running and
+connected to capture new evidence. Navigation target changes are counted
+separately from route publications, since a path update can retain the same goal.
+The app captures prolonged forward inactivity, route failures, explorer target
+exhaustion, motor faults, and connection loss without restarting autonomy.
+
+LOSS OF SSH / FROZEN ROVER COMPUTER
+Current stop controls require functioning rover software. The motor-command
+timeout is enforced by the ROS guard, not demonstrated here as a firmware
+watchdog. A frozen host cannot be assumed to send zero. The existing Meshtastic
+collector and GGWave listener do not implement an independent motor cutoff.
+This update does not establish remote emergency-stop capability.
+
+Required follow-up: verify controller firmware behavior on command loss while
+wheels are restrained/raised; provide a controller-level heartbeat timeout that
+stops and latches without the main computer; and provide an independent remote
+stop path to motor enable/cutoff. A stop must not be undone by reconnecting or
+rebooting. Keep the physical stop accessible. A host restart watchdog can aid
+recovery only after motor-disable behavior has been verified. Diagnose the
+reported lockup separately using host power, temperature, memory, disk and logs
+from before the outage; the lost SSH connection alone does not identify why.
+
+SERIAL TIMEOUT CONTAINMENT (0.9.1)
+The guarded driver catches serial timeouts/disconnections from inherited
+pan/tilt and LED callbacks. An accessory serial fault latches FAULT, disables
+manual drive authorization, requests zero motor output, and pauses/cancels
+autonomy. Accessory requests are suppressed while faulted and are never
+replayed automatically. A failed zero write does not claim successful output.
+The guard remains alive to report status while serial writes fail. Recovery
+does not automatically rearm. This does not repair a physical serial failure
+or establish that a command reached the controller.
+
+STARTUP OVERHEAD AND HOST HISTORY (0.9.2)
+Audio/environment polling pauses during mission requests and normally polls
+every ten seconds. Accessory status checks already paused while busy. Status
+freshness rules and explicit refresh after sending remain in effect.
+The optional radio collector waits quietly with connected=false while its
+commissioned USB node is absent; it never substitutes another serial port.
+The independent rover-health-recorder writes a five-second host/process sample
+to ~/.local/state/rover-health/health.jsonl, with up to three rotated backups
+and a 16 MB total bound. It records CPU, I/O wait, memory, swap, temperature,
+blocked processes, process roles/counts, boot ID and top CPU/memory users.
+It contains no command arguments, credentials, images, ROS requests or control
+logic. Files are retained across reboot; writes are synced every fifteen
+seconds. It diagnoses future stalls; it does not claim to prevent all stalls.
+
+ON-DEMAND CAMERA PREVIEW (0.9.3)
+Video starts OFF. Choose Show preview to request it; Hide preview releases it.
+Leaving the Rover panel, hiding/minimizing the app window, closing its view,
+changing robot connection or reconnecting the main app turns preview off.
+Returning does not automatically resume it. This applies to both ROS and
+Standard-mode viewer connections. Sensor health and mapping are independent
+of whether the operator has requested video.
+
+ROS preview uses only /rover/preview/image/compressed: JPEG, at most 640 x 360,
+one frame/second and 32 KiB per image. The byte limit includes adaptive JPEG
+quality/downscaling for unusually detailed scenes. The viewer does not fall
+back to raw RGB or full-size compressed camera streams if preview is missing.
+The dedicated helper reads the unchanged /oak/rgb/image_rect only when a
+preview viewer is subscribed, releases that subscription within one second
+of the last viewer leaving, and encodes nothing without demand. It has no
+serial/device access or camera-control service calls. Original RGB/depth
+acquisition, mapping subscriptions, calibration and SLAM settings are unchanged.
+Standard mode retains the factory MJPEG format only after Show preview; the
+ROS size/rate caps do not apply to that existing factory server.
+
+MAP-FIRST OPERATIONS & NAVIGATION FEEDBACK (0.10.0)
+The main Rover view fits one window: compact safety status, navigation progress,
+large map and Test mapping / Explore / Stop & save. Stop stays fixed in the
+sidebar. Video is a separate on-demand window; closing it releases demand.
+Tools & sensors contains accessories, pose, speed settings and map-file actions.
+Details opens full fault evidence, history and diagnostic export. No warning
+list or camera panel consumes the main map area. Faults remain visible at top.
+
+Nav2 goal states are distinct: Accepted, Executing, Canceling, Reached, Canceled,
+Failed. Status uses the newest goal by creation time, canonical UUID matching,
+and rejects older stamped status reports and terminal-to-running regressions.
+Matching feedback at up to 1 Hz supplies route distance remaining, elapsed time,
+estimated time left and recovery count. Odometry speed is shown separately.
+Reports expire after five seconds without new status or matching feedback.
+Old meters are hidden, not extrapolated. Retained completed goals are labelled
+Last reported and are not new stop incidents on reconnect. Reordered/duplicate
+feedback does not refresh liveness. Replanning can increase remaining distance;
+the displayed distance change is not a stall diagnosis or mapping reward.
+
+This release changes only observation and presentation. Navigation controller,
+planner, explorer, timeout, motor guard, preview and camera settings unchanged.
+
+Humble bridge compatibility: rover_navigation_feedback.py reads Nav2's generated
+action feedback locally and relays only goal UUID, route distance, elapsed/
+estimated durations and recovery count as small JSON on /rover/navigation/feedback.
+It publishes at most once per second, drops stale/invalid samples and does not
+replay cached feedback when no observer was present. It cannot submit goals,
+arm motors, change parameters, or publish movement commands.

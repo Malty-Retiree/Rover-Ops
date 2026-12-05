@@ -1,0 +1,91 @@
+{
+  "audit_date": "2026-11-29",
+  "app_version": "0.3.0",
+  "assessment": "Engineering triage only; not ready for App Store submission",
+  "findings": [
+    {
+      "code": "MAS-001",
+      "priority": "blocker",
+      "title": "Installed app is not sandboxed",
+      "evidence": "No enabled App Sandbox entitlement in the installed signature"
+    },
+    {
+      "code": "MAS-002",
+      "priority": "blocker",
+      "title": "Development signing only",
+      "evidence": "Installed signature is ad hoc, not a Store distribution archive"
+    },
+    {
+      "code": "MAS-003",
+      "priority": "blocker",
+      "title": "No Xcode submission project",
+      "evidence": "Current build uses swiftc and a hand-written app bundle"
+    },
+    {
+      "code": "META-CFBundleVersion",
+      "priority": "gap",
+      "title": "Build number is missing",
+      "evidence": "Installed Info.plist has no CFBundleVersion"
+    },
+    {
+      "code": "META-LSApplicationCategoryType",
+      "priority": "gap",
+      "title": "Application category is missing",
+      "evidence": "Installed Info.plist has no LSApplicationCategoryType"
+    },
+    {
+      "code": "META-NSLocalNetworkUsageDescription",
+      "priority": "gap",
+      "title": "Local network purpose string is missing",
+      "evidence": "Installed Info.plist has no NSLocalNetworkUsageDescription"
+    },
+    {
+      "code": "NET-001",
+      "priority": "review",
+      "title": "Broad transport-security exception",
+      "evidence": "Installed app enables NSAllowsArbitraryLoads"
+    },
+    {
+      "code": "PRIV-001",
+      "priority": "gap",
+      "title": "No packaged privacy manifest",
+      "evidence": "Candidate files in Distribution are not part of the installed app"
+    },
+    {
+      "code": "ARCH-001",
+      "priority": "review",
+      "title": "SSH subprocess architecture needs sandbox proof",
+      "evidence": "RoverOps.swift launches system SSH and uses an askpass helper"
+    },
+    {
+      "code": "PRODUCT-001",
+      "priority": "gap",
+      "title": "Personal network endpoints remain",
+      "evidence": "RoverOps.swift:86; RoverOps.swift:406"
+    },
+    {
+      "code": "PRIV-002",
+      "priority": "review",
+      "title": "Review preference API privacy declaration",
+      "evidence": "Candidate UserDefaults reason requires final code and SDK inventory review"
+    },
+    {
+      "code": "PRIV-003",
+      "priority": "gap",
+      "title": "Diagnostics use fixed temporary paths",
+      "evidence": "Review container storage, consent and sensitive data handling before release"
+    },
+    {
+      "code": "QA-001",
+      "priority": "manual",
+      "title": "Live hardware and signed sandbox tests required",
+      "evidence": "Static checks cannot verify stop behavior, map preservation, exports or robot compatibility"
+    },
+    {
+      "code": "REVIEW-001",
+      "priority": "manual",
+      "title": "App Review access and privacy materials required",
+      "evidence": "Prepare reviewable operation without access to the owner\u2019s private network"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "out": "{\"backup\": \"/home/ws/ugv_ws/rover_mapping.launch.py.before-preview-20261204_105454\", \"mapping_acquisition_unchanged\": true, \"launcher_sha256\": \"136c67d8a820eae189bea26c78d6f32a60a03b95c858c0133149e8c9039be1dc\", \"preview_sha256\": \"a91b0b8b1068e65a8c2c84a30496055f0d7bd309ef96e5925c14f52215f0dc56\", \"camera_config_sha256\": \"7cfe84c39c800279c8d6272bfa421e023edd57ab21d8ba65394685860ff6c2d3\"}\n",
+  "err": "",
+  "returncode": 0
+}

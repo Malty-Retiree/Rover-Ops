@@ -1,0 +1,32 @@
+ROVER OPS 0.8.0 — COBRAFLEX ACCEPTANCE — DECEMBER 1, 2026
+
+Installed: /Users/andrewr.tucker/Applications/Rover Ops.app
+Backup: /tmp/RoverOpsBuild/Rover Ops before 0.8.0.app
+Native UI left open on CobraFlex, CONTROLLER ONLINE, identity verified.
+Observed in installed app: 11.80 V; -56 dBm; four wheel speeds 0.0 rpm;
+odometry counters left -160, right -106. Stock ESP32 chassis controller.
+Primary compute Unassigned. No additional onboard computer is assumed.
+
+Validation:
+- Signed build and strict signature verification passed.
+- Cobra model regressions passed: read-only polling, identity mismatch prevents
+  command, invalid/offline samples, six-second expiry, address changes,
+  near-zero Stop verification, non-resting Stop result, private IPv4 validation.
+- Existing Rover mission-status regression harness passed.
+- Layout rendered and inspected; installed native UI separately inspected.
+- Live adapter read-only identity/feedback passed; installed app then showed
+  live controller data. Initial transient offline state recovered through polling.
+- No hardware Stop or drive action was invoked during integration validation.
+  Stop was tested using a fake controller only. No firmware/config changes.
+
+Operating boundaries:
+Monitoring and explicit Stop only. Stock HTTP has existing access rules;
+identity checking is not authenticated transport. No motor ownership, ROS guard,
+hardware emergency stop, autonomy or professional deployment approval is implied.
+Cmd-period targets selected robot only. Fleet selection does not stop robots.
+Cats are near the robot: user requires NO MOVEMENT.
+
+Hardware follow-up:
+Primary compute remains to be selected after measuring usable internal cavity,
+connector and ventilation clearance, top-rail mounting, power and workload.
+Do not assume generic vendor cavity drawings describe this installed battery.

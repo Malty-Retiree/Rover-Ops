@@ -1,0 +1,41 @@
+{
+  "checks_passed": [
+    "Missing request token",
+    "Foreign origin",
+    "UTF-8 length bound",
+    "Unknown audio mode",
+    "Unknown device",
+    "Microphone and rover health"
+  ],
+  "joystick": {
+    "axes": 6,
+    "buttons": 6
+  },
+  "station_totals": {
+    "sent": 1,
+    "received": 3
+  },
+  "stock": {
+    "updated_at": 1796091991.402682,
+    "voltage": 11.91,
+    "cpu_temperature": 57.1,
+    "cpu_percent": 3.2
+  },
+  "station_messages": [
+    {
+      "text": "DebHype rover link check",
+      "direction": "RX",
+      "status": "received"
+    },
+    {
+      "text": "iphone ack",
+      "direction": "RX",
+      "status": "received"
+    },
+    {
+      "text": "ip\u0018onek)/\u0000\ufffd",
+      "direction": "RX",
+      "status": "received"
+    }
+  ]
+}

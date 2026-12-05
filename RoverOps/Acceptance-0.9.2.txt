@@ -1,0 +1,39 @@
+ROVER OPS 0.9.2 — DECEMBER 3, 2026
+
+Repeated-outage investigation:
+The 0.9.1 serial guard fix remains installed. The latest retained guard report
+was DISARMED, healthy and zero-commanded. No new guard callback crash was found.
+Independent host samples immediately before reboot had about 41% memory
+available, swap about 28% used and 1-minute load about 13 on four cores. This
+run does not establish the same memory-exhaustion pattern as the earlier outage.
+The operator reports the rover was stationary, waiting for Explore. Full
+connection loss was reported after the fact, without contemporaneous independent
+connectivity probes for this occurrence. Its root cause is unresolved.
+
+Installed changes:
+- Optional-radio collector waits for its exact commissioned USB serial identity
+  instead of crashing/restarting while intentionally absent. It retains a live
+  read-only disconnected endpoint, responds to Stop signals while waiting, and
+  never substitutes another serial port. Existing reconnect behavior retained.
+- Read-only rover-health-recorder service samples /proc host/process state every
+  five seconds; persistent rotating logs bounded to 16 MB, mode 600, boot IDs,
+  CPU/I/O wait, memory/swap, temperature, blocked processes, roles and top users.
+  No command arguments, credentials, images, ROS control or restart logic.
+- Audio/environment app polling pauses during mission requests, normally uses
+  ten seconds instead of five. Accessory polling already paused while busy.
+
+Validation: four recorder unit tests, fourteen radio collector/metrics/HTTP
+checks, fifty-one app/helper regressions and native capability harness passed.
+Signed 0.9.2 build installed at the existing Rover Ops 0.9.app path. Running app
+not restarted; reopen once to activate the native polling change.
+Radio service remains active with unchanged restart count after installation;
+health samples persist and recorder has no restarts. Production mapping remains
+stopped. The operator approved a 90-second stationary startup test. It passed: all
+observed guard reports DISARMED with zero output; sensors became healthy;
+SSH checks returned in 0.29–0.39 seconds. Test mapping was closed afterward.
+No Explore/arm request was issued. Raw-preview probe transferred 70,046,557
+bytes in 20 seconds and raised sampled total CPU from about 45% to 66%.
+This test did not reproduce or establish the cause of the reported outage.
+
+Evidence: RoverOps/Incidents/2026-12-03-repeat-outage*.json and
+2026-12-03-reliability-install.json.

@@ -1,0 +1,69 @@
+ROVER OPS 0.7.0 — ACCEPTANCE & CHANGE RECORD
+December 1, 2026 · Pacific time
+
+Delivered
+- Installed app: /Users/andrewr.tucker/Applications/Rover Ops.app
+- Version: 0.7.0; local signature verified after installation.
+- Previous app retained: /Users/andrewr.tucker/Applications/.RoverOps-before-0.7.0.app
+- Operator guide: RoverOps/Operator-Guide.txt; identical copy bundled in the app.
+- New status model/UI: RoverOps/MissionStatus.swift.
+- Integration: RoverOps/RoverOps.swift, RoverOps/RoverConsole.swift.
+- Packaging: RoverOps/build.sh; guide bundled and new source compiled.
+- Regression harness: RoverOps/TestMissionStatus.swift.
+
+Behavior
+Shows fresh guard state, accepted commands versus measured movement, current
+sensor freshness, charging/manual ownership, readiness requests, stop request
+confirmation, latched faults and actionable request failures. Observes /rosout
+for frontier exhaustion, timing/data/route warnings and component errors.
+Untranslated warnings retain source and exact original message. Displays
+last-observed stop and navigation result as history. Does not infer complete
+room coverage, useful camera detail or a physical stop from absent telemetry.
+
+Verification
+- 47 Python regression tests passed.
+- Existing native mission/camera/pose/accessory harness passed.
+- New native status harness passed: lost-reply ambiguity; stale guard versus
+  confirmed disarm; accepted travel/turn commands; output timeout; manual owner;
+  charging, voltage, sensor, serial and generic faults; pending Stop; explorer
+  exhaustion versus pause/resume; warning counts and expiry; preserved evidence;
+  retained terminal navigation state and newest-goal selection.
+- Failure panel rendered and visually inspected for readable text and wrapping.
+- App built and local signature verified.
+- Separate preview application observed the live rover without arm, velocity,
+  resume, map creation or mode-change commands.
+- Native panel displayed live travel/turn commands, sensor freshness and new
+  component warnings. Bundled guide opened successfully.
+- Native Save diagnostic report wrote /tmp/Rover-Ops-0.7-Validation.txt; file
+  read back and verified to contain version, live guard/freshness, latched stop,
+  source messages, source timestamps and app history.
+- Original operator process/window was left open; installed update takes effect
+  when the operator quits and reopens the app. No active review/download was
+  interrupted. No robot-side script, map or service was changed by this update.
+
+Observed field event, not resolved by this display update
+At approximately 15:48:38 Pacific, the guard latched FAULT with reason
+"mapping: stale/invalid frame". RTAB-Map also reported no input data for five
+seconds. Navigation cancellation followed. Later source ages were fresh again,
+while the fault remained latched as designed. Physical cause was not established;
+load, synchronization and input quality were not independently isolated. A
+second observing app was present during this test; a causal contribution was
+not measured. The preview was quit after testing and the original control
+window was returned. No automatic or assistant-requested rearm was performed.
+Do not treat this release as a correction to the underlying mapping stall.
+
+Known practical limits
+- Component history is memory-only, begins at connection, resets on reconnect,
+  and is bounded to 30 grouped types and 50 app operations. Export before reset.
+- Current warnings expire 30 seconds after last report; this is recency, not a
+  guarantee of resolution. More than three notices are available in the report.
+- Original tracebacks remain in technical evidence; general errors may require
+  the guide's read-only checks and direct equipment inspection.
+- The Mac viewer is not a hardware emergency stop or a quality/coverage survey.
+
+Rollback while stationary
+Save current evidence/map and confirm a safe stopped rover first. Quit Rover Ops.
+Retain the 0.7.0 bundle separately, restore the preserved prior app to its original
+installed path, verify its local signature and reopen. No rover-side rollback is
+needed for this observer-only release. The retained prior app has the 0.6.1
+startup timeout repair but does not have the explained-status panel.

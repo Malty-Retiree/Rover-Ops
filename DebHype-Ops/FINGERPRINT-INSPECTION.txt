@@ -1,0 +1,53 @@
+FOLLOW-UP RESULT — NOVEMBER 30, 2026
+The operator tested locally. Existing enrollment returned verify-no-match on
+four attempts. A new left-index-finger enrollment completed, but verification
+of that fresh enrollment also returned verify-no-match. Matching is unreliable
+with the present setup. No driver/PAM changes or Ops biometric gate were made.
+User wants fingerprint support repaired eventually and accepts the password-
+protected user account for Ops in the meantime. Earlier "untested" and "next
+step" notes below describe the initial inspection, not the final test outcome.
+
+DEBHYPE FINGERPRINT INSPECTION — NOVEMBER 30, 2026
+
+Reader: ELAN USB 04f3:0c4b; detected by fprintd as ElanTech Fingerprint Sensor.
+Properties: six enrollment stages, reported scan type swipe.
+Installed official Debian packages: libfprint-2-2 1:1.94.5-1, fprintd 1.94.2-2,
+libpam-fprintd 1.94.2-2. Device enumeration succeeds, but matching is untested.
+
+Also installed: biometric-auth 0.9.71, biometric-driver-community-multidevice,
+biometric-utils, libpam-biometric 1.2.2.1, ukui-biometric-manager.
+biometric-authentication.service is enabled and failed with SIGSEGV at startup.
+The common-auth chain enables BOTH pam_biometric.so and pam_fprintd.so before
+password authentication. The packaged pam-biometric profile explicitly lists
+fprintd as conflicting. This is a confirmed configuration conflict; its role
+in failed fingerprint enrollment/verification has not yet been established.
+The biometric PAM module exists in /lib/security, and fprintd's module exists
+in the architecture-specific security directory. Neither was found missing.
+Package verification reported a modified UKUI configuration file; core fprintd,
+libfprint and PAM package files otherwise passed dpkg verification.
+
+fprintd-list from SSH is denied by PolicyKit. Installed policy allows verify
+only for an ACTIVE LOCAL session; enrollment also requires self-authentication.
+These access rules were preserved. No broad PolicyKit exception was added.
+
+NEXT STEP
+Log in at DebHype's own keyboard in a desktop or a local text console, then run:
+  ~/.local/bin/rover-fingerprint-check
+This lists enrolled finger names and attempts verification. It does not enroll,
+delete, export or replace fingerprints, and does not change authentication.
+If no fingers are enrolled, report that rather than replacing any enrollment.
+If verification matches, repeat several times before implementing an Ops gate.
+If it fails, capture only command errors/match status and diagnose the driver.
+Do not transmit raw biometric templates or request passwords in chat.
+
+No login/PAM settings, drivers, fingerprints, passwords or Ops authorization
+behavior were changed by this inspection. Ops is not fingerprint-locked yet.
+Password access and the existing local-only Ops policy remain intact.
+Any proposed PAM cleanup should be backed up and staged for local administrator
+execution, with password fallback checked before changing the Ops unlock flow.
+
+Sources:
+https://fprint.freedesktop.org/supported-devices.html
+https://fprint.freedesktop.org/fprintd-dev/Device.html
+The upstream supported-device list describes development support and alone
+is not proof that the installed driver reliably matches this exact sensor.

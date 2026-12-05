@@ -1,0 +1,6 @@
+{
+  "stage": "/tmp/rover-preview-test-58b49021db4643f19b1d8fede1f9573e",
+  "returncode": 0,
+  "out": "\n",
+  "err": "test_no_viewer_no_input_subscription_and_one_fps_with_viewer (__main__.PreviewTests) ... ok\ntest_noisy_image_still_fits_byte_budget (__main__.PreviewTests) ... ok\ntest_size_color_and_unchanged_source (__main__.PreviewTests) ... ok\ntest_small_source_is_not_upscaled (__main__.PreviewTests) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 8.626s\n\nOK\n\n"
+}

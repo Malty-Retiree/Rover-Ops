@@ -1,0 +1,157 @@
+WAVESHARE CONTROLS — ROVER OPS DESIGN NOTES
+Reviewed November 29, 2026. Planning only; no robot commands or app changes.
+
+Starting reference:
+https://www.waveshare.com/wiki/01_JupyterLab_Basics_and_Robot_Introduction
+
+Reading scope and limits
+The introduction lists lessons 02–31. Direct wiki retrieval returned HTTP 403.
+Reviewed search-indexed Waveshare text for the introduction and most lessons,
+including their example code where available. Some topics were available under
+renamed or renumbered pages; for live notebook video and button capture, only
+Jetson counterparts were retrievable. This is a first integration assessment,
+not confirmation that all notebook files or the installed firmware match.
+
+Existing application
+Reviewed RoverOps.swift, rover_control.py, rover_sensor_guard.py,
+rover_bringup.launch.py, and the Rover Ops section of HyperView-Handoff.txt.
+The native Mac app currently shows a ground map, plan, voltage, speed, loop
+closures, sensor readiness and mission state. It prepares mapping, requests
+exploration, disarms motors, saves verified map snapshots and exports them.
+Standard control mode saves and closes ROS before starting the factory app.
+The existing Stop targets the ROS guard; it does not stop factory-mode driving.
+
+Suggested app organization (proposal)
+Keep Mission as the current mapping workspace. Add Drive & Camera for live
+video, manual driving, lights and installed pan-tilt hardware. Add Media for
+photos, recordings and time-lapse. Add Vision for optional detection overlays.
+Keep connection, hardware identification and configuration in Settings.
+Show the active control mode and keep a mode-appropriate Stop visible.
+
+Lesson-to-feature map
+01 Architecture/Jupyter: engineering reference; notebooks are not required
+   for a native control interface.
+02 Chassis motion: manual hold-to-drive, steering and a bounded speed selector.
+03 Pan-tilt/lights: separate chassis/headlight controls; brightness; pan/tilt,
+   center, presets and stop where the corresponding hardware is installed.
+04 OLED: short mission/connection/fault status with a restore-default action.
+05 Notebook widgets: translate interaction ideas into native Mac controls.
+06 Feedback: wheel speeds, IMU attitude and optional gimbal position; retain
+   freshness indicators and distinguish measured values from commanded ones.
+07 JSON transport: internal implementation reference.
+08 Command set: use a narrow list of supported operations and validated values.
+09 Boot commands: inspect initialization before changing feedback or modules.
+10 Audio: sound picker, playback, volume and stop on supported audio hardware.
+11 TTS: bounded text entry and speak/stop actions using the rover speaker.
+12–13 Video: camera preview with frame freshness and connection state.
+14 Time-lapse: interval, capture count, disk budget and explicit start/stop.
+15 Motion detection: optional scene-change overlay and capture events.
+16 Button capture: one photo per request, confirmation, gallery and export.
+17 Face example: label as face detection; the cascade does not identify people.
+18 Object detection: labels and confidence overlays, initially observation only.
+19 Color detection: target color and adjustable color range with preview.
+20 Color tracking: optional pan-tilt target tracking after manual control works.
+21 Line following: experimental preview first; the example leaves actual motor
+   output commented out and is not a commissioned navigation mode.
+22 Hand landmarks: optional overlay; gesture-to-command behavior needs design.
+23 MediaPipe faces: face detection/features, not personal identity recognition.
+24 Pose: optional body-landmark overlay.
+25 Web forms: request/response patterns; no need to copy the web interface.
+26 Program architecture: inspect installed app.py, robot_ctrl.py, base_ctrl.py
+   and audio_ctrl.py to find operations already available in factory mode.
+27 YAML: read installed capability/configuration values before mapping controls.
+28 Startup: preserve stationary startup; no automatic motion or rearming.
+29–30 Commands: turn useful actions into named controls with validated inputs.
+31 Remote access: existing handoff describes Tailscale; another remote-access
+   service is not currently needed for this proposal.
+
+Integration requirements inferred from the local implementation
+1. One owner of the chassis serial connection. In ROS mode, extend the guarded
+   owner with supported accessory operations; do not create a second serial
+   writer using the tutorial BaseController examples. In factory mode, use
+   verified factory operations and a separately verified stop path.
+2. One selected motion source. Manual driving must pause/cancel autonomous
+   navigation and prevent competing commands before accepting manual input.
+   Keep the guard, speed ceilings, charging hold and explicit rearming.
+   The guard currently requires mapping health, so independent manual mode
+   needs its own deliberate readiness design rather than bypassing that gate.
+3. Manual movement needs a rover-side short command lease, release-to-stop,
+   and stop on focus loss/disconnect. The existing upstream timeout is useful,
+   but is not by itself a complete manual-versus-navigation ownership policy.
+4. Camera preview and analysis should reuse the commissioned OAK image stream
+   during ROS mapping. Tutorial Picamera2/OpenCV camera acquisition is not a
+   drop-in substitute. Verify processing and bandwidth load against full RGB,
+   depth and SLAM delivery, rather than camera metadata alone.
+5. Confirm whether the mapping camera moves with the gimbal. Moving a camera
+   whose mounting transform is assumed fixed can invalidate mapping geometry;
+   initially restrict that gimbal during mapping unless transforms support it.
+6. Installed hardware/firmware must establish angle limits. The pan-tilt lesson
+   describes tilt down to -45 degrees, while the command reference and tracking
+   example use -30 degrees. Some speed/acceleration values of zero mean maximum,
+   so zero must not be treated as a universally slow setting.
+7. Return requested/accepted/observed states separately. A successful send is
+   not proof of stopped wheels, attained gimbal angle or switched lighting.
+8. Keep audio, media and vision work outside the motor-guard execution path.
+   Detection alone does not establish obstacle clearance. Scene-change alerts
+   also need to account for motion of the rover or gimbal itself.
+
+Suggested implementation order
+A. Verify capabilities and operations in the installed factory and ROS drivers.
+B. Add camera preview and lights while stationary; check sensor performance.
+C. Add hardware-verified pan-tilt with limits and mapping restrictions.
+D. Add manual driving with exclusive ownership and both-mode stop validation.
+E. Add snapshots, media export, recording, audio and time-lapse.
+F. Add detection overlays, then separately evaluate tracking/line behavior.
+
+Selected primary references
+https://www.waveshare.com/wiki/02_Python_Chassis_Motion_Control
+https://www.waveshare.com/wiki/03_Pan-Tilt_Control_and_LED_Light_Control
+https://www.waveshare.com/wiki/04_OLED_Screen_Control
+https://www.waveshare.com/wiki/06_Get_Chassis_Feedback
+https://www.waveshare.com/wiki/08_Slave_Device_JSON_Instruction_Set
+https://www.waveshare.com/wiki/11_Text_to_Speech_%28TTS%29
+https://www.waveshare.com/wiki/12_Image_Transmission_Based_on_Flask
+https://www.waveshare.com/wiki/14_Time-lapse_Photography
+https://www.waveshare.com/wiki/15_OpenCV_Motion_Detection
+https://www.waveshare.com/wiki/17_OpenCV_Face_Recognition
+https://www.waveshare.com/wiki/18_Object_Recognition_Based_on_DNN_%28Deep_Neural_Network%29
+https://www.waveshare.com/wiki/20_Color_Tracking_Based_on_OpenCV
+https://www.waveshare.com/wiki/21_Auto_Driving_of_Patrol_Lines_Based_on_OpenCV
+https://www.waveshare.com/wiki/26_Introduction_to_Main_Program_Architecture
+https://www.waveshare.com/wiki/27_YAML_Configuration_File_Settings
+https://www.waveshare.com/wiki/29_Custom_Command_Line_Functionality
+https://www.waveshare.com/wiki/29_Web_Command_Line_Application
+
+Before implementation, resolve missing exact lesson versions against the
+installed tutorial_en notebooks and compare the installed command definitions.
+
+OPERATOR LAYOUT DIRECTION — November 29, 2026
+Preserve the existing visual style. Use a wide main camera across the top;
+place driving, safety, lights and pan-tilt in bounded panels below. Keep XYZ
+and heading visible with a named reference frame, plus map and mission tools.
+Software update checks and calibration are deferred. ConsolePreview.swift and
+Console-Layout-Preview.png are a disconnected visual study, not an installed
+application change. The preview intentionally contains no real telemetry.
+
+APRILTAGS — follow-up research
+The operator noticed AprilTags in the library. The upstream Waveshare ugv_ws
+README confirms apriltag_ros and ugv_vision examples: apriltag_ctrl,
+apriltag_track_0, apriltag_track.launch.py, apriltag_track_1 and
+apriltag_track_2. These include movement and tracking examples; do not launch
+these as a passive calibration check. The documented family is tag36h11, and
+the target tracking example specifies a size of 0.08 metres. That is a demo
+setting, not a measurement of any operator-owned tag.
+https://github.com/waveshareteam/ugv_ws#readme
+
+AprilRobotics documents tag pose estimation from known physical tag size and
+camera focal lengths/principal point. This estimates a tag relative to the
+camera; it does not by itself calibrate the camera, establish the chassis pose
+in the map, or account for pan-tilt motion.
+https://github.com/AprilRobotics/apriltag#pose-estimation
+
+Potential later feature: Calibration & Reference Checks. First provide a
+stationary tag overlay, ID/family, configured physical size, relative pose,
+measurement quality and age. A tag mounted at a surveyed map location could
+support an independent pose check if camera-to-chassis transforms are known.
+A reference alignment or calibration update would need a separate deliberate
+workflow. Confirm the installed packages and actual camera before implementation.

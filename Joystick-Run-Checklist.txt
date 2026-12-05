@@ -1,0 +1,51 @@
+DEBHYPE — SHORT MANUAL MAPPING WORKFLOW
+Proven with the operator December1,2026. Keep the controls centered for a full
+second BEFORE tapping Ready; release Ready and all other buttons afterward.
+
+START — supply disconnected, lead clear, camera aligned
+  ~/.local/bin/rover-ops robot new-map --confirm --lead-clear --speed 0.10
+This automatically stops app.py through its controller, saves the prior map,
+and starts a fresh ROS mapping session DISARMED. Do not kill app.py by hand.
+If startup reports uncertain verification, inspect the current session rather
+than repeating New map. It may already be recording.
+
+CONNECT, STILL DISARMED
+  ~/.local/bin/rover-ops joystick connect
+  ~/.local/bin/rover-ops joystick
+Require confirmed connection, DISARMED, no bad sensors or charging hold.
+Center/release for1s, tap/release CENTER THUMB Ready, then wait1s.
+
+EXPLICIT ARM — choose the actual physical setup
+Supported wheels test:
+  ~/.local/bin/rover-ops joystick arm --confirm --lead-clear --wheels-up
+After commissioning, clear floor:
+  ~/.local/bin/rover-ops joystick arm --confirm --lead-clear --floor-clear
+Check fresh ARMED acknowledgement. Hold TRIGGER while centered, then move.
+Stick forward/back = travel, twist = yaw. Ceiling0.10m/s, yaw0.25rad/s.
+TOP-LEFT = Stop. Trigger release stops/disarms. To continue after a release,
+repeat center/Ready/explicit arm. No automatic rearm. Throttle unassigned.
+
+FINISH — PARK, RELEASE TRIGGER, THEN
+  ~/.local/bin/rover-ops joystick stop
+  ~/.local/bin/rover-ops joystick disconnect
+  ~/.local/bin/rover-ops robot control --confirm
+The final command is the complete finish: disarm, pause, verified database
+snapshot + ground map, SIGINT/clean mapper exit, ROS shutdown, Standard app back.
+It returns the saved paths and integrity result. If saving/mapper close fails,
+it refuses the mode switch. Never force-kill the mapper to save a few seconds.
+The robot save subcommand is a checkpoint: it pauses/saves but leaves ROS up.
+
+BRING THE MAP BACK TO THE MAC
+Use Mac Rover Ops Saved maps / review-latest workflow, or copy the returned
+saved .db and .pgm/.yaml paths over SSH. Verify the copy before removing anything.
+This is a local transfer, not external publication. The December1 proof run is
+saved under Maps/2026-12-01-Joystick-Workflow in this Mac's ROS workspace, with
+the rover result and size/hash/database verification manifest.
+
+TODAY'S PROOF
+Operator confirmed forward wheels + stop, opposite-side twist + stop, then a
+short untethered floor pass. Real guard caps and trigger-release disarm observed.
+Final floor odometry approximately x0.431m,y0.197m (pose, not path length);
+last observed voltage under load9.91V. No percentage/runtime claim. Data includes
+the stationary setup and wheels-up checks before the floor pass.
+Read Joystick-Live-Control-2026-12-01.txt for implementation, limits and rollback.

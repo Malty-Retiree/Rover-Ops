@@ -1,0 +1,76 @@
+DEBHYPE ROVER OPS — OFFLINE PARITY AUDIT
+December 4, 2026
+
+SCOPE
+Read-only inventory while the rover is intentionally powered off. No deployed
+files, services, rover state, motor state, ROS mode, map, or Mac application
+were changed.
+
+CONNECTIVITY
+- DebHype Tailscale SSH: connected as winhype.
+- DebHype rover-ops user service: active.
+- Rover Tailscale SSH (ws@100.118.151.26): timed out on port 22. This is
+  expected while the rover is off and is not treated as a configuration fault.
+- No command was sent to the rover after the timeout.
+
+DEPLOYMENT INTEGRITY
+The deployed DebHype files match the workspace sources byte-for-byte (SHA-256):
+server.py, cli.py, app.js, index.html, joystick_service.py, manual_link.py,
+and rover_control.py.
+
+DebHype runs the user service from ~/.local/share/rover-ops and binds its local
+console to localhost. The service is active. Its recent journal contained no
+reported joystick/manual-link errors.
+
+JOYSTICK / MANUAL-MAPPING READINESS
+- Saitek ST290 Pro is present on DebHype.
+- Linux reading is live and all assigned spring-return axes/buttons were
+  neutral at inspection; throttle remains deliberately unassigned.
+- A 15-second non-grabbing, read-only joystick observation found twist/yaw
+  (Linux axis 3 / ABS_RZ) exactly 0 with no events. This was a quiet-at-rest
+  sample, not proof that jitter cannot occur while handling the stick.
+- The throttle (Linux axis 2 / ABS_Z) read 32767 during that sample. The
+  operator confirmed this is the mechanically stable midpoint on this
+  controller's throttle arc, rather than an endpoint. It is deliberately
+  ignored by neutral detection, readiness, and the manual drive calculation,
+  so it cannot currently affect drive commands. Keep it at that midpoint;
+  jitter is known to increase near either physical end of travel.
+- The supplied joystick_inspect.py observer can collect future bounded jitter
+  samples without grabbing the USB device or exposing a rover/motor API.
+- Rover manual link is STANDBY: no SSH link, claim, arm, or output is active.
+- Linux holds the same manual-control safety contract documented for the Mac
+  helper: explicit connection, rover-side ownership, 0.40-second lease expiry,
+  hold-to-drive, trigger release/Stop disarm, and no automatic reconnect/rearm.
+- Workspace DebHype automated suite passed: 25 tests, including stale input,
+  stop priority, explicit-arm confirmation, disconnected/stale acknowledgement,
+  and fake-transport refusal.
+
+FUNCTIONAL PARITY ASSESSMENT
+Manual wireless joystick driving plus simultaneous RTAB-Map recording is
+implemented in the Linux/Rover path and is intentionally dormant while the
+rover is off. It is aligned with the current Mac workflow rather than relying
+on a second /cmd_vel or serial writer. Mapping sessions can remain active while
+manual ownership pauses/cancels navigation; autonomous Explore is not part of
+the manual mapping workflow.
+
+The Mac Rover Ops app still has features not intentionally duplicated in the
+Linux workstation interface: native map/3D review, its macOS authorization
+experience, and the complete map-first mission/navigation UI. Those are not
+required to drive and map from DebHype, and no attempt was made to replace the
+working Mac application.
+
+REMAINING OFFLINE GAPS
+1. Rover-side source/process hashes cannot be confirmed until the rover is
+   powered and reachable.
+2. A non-actuating ROS/DDS status check can be performed once it is powered.
+3. Physical USB-disconnect and network-loss commissioning remain outstanding;
+   they must be tested only with the rover safely supported and an operator
+   ready at the physical stop.
+4. No new floor drive should be attempted until the operator explicitly states
+   the rover is physically ready. The prior documented wheels-up/floor sequence
+   remains the commissioning procedure.
+
+NEXT SAFE STEP AFTER POWER-ON
+Perform only read-only rover inventory: SSH availability, active controller
+state, ROS container status, installed source hashes, guard status, and map
+asset presence. Do not connect the manual link, start mapping, arm, or move.

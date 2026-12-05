@@ -1,0 +1,18 @@
+{
+  "seconds": 20,
+  "frames": 19,
+  "websocketBytes": 302724,
+  "jpegBytes": 224061,
+  "maxJpeg": 11851,
+  "dimensions": {
+    "width": 640,
+    "height": 360
+  },
+  "guardMode": "DISARMED",
+  "guardOutput": [
+    0,
+    0
+  ],
+  "comparedRawBytes": 70046557,
+  "reductionPercent": 99.56782458272717
+}

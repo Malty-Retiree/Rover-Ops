@@ -1,0 +1,36 @@
+ROVER OPS 0.9.1 — SERIAL TIMEOUT FIX — DECEMBER 3, 2026
+
+Installed guard: /home/ws/ugv_ws/rover_sensor_guard.py
+SHA-256: 28f4f160fa218fd7ff17fe6dff0b71e0169e9b54ab12f5de021076d6bbcb640f
+Previous guard preserved on rover at:
+/home/ws/ugv_ws/rover_sensor_guard.py.before-serial-timeout-20261204_101843
+Vendor driver untouched; commissioned launchers and speed profile untouched.
+Production ROS container verified stopped before testing, installation and at
+final check. No production service start, mapping, arm, navigation or motion
+request was issued.
+
+Inherited pan/tilt and LED serial exceptions now use the guarded fault path.
+The callback requests zero motor output and pauses/cancels autonomy. Faulted
+accessory requests are suppressed, manual authorization is disabled, and
+serial recovery does not automatically rearm. A failed zero write is bounded
+and does not fabricate successful output. Repeated identical write failures
+do not flood the error log.
+
+Validation:
+- 21 local serial-fault, sensor-guard and manual-control tests passed.
+- 51 app/helper regressions passed.
+- On-rover real ROS/vendor callback tests passed in a disposable container
+  with no network, no hardware devices, read-only mounts, no capabilities,
+  and fake serial. Pan/tilt timeout, LED timeout and persistent serial outage
+  all retained responsive ROS status and a fault; no nonzero motor writes.
+- Installed source hash and syntax verified.
+- App bundle signature and bundled guard hash verified.
+
+App resources updated to 0.9.1 at the existing Rover Ops 0.9.app path.
+The running app was not restarted. It reads the updated rover helper for the
+next mission action; Test mapping will retain the corrected guard. The previous
+app bundle is preserved alongside under a hidden before-serial-fix filename.
+
+This fixes the confirmed callback crash, not the physical serial fault or the
+unproven cause of complete host/network loss. Previous-boot and outage evidence
+remain in RoverOps/Incidents.

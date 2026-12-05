@@ -1,0 +1,127 @@
+DEBHYPE JOYSTICK IDENTIFICATION — DECEMBER 1, 2026
+Identification complete — observation only; not a commissioned driving profile.
+
+SCOPE AND BASELINE
+User requested rover state checks and physical input identification without
+arming or moving the rover. No motion commands, mode changes, calibration
+writes or drive bridge installation performed. A separate read-only observer
+opens the joystick without grabbing it; it has no motor or network API.
+
+DebHype: winhype@100.126.170.84; Debian 12; headless input path confirmed.
+Saitek ST290 Pro USB 06a3:0460; 6 axes, 6 buttons.
+Stable path: /dev/input/by-id/usb-06a3_Saitek_ST290_Pro-joystick
+Observed resolved path: /dev/input/js0. Indices below are zero-based Linux
+joydev indices, not verified browser Gamepad indices or physical printed labels.
+
+Rover baseline: factory app running (PID 895 at initial check); ROS container
+ugv_rpi_ros_humble stopped. No active ROS motor-guard state available. Process
+presence does not establish physical standstill or a DISARMED state.
+Fresh stock telemetry: 11.51 V; CPU 36.7 C, 3.1% at check.
+Saved forward_mps=0.5 is a stored setting, not proof of an active guard limit.
+Meshtastic collector service active but latest snapshot disconnected with no
+metrics. GGWave service active. Those services were not changed.
+
+PHYSICAL INPUTS OBSERVED
+Control                  Linux index / code       Observed behavior
+Main stick left/right    axis 0 / ABS_X            left -, right +
+Main stick forward/back  axis 1 / ABS_Y            forward -, back +
+Base throttle            axis 2 / ABS_Z            away -, toward positive region
+Grip twist               axis 3 / ABS_RZ           left -, right +
+Hat left/right           axis 4 / ABS_HAT0X        left -, right +; rest 0
+Hat up/down              axis 5 / ABS_HAT0Y        up -, down +; rest 0
+Main trigger             button 0 / BTN_TRIGGER   press 1, release 0
+Center thumb             button 1 / BTN_THUMB     1 press, 1 release
+Left thumb               button 2 / BTN_THUMB2    1 press, 1 release
+Right thumb              button 3 / BTN_TOP       1 press, 1 release
+Top-left of grip         button 4 / BTN_TOP2      1 press, 1 release
+Top-right of grip        button 5 / BTN_PINKIE    1 press, 1 release
+
+Stick X and Y each reached -32767 and +32767 in isolated directional tests
+and initially returned to zero. Twist left reached -32767; isolated right test
+reached +24278 and returned to zero. +32767 appeared during earlier grip
+handling, but symmetric full twist travel has not been isolated/verified.
+Hat directions each produced their expected +/-32767 then zero.
+Initial trigger phase recorded 3 presses and 3 releases although one squeeze was
+requested. A deliberate repeat check (one three-second squeeze) produced exactly
+one press and one release. Initial repetition versus chatter remains unknown.
+
+ISSUES TO RESOLVE BEFORE A DRIVE PROFILE
+1. Throttle unstable with hands completely off the stick and base: over a
+   21.9-second phase, axis 2 varied 18336..29881 (511 events); start 21392,
+   end 26316. Deliberate toward-operator endpoint remained positive but noisy
+   rather than reaching a stable endpoint. Away endpoint reached -32767, with
+   smaller initial jitter and subsequently a wider changing range. Cause unknown.
+   Keep throttle unassigned; do not use it for speed scaling or enable.
+   Operator clarification after testing: throttle holds nicely at center;
+   tremors appear at high and low, smaller at low. The hands-off measurements
+   above were taken at noncentral settings; they do not establish center drift.
+2. Main X initially centered reliably, but during hat-up phase shifted to about
+   -20427 and remained near -19000 in following phases, including after the
+   user reported hands off. A fresh neutral check is needed. No calibration
+   adjustment has been made; do not mask this with an arbitrary dead zone.
+3. All five non-trigger buttons produced one press/release each in isolation.
+   Trigger repeat check was clean, as recorded above.
+   Main X returned to zero during the left-thumb test and remained there during
+   the center/right-thumb tests. This does not explain the earlier offset.
+
+FINAL HANDS-OFF CHECK / CLOSEOUT
+User confirmed hands off and main stick physically centered. Over 15.55 seconds,
+axes 0, 1, 3, 4 and 5 stayed exactly zero with no events; all buttons stayed
+released. Throttle axis 2 varied -29543..-22072 with 388 events, ending -24619.
+Thus final neutral is clean for the spring-return controls, but throttle drift
+persists. Earlier main-X offset is still an unresolved observation requiring
+repeat handling/release checks before commissioning.
+Observer exited cleanly. Final read-only rover status: authenticated connection
+ready, stock_running=true, docker=false. No arm/motion/mode actions performed.
+Identification-only JSON companion: DebHype-Ops/saitek-st290-identification.json.
+It is local documentation, not a loaded controller configuration. Browser index
+equivalence and a drive mapping have not been tested.
+
+FUTURE CONTROL CONTRACT
+See Joystick-Daytime-Plan.txt. Input identification does not authorize or
+implement driving. Explicit manual ownership, hold-to-drive, independent Stop,
+neutral/release requirements and a rover-side stale-command watchdog must be
+implemented and verified before any supported wheels-clear commissioning.
+ROS camera movement remains locked for map alignment; Standard camera control
+depends on the existing supported module/mode checks.
+
+These notes are stored locally on the Mac. No drive profile has been installed.
+
+LATER DECEMBER 1 — OPS REHEARSAL IMPLEMENTED
+The user requested moving toward working controls. Added joystick_service.py to
+DebHype Ops and deployed server/terminal/page integration with no command
+transport. This is a rehearsal, NOT a live motor or camera drive profile.
+Open ~/.local/bin/rover-ops joystick headlessly, press j in the terminal console,
+or refresh the local Ops webpage. Browser and terminal use the same Linux input.
+See DebHype-Ops/OPERATIONS.txt for mappings, limits and rollback.
+
+Observed physical rehearsal: Ready -> Active; positive forward preview up to
+0.0359 m/s; trigger release -> Locked, zero. A later left-twist rehearsal showed
+positive yaw up to0.2036 rad/s, then top-left Stop immediately zeroed requests.
+The user found the combined instruction confusing; split subsequent checks into
+single actions. Corrected the Stop display so releasing trigger does not change
+Stopped to Locked. Final single top-left test: STOPPED, all buttons released,
+all six axes exactly0, all preview outputs0, motor_output_enabled=false.
+This corroborates the operator's stable throttle center; endpoint noise remains.
+Camera mode, USB-disconnect and stalled-reader handling have automated coverage
+or implementation, but physical camera-mode/unplug tests were not performed.
+18 local tests passed (11 input-state tests, 7 terminal regressions); JS syntax
+check passed. Live input reader, terminal JSON, microphone and SSH recovery and
+localhost-only Ops listener verified. No arm/motion/mode request sent to rover.
+
+Waveshare reference found without requiring the user to locate it:
+https://www.waveshare.com/wiki/UGV_Rover_PI_ROS2_3._Use_Joystick_or_Keyboard_Control
+It describes rover-connected gamepad + ROS teleop. The rover is currently in
+Standard/factory mode, and the Saitek is on DebHype. Do not run vendor launch
+commands unchanged or inject a second unowned /cmd_vel stream into the guard.
+Live rover-side manual ownership and expiry are still to be implemented before
+motor commissioning. Do not describe the rehearsal Stop as the actual rover Stop.
+
+LATEST — LIVE OWNERSHIP/TIMEOUT CODE INSTALLED, STILL NOT COMMISSIONED
+See Joystick-Live-Control-2026-12-01.txt. Current live link left disconnected;
+no production arm/motion/mode change or ROS start. Ownership/expiry integrated
+at the existing motor guard, with no competing serial/cmd_vel sender. DebHype
+and native map helpers updated together.86 local tests plus isolated fake-serial
+ROS tests passed. A supported wheels-up test remains next; same ROS mapping
+session can continue to an untethered floor run after commissioning. Hat turret
+pan/tilt idea recorded, not executed; ROS camera alignment lock retained.

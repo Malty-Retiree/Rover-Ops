@@ -1,0 +1,97 @@
+{
+  "purpose": "Observed input identification only; not a runtime drive configuration",
+  "observed_date": "2026-12-01",
+  "drive_enabled": false,
+  "commissioned": false,
+  "interface": "Linux joydev; zero-based indices; browser equivalence unverified",
+  "device": {
+    "name": "Saitek ST290 Pro",
+    "usb_vendor": "06a3",
+    "usb_product": "0460",
+    "stable_path": "/dev/input/by-id/usb-06a3_Saitek_ST290_Pro-joystick",
+    "axes": 6,
+    "buttons": 6
+  },
+  "axes": {
+    "stick_horizontal": {
+      "index": 0,
+      "code": "ABS_X",
+      "negative": "left",
+      "positive": "right"
+    },
+    "stick_vertical": {
+      "index": 1,
+      "code": "ABS_Y",
+      "negative": "forward",
+      "positive": "back"
+    },
+    "throttle": {
+      "index": 2,
+      "code": "ABS_Z",
+      "negative": "away from operator",
+      "positive": "toward operator region",
+      "assignable": false,
+      "reason": "Substantial hands-off drift; positive endpoint not stable"
+    },
+    "twist": {
+      "index": 3,
+      "code": "ABS_RZ",
+      "negative": "left",
+      "positive": "right",
+      "isolated_min": -32767,
+      "isolated_max": 24278
+    },
+    "hat_horizontal": {
+      "index": 4,
+      "code": "ABS_HAT0X",
+      "negative": "left",
+      "positive": "right"
+    },
+    "hat_vertical": {
+      "index": 5,
+      "code": "ABS_HAT0Y",
+      "negative": "up",
+      "positive": "down"
+    }
+  },
+  "buttons": {
+    "trigger": 0,
+    "center_thumb": 1,
+    "left_thumb": 2,
+    "right_thumb": 3,
+    "top_left_grip": 4,
+    "top_right_grip": 5
+  },
+  "final_hands_off": {
+    "seconds": 15.55,
+    "stable_zero_axes": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "all_buttons_released": true,
+    "throttle_min": -29543,
+    "throttle_max": -22072,
+    "throttle_events": 388
+  },
+  "unresolved": [
+    "Main X temporarily stayed near -19000 during hat/button phases; later returned to zero. Repeat handling/release checks needed.",
+    "Throttle drift cause unknown; keep unassigned.",
+    "Initial trigger phase had three press/release pairs; deliberate one-squeeze repeat produced one clean pair."
+  ],
+  "next_stage": "Repeat documented low-speed run workflow; physical USB/network fault tests and longer floor commissioning remain",
+  "live_guard_installed": true,
+  "live_link_default": "STANDBY",
+  "planned_hat_functions": {
+    "linux_axis_4": "turret pan left/right",
+    "linux_axis_5": "turret tilt up/down",
+    "status": "planned; ROS camera remains locked"
+  },
+  "wheels_up_forward_verified": true,
+  "wheels_up_twist_verified": true,
+  "short_floor_pass_verified": true,
+  "real_trigger_release_disarm_verified": true,
+  "physical_usb_network_faults_verified": false
+}

@@ -1,0 +1,9 @@
+{
+  "guard_mode": "ARMED",
+  "guard_output": [
+    0.28421052631578947,
+    -0.24166666666666672
+  ],
+  "preview_viewers": 0,
+  "preview_reading_rgb": false
+}

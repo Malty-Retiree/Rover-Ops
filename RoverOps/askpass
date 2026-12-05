@@ -1,0 +1,8 @@
+#!/bin/sh
+# SSH stdin carries the remote script. Never let this helper consume it.
+# The private socket carries only the session password; no Keychain lookup.
+case "$1" in
+ *assword*) [ -n "$ROVER_AUTH_SOCKET" ] || exit 1
+             exec /usr/bin/nc -U "$ROVER_AUTH_SOCKET" </dev/null ;;
+ *) exit 1 ;;
+esac

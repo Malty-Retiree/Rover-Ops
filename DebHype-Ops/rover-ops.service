@@ -1,0 +1,17 @@
+[Unit]
+Description=DebHype Rover Ops workstation
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/rover-ops
+ExecStartPre=-/usr/bin/amixer -q -c UD3000 set Mic 80% capture
+ExecStart=%h/.local/share/rover-ops/.venv/bin/python %h/.local/share/rover-ops/server.py
+Restart=always
+RestartSec=8
+TimeoutStopSec=40
+NoNewPrivileges=true
+UMask=0077
+[Install]
+WantedBy=default.target

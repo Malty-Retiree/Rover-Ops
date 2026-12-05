@@ -1,0 +1,9 @@
+{
+  "installed": "/home/ws/ugv_ws/rover_sensor_guard.py",
+  "sha256": "28f4f160fa218fd7ff17fe6dff0b71e0169e9b54ab12f5de021076d6bbcb640f",
+  "previous_sha256": "4a49abaa2d7ca728b9a773d41277cc4388c7ad94a0ff508cac9232a95fcacf95",
+  "backup": "/home/ws/ugv_ws/rover_sensor_guard.py.before-serial-timeout-20261204_101843",
+  "mapping_running": false,
+  "mapping_status": "exited",
+  "no_production_service_started": true
+}

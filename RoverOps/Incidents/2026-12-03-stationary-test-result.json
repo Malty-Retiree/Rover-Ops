@@ -1,0 +1,4062 @@
+{
+  "result": {
+    "started": 1796352055.4834826,
+    "duration": 90,
+    "passed": true,
+    "prepare": {
+      "message": "Mapping starting, stationary. Wait for fresh sensors, then choose Explore."
+    },
+    "observer_returncode": 0,
+    "mapping_running": false,
+    "finished": 1796352184.9156637
+  },
+  "guard_log": "{\"elapsed\": 5.8, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [\"camera: missing\", \"mapping: missing\"], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.075}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 10.9, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [\"mapping: missing\"], \"receive_age\": {\"scan\": 0.012, \"odom\": 0.09, \"camera\": 0.073}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 15.9, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.012, \"odom\": 0.089, \"camera\": 0.078, \"mapping\": 0.299}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 20.9, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.091, \"camera\": 0.08, \"mapping\": 0.304}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 25.9, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.09, \"camera\": 0.081, \"mapping\": 0.291}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 31.0, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.087, \"camera\": 0.076, \"mapping\": 0.088}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 36.1, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.089, \"camera\": 0.079, \"mapping\": 0.2}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 41.1, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.014, \"odom\": 0.09, \"camera\": 0.082, \"mapping\": 0.207}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 46.1, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.088, \"camera\": 0.082, \"mapping\": 0.1}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 51.2, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.089, \"camera\": 0.081, \"mapping\": 0.303}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 56.2, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.089, \"camera\": 0.082, \"mapping\": 0.309}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 61.3, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.012, \"odom\": 0.089, \"camera\": 0.083, \"mapping\": 0.218}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 66.4, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.087, \"camera\": 0.082, \"mapping\": 0.309}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 71.4, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.011, \"odom\": 0.086, \"camera\": 0.084, \"mapping\": 0.295}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 76.5, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.091, \"camera\": 0.08, \"mapping\": 0.277}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 81.5, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.014, \"odom\": 0.088, \"camera\": 0.085, \"mapping\": 0.162}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\n{\"elapsed\": 86.6, \"guard\": {\"mode\": \"DISARMED\", \"reason\": \"Operator arm required\", \"charging_hold\": false, \"forward_limit_mps\": 0.30000000000000004, \"test_transport\": false, \"bad_sources\": [], \"receive_age\": {\"scan\": 0.013, \"odom\": 0.082, \"camera\": 0.081, \"mapping\": 0.167}, \"last_output\": [0.0, 0.0], \"command_timeout\": true, \"owner\": \"NONE\", \"manual_armed\": false, \"manual_reason\": \"No manual owner; explicit connection and arm required\", \"lease_remaining_seconds\": 0, \"lease_timeout_seconds\": 0.4, \"manual_forward_limit_mps\": 0.1, \"manual_yaw_limit_rad_s\": 0.25, \"guard_mode\": \"DISARMED\", \"guard_reason\": \"Operator arm required\", \"control_owner\": \"NONE\"}}\nSTATIONARY_OBSERVER_PASS\n",
+  "host_samples": [
+    {
+      "time": 1796352059.121416,
+      "monotonic": 679.293361817,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        0.3,
+        0.33,
+        0.23
+      ],
+      "memory_available_kib": 3329040,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 10.14,
+      "cpu_iowait_percent": 10.04,
+      "temperature_c": 56.2,
+      "processes": [
+        {
+          "pid": 2136,
+          "name": "wireplumber",
+          "state": "S",
+          "rss_kib": 46288,
+          "cpu_percent": 2.0
+        },
+        {
+          "pid": 943,
+          "name": "tailscaled",
+          "state": "S",
+          "rss_kib": 49632,
+          "cpu_percent": 1.6
+        },
+        {
+          "pid": 2106,
+          "name": "python",
+          "state": "S",
+          "rss_kib": 25408,
+          "role": "audio_listener",
+          "cpu_percent": 1.6
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 771,
+          "name": "dbus-daemon",
+          "state": "S",
+          "rss_kib": 4192,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 945,
+          "name": "containerd",
+          "state": "S",
+          "rss_kib": 44272,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 1261,
+          "name": "wireplumber",
+          "state": "S",
+          "rss_kib": 42720,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1,
+          "name": "systemd",
+          "state": "S",
+          "rss_kib": 10720,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 46,
+          "name": "kworker/0:1H-mmc_complete",
+          "state": "I",
+          "rss_kib": 0,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 93,
+          "name": "kworker/u21:0-brcmf_wq/mmc1:0001:1",
+          "state": "I",
+          "rss_kib": 0,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 657,
+          "name": "brcmf_wdog/mmc1:0001:1",
+          "state": "S",
+          "rss_kib": 0,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1
+      },
+      "blocked_processes": 4
+    },
+    {
+      "time": 1796352064.1492372,
+      "monotonic": 684.321074367,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        0.6,
+        0.39,
+        0.25
+      ],
+      "memory_available_kib": 2810048,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 53.99,
+      "cpu_iowait_percent": 11.55,
+      "temperature_c": 59.5,
+      "processes": [
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 121024,
+          "cpu_percent": 33.81
+        },
+        {
+          "pid": 7293,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 41184,
+          "cpu_percent": 7.16
+        },
+        {
+          "pid": 7253,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 22192,
+          "cpu_percent": 4.97
+        },
+        {
+          "pid": 943,
+          "name": "tailscaled",
+          "state": "S",
+          "rss_kib": 48096,
+          "cpu_percent": 2.19
+        },
+        {
+          "pid": 2106,
+          "name": "python",
+          "state": "S",
+          "rss_kib": 25408,
+          "role": "audio_listener",
+          "cpu_percent": 1.59
+        },
+        {
+          "pid": 93,
+          "name": "kworker/u21:0-brcmf_wq/mmc1:0001:1",
+          "state": "I",
+          "rss_kib": 0,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 5954,
+          "name": "python3",
+          "state": "R",
+          "rss_kib": 14032,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 7187,
+          "name": "bash",
+          "state": "S",
+          "rss_kib": 3168,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 46,
+          "name": "kworker/0:1H-mmc_complete",
+          "state": "I",
+          "rss_kib": 0,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 2136,
+          "name": "wireplumber",
+          "state": "S",
+          "rss_kib": 46288,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "D",
+          "rss_kib": 92816,
+          "role": "camera_container"
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 3
+    },
+    {
+      "time": 1796352069.1895869,
+      "monotonic": 689.361421113,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        3.59,
+        1.02,
+        0.45
+      ],
+      "memory_available_kib": 2408672,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 78.95,
+      "cpu_iowait_percent": 6.55,
+      "temperature_c": 64.45,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 273664,
+          "role": "camera_container",
+          "cpu_percent": 25.79
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 84464,
+          "role": "rosbridge",
+          "cpu_percent": 25.4
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "R",
+          "rss_kib": 148480,
+          "role": "mapper",
+          "cpu_percent": 20.83
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 33616,
+          "cpu_percent": 19.64
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 68416,
+          "role": "motor_guard",
+          "cpu_percent": 17.06
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 41376,
+          "role": "navigation_controller",
+          "cpu_percent": 12.3
+        },
+        {
+          "pid": 7660,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 68608,
+          "cpu_percent": 11.71
+        },
+        {
+          "pid": 7594,
+          "name": "ugv_bringup",
+          "state": "S",
+          "rss_kib": 64496,
+          "cpu_percent": 11.51
+        },
+        {
+          "pid": 7592,
+          "name": "joint_state_pub",
+          "state": "S",
+          "rss_kib": 63440,
+          "cpu_percent": 10.32
+        },
+        {
+          "pid": 7668,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 54640,
+          "cpu_percent": 10.32
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 7.74
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352074.215962,
+      "monotonic": 694.387874094,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        5.15,
+        1.38,
+        0.57
+      ],
+      "memory_available_kib": 2182512,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 59.96,
+      "cpu_iowait_percent": 2.08,
+      "temperature_c": 63.9,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 343936,
+          "role": "camera_container",
+          "cpu_percent": 39.19
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 229824,
+          "role": "mapper",
+          "cpu_percent": 34.62
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 87056,
+          "role": "rosbridge",
+          "cpu_percent": 21.69
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "R",
+          "rss_kib": 35664,
+          "cpu_percent": 16.31
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "R",
+          "rss_kib": 68928,
+          "role": "motor_guard",
+          "cpu_percent": 13.53
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 9.55
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 8.16
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 6.76
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 6.57
+        },
+        {
+          "pid": 7594,
+          "name": "ugv_bringup",
+          "state": "S",
+          "rss_kib": 65008,
+          "cpu_percent": 6.37
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 3.38
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352079.241635,
+      "monotonic": 699.413550363,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        4.73,
+        1.36,
+        0.57
+      ],
+      "memory_available_kib": 2182096,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 43.03,
+      "cpu_iowait_percent": 0.44,
+      "temperature_c": 63.35,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "R",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 47.95
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 255504,
+          "role": "mapper",
+          "cpu_percent": 26.66
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "R",
+          "rss_kib": 87056,
+          "role": "rosbridge",
+          "cpu_percent": 15.92
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 12.14
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 68928,
+          "role": "motor_guard",
+          "cpu_percent": 11.74
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.97
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.97
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.58
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.38
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 3.98
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352084.2706182,
+      "monotonic": 704.442552977,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        4.35,
+        1.33,
+        0.57
+      ],
+      "memory_available_kib": 2167104,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 44.58,
+      "cpu_iowait_percent": 0.44,
+      "temperature_c": 62.8,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 47.13
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 239088,
+          "role": "mapper",
+          "cpu_percent": 25.85
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 87616,
+          "role": "rosbridge",
+          "cpu_percent": 15.71
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 12.13
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 69488,
+          "role": "motor_guard",
+          "cpu_percent": 11.53
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.97
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.97
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.57
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.37
+        },
+        {
+          "pid": 7594,
+          "name": "ugv_bringup",
+          "state": "S",
+          "rss_kib": 65008,
+          "cpu_percent": 3.78
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352089.288704,
+      "monotonic": 709.460650999,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        4.0,
+        1.31,
+        0.56
+      ],
+      "memory_available_kib": 2184848,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 44.25,
+      "cpu_iowait_percent": 0.78,
+      "temperature_c": 64.45,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 47.03
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 264880,
+          "role": "mapper",
+          "cpu_percent": 26.7
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 87616,
+          "role": "rosbridge",
+          "cpu_percent": 15.74
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 12.55
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 69488,
+          "role": "motor_guard",
+          "cpu_percent": 11.56
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.98
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.98
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.78
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.58
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 4.18
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352094.3127277,
+      "monotonic": 714.484484878,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        3.68,
+        1.29,
+        0.56
+      ],
+      "memory_available_kib": 2172160,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 44.11,
+      "cpu_iowait_percent": 0.54,
+      "temperature_c": 63.9,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 46.78
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 248288,
+          "role": "mapper",
+          "cpu_percent": 26.27
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 87616,
+          "role": "rosbridge",
+          "cpu_percent": 16.32
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "R",
+          "rss_kib": 35664,
+          "cpu_percent": 12.74
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 69488,
+          "role": "motor_guard",
+          "cpu_percent": 11.74
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.77
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.78
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.58
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.58
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 3.98
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352099.330739,
+      "monotonic": 719.502626121,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        3.39,
+        1.27,
+        0.56
+      ],
+      "memory_available_kib": 2160944,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 44.61,
+      "cpu_iowait_percent": 1.21,
+      "temperature_c": 64.45,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "R",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 47.23
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 257296,
+          "role": "mapper",
+          "cpu_percent": 26.7
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "R",
+          "rss_kib": 87616,
+          "role": "rosbridge",
+          "cpu_percent": 16.34
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 12.55
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 69488,
+          "role": "motor_guard",
+          "cpu_percent": 11.96
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "R",
+          "rss_kib": 32960,
+          "cpu_percent": 5.78
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.98
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.58
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.38
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 3.79
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352104.3597734,
+      "monotonic": 724.530596196,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        3.12,
+        1.25,
+        0.55
+      ],
+      "memory_available_kib": 2122848,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 45.66,
+      "cpu_iowait_percent": 0.44,
+      "temperature_c": 65.0,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "R",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 47.34
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 259360,
+          "role": "mapper",
+          "cpu_percent": 26.85
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 87616,
+          "role": "rosbridge",
+          "cpu_percent": 17.1
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70000,
+          "role": "motor_guard",
+          "cpu_percent": 12.33
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 12.33
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 6.36
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.97
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.77
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.77
+        },
+        {
+          "pid": 7594,
+          "name": "ugv_bringup",
+          "state": "S",
+          "rss_kib": 65008,
+          "cpu_percent": 4.18
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352109.4139526,
+      "monotonic": 729.585483808,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        2.87,
+        1.23,
+        0.55
+      ],
+      "memory_available_kib": 2088240,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 45.45,
+      "cpu_iowait_percent": 0.44,
+      "temperature_c": 64.45,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 46.49
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "R",
+          "rss_kib": 265344,
+          "role": "mapper",
+          "cpu_percent": 27.89
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 87616,
+          "role": "rosbridge",
+          "cpu_percent": 16.22
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "R",
+          "rss_kib": 35664,
+          "cpu_percent": 12.27
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "R",
+          "rss_kib": 70000,
+          "role": "motor_guard",
+          "cpu_percent": 11.87
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.93
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.95
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.75
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.55
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 3.96
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352114.4336674,
+      "monotonic": 734.605583764,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        2.8,
+        1.24,
+        0.56
+      ],
+      "memory_available_kib": 2139296,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 44.43,
+      "cpu_iowait_percent": 0.3,
+      "temperature_c": 63.9,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "R",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 47.21
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "R",
+          "rss_kib": 272224,
+          "role": "mapper",
+          "cpu_percent": 27.49
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "R",
+          "rss_kib": 87616,
+          "role": "rosbridge",
+          "cpu_percent": 16.93
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 12.75
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70000,
+          "role": "motor_guard",
+          "cpu_percent": 12.15
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "R",
+          "rss_kib": 32960,
+          "cpu_percent": 5.98
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.98
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.98
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.58
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 4.38
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352119.4637659,
+      "monotonic": 739.635671263,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        2.65,
+        1.23,
+        0.56
+      ],
+      "memory_available_kib": 2109600,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 44.82,
+      "cpu_iowait_percent": 0.29,
+      "temperature_c": 65.0,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 46.92
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "D",
+          "rss_kib": 273824,
+          "role": "mapper",
+          "cpu_percent": 26.44
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 87616,
+          "role": "rosbridge",
+          "cpu_percent": 16.1
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70000,
+          "role": "motor_guard",
+          "cpu_percent": 12.33
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 12.13
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "R",
+          "rss_kib": 32960,
+          "cpu_percent": 5.96
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.97
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.77
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "R",
+          "rss_kib": 39872,
+          "cpu_percent": 4.57
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "R",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 3.98
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 1
+    },
+    {
+      "time": 1796352124.5108566,
+      "monotonic": 744.6827696,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        2.44,
+        1.21,
+        0.56
+      ],
+      "memory_available_kib": 2130384,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 46.88,
+      "cpu_iowait_percent": 0.45,
+      "temperature_c": 67.2,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 47.16
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "D",
+          "rss_kib": 275728,
+          "role": "mapper",
+          "cpu_percent": 26.55
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 87616,
+          "role": "rosbridge",
+          "cpu_percent": 16.45
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "R",
+          "rss_kib": 35664,
+          "cpu_percent": 13.08
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 12.28
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 6.34
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 5.35
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 5.15
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.76
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 4.36
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.59
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 2
+    },
+    {
+      "time": 1796352129.5370624,
+      "monotonic": 749.70873467,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        2.24,
+        1.19,
+        0.55
+      ],
+      "memory_available_kib": 2007088,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 48.75,
+      "cpu_iowait_percent": 1.2,
+      "temperature_c": 66.1,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "R",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 46.76
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 181104,
+          "role": "rosbridge",
+          "cpu_percent": 41.78
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 277984,
+          "role": "mapper",
+          "cpu_percent": 26.66
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 12.53
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 12.14
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.97
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.97
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "R",
+          "rss_kib": 39872,
+          "cpu_percent": 4.78
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.58
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 4.18
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352134.5713255,
+      "monotonic": 754.743043028,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        2.55,
+        1.27,
+        0.58
+      ],
+      "memory_available_kib": 1991264,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 65.77,
+      "cpu_iowait_percent": 0.25,
+      "temperature_c": 69.95,
+      "processes": [
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 223008,
+          "role": "rosbridge",
+          "cpu_percent": 90.38
+        },
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 47.87
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 273488,
+          "role": "mapper",
+          "cpu_percent": 28.21
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 13.11
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 12.51
+        },
+        {
+          "pid": 943,
+          "name": "tailscaled",
+          "state": "S",
+          "rss_kib": 49632,
+          "cpu_percent": 6.75
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 6.75
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 5.56
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 5.16
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.97
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352139.5993874,
+      "monotonic": 759.771285407,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        2.74,
+        1.34,
+        0.61
+      ],
+      "memory_available_kib": 1990128,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 65.69,
+      "cpu_iowait_percent": 0.46,
+      "temperature_c": 71.05,
+      "processes": [
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 240880,
+          "role": "rosbridge",
+          "cpu_percent": 87.51
+        },
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 47.93
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 275984,
+          "role": "mapper",
+          "cpu_percent": 27.84
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 13.13
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 12.53
+        },
+        {
+          "pid": 943,
+          "name": "tailscaled",
+          "state": "S",
+          "rss_kib": 49632,
+          "cpu_percent": 7.36
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "R",
+          "rss_kib": 32960,
+          "cpu_percent": 6.96
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 5.57
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 5.17
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.97
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 1
+    },
+    {
+      "time": 1796352144.6186984,
+      "monotonic": 764.7906301,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        2.68,
+        1.35,
+        0.61
+      ],
+      "memory_available_kib": 1989680,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 63.51,
+      "cpu_iowait_percent": 0.1,
+      "temperature_c": 69.95,
+      "processes": [
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 238528,
+          "role": "rosbridge",
+          "cpu_percent": 89.45
+        },
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 47.22
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "R",
+          "rss_kib": 273808,
+          "role": "mapper",
+          "cpu_percent": 26.7
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "R",
+          "rss_kib": 35664,
+          "cpu_percent": 13.55
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "R",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 12.55
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "R",
+          "rss_kib": 32960,
+          "cpu_percent": 6.38
+        },
+        {
+          "pid": 943,
+          "name": "tailscaled",
+          "state": "S",
+          "rss_kib": 49632,
+          "cpu_percent": 5.58
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 5.18
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 5.18
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.98
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352149.6554303,
+      "monotonic": 769.827290621,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        3.43,
+        1.52,
+        0.67
+      ],
+      "memory_available_kib": 2061136,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 58.3,
+      "cpu_iowait_percent": 0.2,
+      "temperature_c": 68.3,
+      "processes": [
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 170416,
+          "role": "rosbridge",
+          "cpu_percent": 65.52
+        },
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 344448,
+          "role": "camera_container",
+          "cpu_percent": 48.44
+        },
+        {
+          "pid": 7607,
+          "name": "rtabmap",
+          "state": "S",
+          "rss_kib": 276848,
+          "role": "mapper",
+          "cpu_percent": 26.21
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 13.3
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 12.31
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 6.55
+        },
+        {
+          "pid": 943,
+          "name": "tailscaled",
+          "state": "S",
+          "rss_kib": 50144,
+          "cpu_percent": 5.56
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 5.56
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.96
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.96
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125136,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "mapper": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352154.7039492,
+      "monotonic": 774.875568252,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        4.52,
+        1.78,
+        0.76
+      ],
+      "memory_available_kib": 2235952,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 44.07,
+      "cpu_iowait_percent": 1.12,
+      "temperature_c": 67.2,
+      "processes": [
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 368512,
+          "role": "camera_container",
+          "cpu_percent": 36.65
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 170416,
+          "role": "rosbridge",
+          "cpu_percent": 16.44
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 14.86
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 11.89
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 6.93
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 5.94
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 5.35
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 5.35
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 4.95
+        },
+        {
+          "pid": 7594,
+          "name": "ugv_bringup",
+          "state": "S",
+          "rss_kib": 65008,
+          "cpu_percent": 4.56
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125648,
+          "cpu_percent": 1.58
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.79
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352159.718555,
+      "monotonic": 779.890413452,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        4.15,
+        1.75,
+        0.76
+      ],
+      "memory_available_kib": 2213456,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 21.96,
+      "cpu_iowait_percent": 0.16,
+      "temperature_c": 65.55,
+      "processes": [
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "R",
+          "rss_kib": 170416,
+          "role": "rosbridge",
+          "cpu_percent": 14.36
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "R",
+          "rss_kib": 35664,
+          "cpu_percent": 12.56
+        },
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "R",
+          "rss_kib": 399744,
+          "role": "camera_container",
+          "cpu_percent": 9.97
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 9.97
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.38
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.39
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.19
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.19
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 41792,
+          "role": "navigation_planner",
+          "cpu_percent": 3.59
+        },
+        {
+          "pid": 7594,
+          "name": "ugv_bringup",
+          "state": "S",
+          "rss_kib": 65008,
+          "cpu_percent": 3.19
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125648,
+          "cpu_percent": 1.0
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352164.7473674,
+      "monotonic": 784.919297105,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        3.82,
+        1.72,
+        0.75
+      ],
+      "memory_available_kib": 2229984,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 25.18,
+      "cpu_iowait_percent": 0.0,
+      "temperature_c": 64.45,
+      "processes": [
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 15.91
+        },
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 170416,
+          "role": "rosbridge",
+          "cpu_percent": 15.11
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "R",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 11.14
+        },
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 399744,
+          "role": "camera_container",
+          "cpu_percent": 9.94
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.77
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.18
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.18
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.18
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 42320,
+          "role": "navigation_planner",
+          "cpu_percent": 3.98
+        },
+        {
+          "pid": 7594,
+          "name": "ugv_bringup",
+          "state": "S",
+          "rss_kib": 65008,
+          "cpu_percent": 3.58
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125648,
+          "cpu_percent": 0.99
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352169.7744353,
+      "monotonic": 789.946367478,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        3.6,
+        1.71,
+        0.76
+      ],
+      "memory_available_kib": 2237440,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 21.34,
+      "cpu_iowait_percent": 0.1,
+      "temperature_c": 63.35,
+      "processes": [
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 170416,
+          "role": "rosbridge",
+          "cpu_percent": 14.32
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 12.93
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 9.75
+        },
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 399744,
+          "role": "camera_container",
+          "cpu_percent": 9.35
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.17
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.38
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.18
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 42320,
+          "role": "navigation_planner",
+          "cpu_percent": 3.78
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 3.78
+        },
+        {
+          "pid": 7594,
+          "name": "ugv_bringup",
+          "state": "S",
+          "rss_kib": 65008,
+          "cpu_percent": 3.38
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125648,
+          "cpu_percent": 0.99
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352174.7905602,
+      "monotonic": 794.962455714,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        3.31,
+        1.68,
+        0.75
+      ],
+      "memory_available_kib": 2246080,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 21.53,
+      "cpu_iowait_percent": 0.16,
+      "temperature_c": 62.8,
+      "processes": [
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 170416,
+          "role": "rosbridge",
+          "cpu_percent": 14.35
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 13.36
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 10.17
+        },
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 399744,
+          "role": "camera_container",
+          "cpu_percent": 9.57
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.38
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 4.19
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 4.19
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 4.19
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 42320,
+          "role": "navigation_planner",
+          "cpu_percent": 3.99
+        },
+        {
+          "pid": 7594,
+          "name": "ugv_bringup",
+          "state": "S",
+          "rss_kib": 65008,
+          "cpu_percent": 3.39
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125648,
+          "cpu_percent": 1.0
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352179.810343,
+      "monotonic": 799.982289077,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        3.04,
+        1.65,
+        0.75
+      ],
+      "memory_available_kib": 2251552,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 20.59,
+      "cpu_iowait_percent": 0.05,
+      "temperature_c": 62.8,
+      "processes": [
+        {
+          "pid": 7654,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 170416,
+          "role": "rosbridge",
+          "cpu_percent": 13.94
+        },
+        {
+          "pid": 7600,
+          "name": "rf2o_laser_odom",
+          "state": "S",
+          "rss_kib": 35664,
+          "cpu_percent": 13.35
+        },
+        {
+          "pid": 7596,
+          "name": "python3",
+          "state": "S",
+          "rss_kib": 70512,
+          "role": "motor_guard",
+          "cpu_percent": 9.76
+        },
+        {
+          "pid": 7605,
+          "name": "component_conta",
+          "state": "S",
+          "rss_kib": 399744,
+          "role": "camera_container",
+          "cpu_percent": 9.16
+        },
+        {
+          "pid": 7651,
+          "name": "lifecycle_manag",
+          "state": "S",
+          "rss_kib": 32960,
+          "cpu_percent": 5.18
+        },
+        {
+          "pid": 7641,
+          "name": "bt_navigator",
+          "state": "S",
+          "rss_kib": 51040,
+          "cpu_percent": 3.98
+        },
+        {
+          "pid": 7614,
+          "name": "controller_serv",
+          "state": "S",
+          "rss_kib": 43984,
+          "role": "navigation_controller",
+          "cpu_percent": 3.78
+        },
+        {
+          "pid": 7632,
+          "name": "planner_server",
+          "state": "S",
+          "rss_kib": 42320,
+          "role": "navigation_planner",
+          "cpu_percent": 3.78
+        },
+        {
+          "pid": 7638,
+          "name": "behavior_server",
+          "state": "S",
+          "rss_kib": 39872,
+          "cpu_percent": 3.78
+        },
+        {
+          "pid": 7594,
+          "name": "ugv_bringup",
+          "state": "S",
+          "rss_kib": 65008,
+          "cpu_percent": 3.19
+        },
+        {
+          "pid": 7225,
+          "name": "ros2",
+          "state": "S",
+          "rss_kib": 125648,
+          "cpu_percent": 1.2
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1,
+        "motor_guard": 1,
+        "camera_container": 1,
+        "navigation_controller": 1,
+        "navigation_planner": 1,
+        "rosbridge": 1
+      },
+      "blocked_processes": 0
+    },
+    {
+      "time": 1796352184.8399858,
+      "monotonic": 805.011937376,
+      "boot_id": "a32e0ec5-3258-4306-87d4-f11fda7acb60",
+      "load": [
+        2.8,
+        1.63,
+        0.74
+      ],
+      "memory_available_kib": 3127808,
+      "memory_total_kib": 4146880,
+      "swap_total_kib": 204656,
+      "swap_free_kib": 204656,
+      "cpu_busy_percent": 21.44,
+      "cpu_iowait_percent": 0.37,
+      "temperature_c": 62.8,
+      "processes": [
+        {
+          "pid": 2106,
+          "name": "python",
+          "state": "S",
+          "rss_kib": 25408,
+          "role": "audio_listener",
+          "cpu_percent": 1.79
+        },
+        {
+          "pid": 943,
+          "name": "tailscaled",
+          "state": "S",
+          "rss_kib": 50128,
+          "cpu_percent": 1.59
+        },
+        {
+          "pid": 1544,
+          "name": "dockerd",
+          "state": "S",
+          "rss_kib": 89920,
+          "cpu_percent": 0.6
+        },
+        {
+          "pid": 1,
+          "name": "systemd",
+          "state": "S",
+          "rss_kib": 10720,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 63,
+          "name": "kworker/u17:3-ext4-rsv-conversion",
+          "state": "I",
+          "rss_kib": 0,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 93,
+          "name": "kworker/u21:0-brcmf_wq/mmc1:0001:1",
+          "state": "I",
+          "rss_kib": 0,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 771,
+          "name": "dbus-daemon",
+          "state": "S",
+          "rss_kib": 4192,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 5954,
+          "name": "python3",
+          "state": "R",
+          "rss_kib": 14032,
+          "cpu_percent": 0.4
+        },
+        {
+          "pid": 945,
+          "name": "containerd",
+          "state": "S",
+          "rss_kib": 45808,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 19,
+          "name": "rcu_preempt",
+          "state": "I",
+          "rss_kib": 0,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 299,
+          "name": "jbd2/mmcblk0p2-8",
+          "state": "S",
+          "rss_kib": 0,
+          "cpu_percent": 0.2
+        },
+        {
+          "pid": 1549,
+          "name": "telegraf",
+          "state": "S",
+          "rss_kib": 160832,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1456,
+          "name": "pi-greeter",
+          "state": "S",
+          "rss_kib": 101952,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1264,
+          "name": "wayfire",
+          "state": "S",
+          "rss_kib": 92384,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 893,
+          "name": "jupyter-lab",
+          "state": "S",
+          "rss_kib": 89280,
+          "role": "notebook",
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 967,
+          "name": "wayvnc",
+          "state": "S",
+          "rss_kib": 86464,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 2136,
+          "name": "wireplumber",
+          "state": "S",
+          "rss_kib": 45776,
+          "cpu_percent": 0.0
+        },
+        {
+          "pid": 1261,
+          "name": "wireplumber",
+          "state": "S",
+          "rss_kib": 42720,
+          "cpu_percent": 0.0
+        }
+      ],
+      "process_counts": {
+        "notebook": 1,
+        "audio_listener": 1,
+        "mesh_collector": 1
+      },
+      "blocked_processes": 0
+    }
+  ],
+  "raw_preview_probe": {
+    "seconds": 20,
+    "frames": 19,
+    "received_bytes": 70046557,
+    "observed_ssh_round_trip_seconds": [
+      0.31,
+      0.29,
+      0.39
+    ]
+  }
+}

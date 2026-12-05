@@ -1,0 +1,46 @@
+ROVER OPS 0.10.0 — MAP-FIRST UI AND NAV2 PROGRESS — DECEMBER 3, 2026
+
+Installed and opened at the existing ~/Applications/Rover Ops 0.9.app path.
+Map save was verified complete on the rover and local map review was ready
+before restarting the app. No map export/download was interrupted.
+
+One-screen main view: large map, compact safety/fault summary, distinct goal
+state/progress and essential run controls. Fixed sidebar Stop retained.
+Video opens explicitly in a separate panel and closes demand on dismissal.
+Accessories, pose, speed settings and map-file management moved to Tools.
+Full fault details, history and diagnostic export open from Details.
+Actual views rendered/inspected at 1440x900 active and 1150x720 fault states.
+
+Goal status distinguishes accepted/executing/canceling/reached/canceled/failed.
+Newest goal creation stamp and canonical UUID select the goal. Old stamped
+status, older goals and terminal-to-running regressions are rejected.
+Matching fresh feedback provides remaining route distance, elapsed/estimated
+time and recovery count; odometry speed remains a separate measurement.
+No inferred driving/planning/recovery state is invented from acceptance alone.
+Feedback expires after five seconds; old values hidden rather than extrapolated.
+Replanning can increase route distance; this is not diagnosed as failure.
+
+The installed Humble bridge cannot load generated action feedback directly.
+A tested, read-only rover_navigation_feedback.py relay publishes numeric JSON
+on /rover/navigation/feedback at most 1 Hz. It cannot arm, send goals, publish
+velocity, change parameters or request images. Invalid/stale samples dropped;
+only fresh source feedback is forwarded; no no-viewer cache replay.
+Future mapping launches include this independent helper; active mapping was
+not restarted. The launcher's only change is that added helper process.
+
+Validation:
+- Native goal/status regressions passed: exact states, latest/retained/empty
+  goal reports, UUID matching, ordered status/feedback, stale feedback/status,
+  invalid booleans/numbers/timestamps, goal replacement and terminal replay.
+- Existing native mission/camera/pose/interlock tests passed.
+- 51 Python app/helper regressions passed.
+- Two isolated real ROS relay tests passed with no network or hardware:
+  actual generated Nav2 feedback, minimal numeric payload, 1 Hz cap, no old
+  cache replay, invalid numeric input contained.
+- Live bridge confirmed std_msgs/msg/String relay compatibility and no errors.
+- Signed app and bundled relay/launcher resources verified.
+- Live motor guard confirmed DISARMED and zero output before installation.
+
+Navigation YAML, saved speed profile, OAK acquisition, motor guard and bounded
+preview source hashes were verified unchanged across installation. No arm,
+Explore, navigation tuning or nonzero motor command was issued.

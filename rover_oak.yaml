@@ -1,0 +1,15 @@
+# Original Waveshare OAK settings, with matched acquisition rates for this USB link.
+/oak:
+  ros__parameters:
+    camera:
+      i_enable_imu: false
+      i_enable_ir: false
+      i_nn_type: none
+    stereo:
+      i_subpixel: true
+    rgb:
+      i_fps: 10.0
+    left:
+      i_fps: 10.0
+    right:
+      i_fps: 10.0

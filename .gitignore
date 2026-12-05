@@ -1,0 +1,36 @@
+# Local credentials, workstation settings, and generated caches
+DebHype-Ops/config.json
+**/__pycache__/
+*.py[cod]
+*.log
+*.db
+*.sqlite
+*.partial
+
+# Maps, recordings, and exports are run artifacts; retain them outside source control.
+/Maps/
+/MapReview/
+/Recovered-Maps/
+/Map-Projection-Workflow/
+/rtabmap-recovered.db
+
+# Other independent projects in this local workbench
+/Meshtastic-S3Core/
+/Rover-Meshtastic/
+/Rover-GGWave/
+/HyperView-Reorganization/
+/Rover-Reliability/
+/HyperView-Handoff.txt
+/HyperView-Handoff_ART.txt
+/HyperView.txt
+/T4-HomeAssistant-Operations.txt
+/hyperview-*.json
+/hyperview_seed.json
+/hyperview_*.mjs
+/hyperview_*.py
+/build_hyperview.py
+
+# Local build and runtime artifacts
+RoverOps/Rover-Ops.zip
+RoverOps/Distribution/*.app
+.DS_Store

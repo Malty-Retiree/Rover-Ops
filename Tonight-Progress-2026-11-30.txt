@@ -1,0 +1,156 @@
+ROVER OPS — TONIGHT'S PROGRESS AND DAYTIME HANDOFF
+November 30, 2026 · America/Los_Angeles
+Saved locally in the ROS workspace. No new document upload or publication.
+
+WHERE TO PICK UP
+Read Joystick-Daytime-Plan.txt next. Joystick commissioning is deferred to
+daytime hours. No joystick driving, motor arming or mapping-mode transition
+was performed by the assistant during tonight's workstation/audio work.
+The robot's current physical state and operating mode must be checked afresh.
+
+WHAT WORKS
+
+1. GNSS, carrier sensors and Meshtastic
+The T-Beam S3 Core is back in its sled/carrier. The operator confirmed GNSS
+positions. Fresh local environmental packets confirmed temperature, humidity
+and barometric pressure from the attached sensor. Firmware already included
+support; a screen is not required. Environmental telemetry is enabled.
+Earlier CLI timeouts came from targeting ttyACM1 while this core was on ttyACM0.
+The permanent collector selects by USB serial 64e83360327c; do not assume tty
+numbering, and never take the chassis driver's serial port.
+GNSS reports provide context; navigation accuracy/fusion was not validated.
+
+2. HyperView organization and environmental history
+The original /d/hyperview-fleet/ address is now a compact 10-panel Overview.
+Shared navigation leads to Mapping & navigation, Environment & location,
+Robot health and Communications. Detail panels were reorganized from the
+previous 61-panel overview. Repeated labels inside value cards were removed.
+Environmental temperature, humidity and station pressure now reach InfluxDB
+and Grafana, with sample age and unavailable/stale handling. Pi CPU temperature
+remains separate from onboard ambient temperature.
+Communications includes GGWave listener status, counters, last-message ages
+and sent/received/failed message history.
+HyperView: http://100.94.206.76:3000/d/hyperview-fleet/
+Communications: http://100.94.206.76:3000/d/hyperview-comms/
+
+3. Rover GGWave — real two-way audio
+Onboard speaker playback works through the factory audio API.
+Reception works through the separate USB camera microphone. The audio board's
+own capture interface returned samples but did not decode the test tones;
+its physical microphone routing remains unresolved.
+Normal, Fast and Fastest audible protocols passed local acoustic tests. The
+operator's phone decoded rover output, and phone messages reached the rover.
+Verified examples include hi ack and name that tune.
+The permanent rover-ggwave service starts at boot. It keeps decoded-message
+history and counters, reconnects after capture failures, queues outbound text
+and suppresses its own audio echoes. Raw microphone audio is not saved.
+Sent means locally decoded playback, not acknowledgement from another device.
+Received GGWave text is inert data; it does not move the robot or execute code.
+No automatic GGWave-to-Meshtastic relay was added.
+
+4. Native Mac Rover Ops 0.6
+Installed at ~/Applications/Rover Ops.app. Open Communications & sensors in
+the sidebar, or Messages & details in the compact console summary.
+Includes GGWave composer/mode choice, listener health, queue, counters, recent
+messages and outcomes. Carrier environment, radio context and fresh internal
+GNSS reports appear alongside it. The app uses its authenticated SSH session.
+Native Send was verified with Rover Ops audio ready, including queue-to-sent
+progress, form clearing and message history. Existing mission controls and
+Mac authorization behavior were preserved.
+
+5. DebHype — dedicated operations workstation
+DebHype is a Debian 12 x86_64 former Windows laptop.
+Login/address: winhype@100.126.170.84
+A local Linux workstation console is installed, independent of the Mac.
+It provides live camera, chassis voltage, environment/radio/GNSS context,
+GGWave sender/history for BOTH station and rover, and links to existing robot
+controls, map tools and HyperView. It is not a full port of Mac-only map/3D
+review workflows.
+Verified audio: dedicated mic through Plugable UD-3000 USB capture; speaker
+through computer HDA analog/headphone output. Mic capture adjusted from 90%
+to 80%; service startup restores the tested setting. Separate left/right/mix
+decoders improve reception, with channel-duplicate suppression and rejection
+of malformed text. An earlier bad decode remains labelled Unverified decode.
+Verified: DebHype output decoded by phone and rover; phone iphone ack decoded
+by DebHype; DebHype rover link check sent via independent SSH to rover speaker
+and received back acoustically by the workstation.
+
+HEADLESS OR GRAPHICAL — BOTH AVAILABLE
+No desktop needs to run for background audio, telemetry or terminal use.
+The systemd user service is enabled with Linger=yes for boot/logout persistence.
+This configuration was verified; no reboot was performed to test cold startup.
+Desktop browser startup remains optional when a desktop session is launched.
+
+From another computer, interactive terminal:
+  ssh -t winhype@100.126.170.84 '~/.local/bin/rover-ops console'
+Console: s sends, t selects station/rover speaker, r refreshes, q exits the UI.
+Exiting the terminal console leaves the listener/service running.
+
+On DebHype:
+  ~/.local/bin/rover-ops status
+  ~/.local/bin/rover-ops messages --limit 10
+  ~/.local/bin/rover-ops send "hello" --wait
+  ~/.local/bin/rover-ops send "hello" --from rover --mode normal --wait
+  ~/.local/bin/rover-ops robot status
+  systemctl --user status rover-ops
+Headless DebHype terminal ready transmission and read-only robot status passed.
+Explicit guarded robot subcommands also exist; consult OPERATIONS.txt before
+using state-changing commands. No such mission operation was tested tonight.
+
+Optional desktop, from DebHype's own local terminal:
+  sudo systemctl start gdm
+Then sign in and open Rover Ops, or http://127.0.0.1:9475/ ON DEBHYPE.
+GNOME on Xorg is available from the login screen session chooser.
+Boot default remains multi-user.target (text mode); starting GDM once does not
+change the next boot's default.
+
+SECURITY DECISIONS TO PRESERVE
+Ops stays tethered to DebHype, with the existing native Mac app as the exception.
+Do not publish the Ops webpage on Tailscale Serve/Funnel, LAN or public hosting.
+Verified: loopback bind 127.0.0.1:9475; connection via DebHype's Tailscale IP was
+refused. Existing unrelated Tailscale proxy to localhost:11434 was left alone.
+Backend private SSH to the rover remains intentional and approved. A dedicated
+DebHype key was explicitly authorized for the rover ws account, restricted to
+source 100.126.170.84 with forwarding/PTY disabled. No Mac private key/password
+was copied. Key/database permissions and same-origin request checks passed.
+For now Ops relies on the password-protected Linux user account; no biometric
+unlock gate has been implemented. The existing Mac authorization flow remains.
+Keep future notes/documents local to this computer unless explicitly requested.
+
+FINGERPRINT INVESTIGATION — DEFERRED, NOT FORGOTTEN
+ELAN 04f3:0c4b is recognized by fprintd. Debian's installed libfprint is 1.94.5.
+Two biometric stacks are installed/enabled in the PAM chain: fprintd and UKUI
+biometric-authentication. The UKUI service crashed at startup. Its packaged PAM
+profile explicitly conflicts with fprintd. This configuration merits cleanup,
+but its causal role in matching failures has not been proven.
+Verification over SSH was denied by active-local-session policy. Testing at the
+laptop proceeded, but four attempts returned verify-no-match. The operator
+then enrolled a new left index finger successfully; that fresh print also
+returned verify-no-match. Enrollment success did not establish reliable matching.
+User wants biometrics working eventually, but accepted account/password control
+for Ops now. Do not enable a fingerprint-only gate or remove password fallback.
+No PAM/driver cleanup, authentication-policy exception or global login change
+was made. Enrollment was performed locally by the operator. Do not collect or
+export fingerprint templates. Revisit as a separate workstation repair.
+
+VALIDATION AND LIMITS
+HyperView core audio/telemetry tests: 27; permanent audio-service tests: 6.
+After GGWave additions, all 79 dashboard queries passed against live InfluxDB.
+Outage and restart checks preserved history/cursor without duplicate messages.
+Native Rover Ops: 43 Python regressions plus native mission/capability checks.
+DebHype: 6 live request/health checks, 6 terminal-client regressions, actual
+browser and SSH-terminal tests, acoustic transmit/receive tests and restart
+recovery. Joystick inventory read: Saitek ST290 Pro, 6 axes, 6 buttons.
+No joystick calibration, drive mapping, wireless bridge or movement validation.
+Audio tests do not establish range or reliability with motors/fans in operation.
+
+LOCAL REFERENCES
+  Joystick-Daytime-Plan.txt                    Next-session commissioning plan
+  HyperView-Handoff.txt                       Full project history
+  HyperView-Reorganization/OPERATIONS.txt      Dashboard layout and backups
+  RoverOps/README.txt                         Native app operating guide
+  Rover-GGWave/SERVICE-OPERATIONS.txt          Rover audio service and semantics
+  Rover-GGWave/live-verification.json          Restart/history verification
+  DebHype-Ops/OPERATIONS.txt                   Station commands and access policy
+  DebHype-Ops/FINGERPRINT-INSPECTION.txt        Hardware/package findings + follow-up
+  DebHype-Ops/verification.json                Station request/health checks

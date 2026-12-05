@@ -1,0 +1,189 @@
+OPERATOR ACCESS POLICY — NOVEMBER 30, 2026
+LATEST DECEMBER 1: live joystick ownership/timeout code installed, default
+STANDBY, not motion-commissioned. See ../Joystick-Live-Control-2026-12-01.txt
+on the Mac for the current workflow. Earlier rehearsal-only descriptions below
+are historical. Ready still NEVER arms. Headless joystick connect/disconnect,
+stop and explicit arm subcommands now exist. No production arm/motion/mode change
+requested during this work; normal ROS remains stopped, Standard app running.
+
+The user requires Ops to remain tethered to the DebHype workstation, with the
+existing Mac Rover Ops app and its existing authorization flow as the exception.
+Do not publish the Ops webpage through Tailscale Serve/Funnel, LAN listeners or
+public hosting. Backend SSH to the rover remains approved. Do not create remote
+browser access or broaden operator access without a new explicit request.
+Verified: Ops binds 127.0.0.1:9475 only; the Tailscale Serve configuration points
+to a separate localhost:11434 service, not Ops, and was not changed. Key mode
+600, message-state directory 700 and message database 600 were verified.
+The existing Mac app authorization behavior was preserved, not re-audited here.
+
+DECEMBER 1 — JOYSTICK REHEARSAL
+Read-only joystick rehearsal is now integrated into the service, so it works
+without a desktop or an open browser. Run ~/.local/bin/rover-ops joystick,
+or press j from the terminal console. A single machine-readable snapshot is
+available with ~/.local/bin/rover-ops joystick --json. q leaves the display;
+the input service continues. The local webpage displays the same Linux readings;
+browser-specific Gamepad numbering/activation is no longer required.
+
+This stage has NO motor/camera command transport. All displayed travel/turn and
+camera values are simulated requests. Rehearsal Stop does not stop the real
+rover; use the existing active controller's Stop for the actual rover.
+
+Center the stick/twist/hat for at least one second and release the trigger.
+Center thumb = Ready; hold trigger while centered, then move the control.
+Drive rehearsal: stick forward/back = travel (ceiling +/-0.10 m/s); twist =
+turn (ceiling +/-0.25 rad/s; positive yaw left). X is unused in Drive.
+Top-left = rehearsal Stop. Top-right = Drive/Camera, only when centered with
+trigger released. Camera rehearsal: X right = pan right; stick forward = tilt
+up. Those camera values are normalized requests, not angles or measured poses.
+Release trigger, Stop or change mode: Ready required again. Opening the console,
+restarting the service or reconnecting the joystick never grants readiness.
+Controller name, axis/button counts and code maps must match the observed unit.
+Invalid, disconnected or stale input displays unavailable and zero previews.
+Throttle stays unassigned: operator reports center stable, endpoint jitter.
+
+This does not yet implement a live drive bridge. Before commissioning it, resolve
+neutral repeatability, then add exclusive controller ownership, rover-side
+expiry and latched stop behavior. Existing ROS guard is not a manual ownership
+arbiter; do not simply add a competing /cmd_vel publisher. Factory command HTTP
+acceptance is also not physical confirmation; its handler catches exceptions.
+No ROS launch, arm, mode change, serial motor access or motion request was made.
+
+Waveshare reference:
+https://www.waveshare.com/wiki/UGV_Rover_PI_ROS2_3._Use_Joystick_or_Keyboard_Control
+Their example connects a gamepad to the rover and starts ROS joystick teleop;
+it is not the installed DebHype/Saitek control arrangement.
+Rehearsal deployment backup:
+~/.local/share/rover-ops/backups/joystick-20261201T200246Z/
+Rollback: stop rover-ops, restore server.py, cli.py, app.js and index.html from
+that folder, remove joystick_service.py, then start rover-ops. Do not restore
+the staged .new files. Audio configuration/history and rover files unchanged.
+
+HEADLESS / TERMINAL USE
+Connect from any SSH client:
+  ssh winhype@100.126.170.84
+Then run:
+  ~/.local/bin/rover-ops console
+For a one-command terminal connection:
+  ssh -t winhype@100.126.170.84 '~/.local/bin/rover-ops console'
+Console keys: s sends a message, t switches station/rover transmitter,
+r refreshes and q exits the console. Exiting does not stop the listener.
+
+Plain commands, suitable for terminals without an interactive display:
+  ~/.local/bin/rover-ops status
+  ~/.local/bin/rover-ops messages --limit 10
+  ~/.local/bin/rover-ops watch
+  ~/.local/bin/rover-ops send "hello" --wait
+  ~/.local/bin/rover-ops send "hello" --from rover --mode normal --wait
+  ~/.local/bin/rover-ops robot status
+Messages queue once. --wait waits for local acoustic confirmation, not remote
+receipt. An uncertain send is never automatically resubmitted by the client.
+Status --json omits the local HTTP request token. Terminal text is sanitized
+so received payloads cannot emit terminal control sequences.
+
+The existing guarded rover operations are also exposed as explicit robot
+subcommands: status, stop, save, prepare, new-map, explore, control, clear-hold.
+STOP is the ROS motor-guard stop; in Standard mode use that controller's stop.
+Mode/motion actions require --confirm. Prepare/new-map/explore/clear-hold also
+require --lead-clear after physically disconnecting the supply and clearing
+its lead. new-map accepts --speed (0.10–1.30 m/s; default 0.50).
+No mission action is issued when opening the terminal console. Only read-only
+robot status was tested; no movement, arming or operating-mode change occurred.
+
+Verified headless: live status/messages, interactive SSH terminal and q exit,
+read-only robot status, six terminal-client regressions, and transmission of
+DebHype terminal ready with successful local audio confirmation.
+Desktop launcher and browser interface remain available when you start a GUI.
+
+DEBHYPE — DEDICATED ROVER OPS WORKSTATION
+Installed November 30, 2026
+
+OPEN ON DEBHYPE
+Double-click Rover Ops on the desktop, find Rover Ops in the application menu,
+or open http://127.0.0.1:9475/ in Chromium on DebHype itself.
+This address is local to DebHype. The temporary Mac preview is not required.
+The graphical console opens at desktop login if a desktop session is started.
+The service is enabled with user lingering (Linger=yes), so it starts at boot
+and continues without a graphical login or an active SSH session.
+A reboot was not performed during verification.
+
+Host: winhype@100.126.170.84 (DebHype), Debian 12 x86_64.
+Console and service files: ~/.local/share/rover-ops/
+Message history: ~/.local/state/rover-ops/messages.sqlite3
+Service: systemctl --user status rover-ops
+Restart: systemctl --user restart rover-ops
+Logs: journalctl --user -u rover-ops -n 30 --no-pager
+Stop until next login: systemctl --user stop rover-ops
+Disable service: systemctl --user disable --now rover-ops
+Disable console window autostart separately by removing/disabling the
+~/.config/autostart/rover-ops.desktop entry. Desktop launcher remains available.
+
+VERIFIED AUDIO ROUTE
+Dedicated external microphone: Plugable UD-3000 USB capture.
+  plughw:CARD=UD3000,DEV=0 (48 kHz S16_LE, stereo)
+Speaker: computer analog/headphone output.
+  plughw:CARD=sofhdadsp,DEV=0
+The dock's playback path did not reach the audible nearby speaker during tests.
+The computer output was heard/decoded by the operator and received by the rover.
+Mic capture is configured to 80% at each service start (initial value was 90%).
+Changing this restores the original capture gain:
+  amixer -c UD3000 set Mic 90% capture
+The service uses left, right and averaged decoders; duplicate channel results
+within 0.6 seconds are suppressed. Non-text or invalid UTF-8 decodes are rejected.
+An earlier imperfect phone decode is retained and labelled Unverified decode.
+No raw microphone audio is stored. Only decoded messages and health are saved.
+
+CONSOLE FEATURES
+- Battery voltage from stock controller telemetry; fresh environment and
+  internal GNSS reports through the rover's authenticated capability reader.
+- Live factory camera, plus links to existing Robot controls, Map tools and
+  HyperView run history. Existing interfaces retain their existing access rules.
+- Choose DebHype speaker or Rover speaker for outbound GGWave messages.
+  Normal/Fast/Fastest modes; limit 120 UTF-8 bytes; no automatic browser resend.
+- Combined station and rover recent message history, with device/result/time.
+- Listener, SSH, radio and microphone status.
+- Saitek ST290 Pro detected: 6 axes and 6 buttons via Linux joystick interface.
+  Browser input bars activate after a button is pressed in DebHype's Chromium.
+  Joystick-to-motor mapping is not configured or armed by this setup.
+This is a Linux workstation console, not a binary port of the macOS Swift app.
+Mac-specific saved-map/3D-review and mission workflows were not ported here.
+
+INDEPENDENT ROVER ACCESS
+The user explicitly approved a dedicated SSH key from DebHype to the rover's
+existing ws account. The private key remains only on DebHype:
+  ~/.ssh/id_ed25519_rover_ops
+The rover authorized_keys entry is restricted to source 100.126.170.84, with
+SSH forwarding and PTY disabled using restrict. The key comment is DebHype Rover Ops.
+The target host key is pinned in ~/.ssh/rover_ops_known_hosts from the Mac's
+already verified rover entry. No Mac private key or password was copied.
+To revoke, remove the matching DebHype Rover Ops entry from the rover ws
+account's ~/.ssh/authorized_keys. No other authorization entries were changed.
+
+LOCAL ACCESS
+The console binds only 127.0.0.1:9475. Its message endpoint requires a same-origin
+JSON request with a per-service token; foreign hostnames/origins are refused.
+The token is refreshed with live status so service restarts recover in an open
+console. It does not expose a network write endpoint. Browser text is rendered
+as text, not executable HTML. The existing full operator SSH permission is
+used only for capability_status and ggwave_send by this console.
+
+VALIDATION
+- Six live HTTP/health checks passed: missing token, foreign origin, UTF-8
+  limit, invalid mode, invalid target, healthy microphone/rover connection.
+- Browser checked: live camera, 11.9 V chassis telemetry, environment readings,
+  device selection, message composer, queued/sent result and message history.
+- DebHype console online: workstation TX locally confirmed and rover RX shown.
+- iphone ack: phone message correctly received at DebHype after microphone
+  adjustment; the rover independently received it as well.
+- DebHype rover link check: sent from DebHype console through independent SSH
+  to rover speaker, acoustically confirmed there and received by DebHype.
+- Final service restart preserved message history and recovered audio/telemetry.
+- Joystick capability inventory read without motor output.
+No robot movement, arming, operating-mode change or wireless controller bridge
+was performed. Joystick mapping/calibration and driving remain a separate task.
+
+DEPENDENCIES
+Isolated .venv: ggwave 0.4.3, websocket-client 1.9.2.
+The station uses existing ALSA, Python, Chromium and systemd user facilities.
+No system-wide packages or password changes were made.
+First deployment backup: ~/.local/share/rover-ops/backups/20261201T021855Z/
+Source and verification report are in the ROS workspace under DebHype-Ops/.

@@ -1,0 +1,1718 @@
+{
+  "metrics": [
+    {
+      "_time": "2026-12-04T02:20:20Z",
+      "_value": "72.39910486920287",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:20:40Z",
+      "_value": "72.84512693880701",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:21:00Z",
+      "_value": "72.78609460606528",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:21:20Z",
+      "_value": "72.9682074234123",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:21:40Z",
+      "_value": "72.65799830233814",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:22:00Z",
+      "_value": "72.77837796126245",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:22:20Z",
+      "_value": "71.6274403889189",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:22:40Z",
+      "_value": "72.72783393780384",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:23:00Z",
+      "_value": "72.5106103866039",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:23:20Z",
+      "_value": "72.81078786943436",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:23:40Z",
+      "_value": "63.29269233737171",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:24:00Z",
+      "_value": "51.69997685006559",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:24:20Z",
+      "_value": "52.9562466239679",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:24:40Z",
+      "_value": "53.55930241530982",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:25:00Z",
+      "_value": "48.60946060652828",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:25:20Z",
+      "_value": "49.063199320935254",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:25:40Z",
+      "_value": "49.40736167914191",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:26:00Z",
+      "_value": "48.38220541708465",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:26:20Z",
+      "_value": "51.61779458291535",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:26:40Z",
+      "_value": "70.09491473107492",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:27:00Z",
+      "_value": "44.11798749903542",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:27:20Z",
+      "_value": "42.660313295779",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:27:40Z",
+      "_value": "45.2334285052859",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:28:00Z",
+      "_value": "66.0282429199784",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:28:20Z",
+      "_value": "43.03379890423644",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:28:40Z",
+      "_value": "42.50829539316305",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:29:00Z",
+      "_value": "42.5831468477506",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:29:20Z",
+      "_value": "41.48506829230651",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:29:40Z",
+      "_value": "71.29485299791651",
+      "_field": "available_percent",
+      "_measurement": "mem"
+    },
+    {
+      "_time": "2026-12-04T02:20:20Z",
+      "_value": "0.06",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:20:40Z",
+      "_value": "0.04",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:21:00Z",
+      "_value": "0.03",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:21:20Z",
+      "_value": "0.17",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:21:40Z",
+      "_value": "0.2",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:22:00Z",
+      "_value": "0.14",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:22:20Z",
+      "_value": "0.32",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:22:40Z",
+      "_value": "0.59",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:23:00Z",
+      "_value": "0.49",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:23:20Z",
+      "_value": "0.42",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:23:40Z",
+      "_value": "0.46",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:24:00Z",
+      "_value": "10.54",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:24:20Z",
+      "_value": "11.23",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:24:40Z",
+      "_value": "8.98",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:25:00Z",
+      "_value": "8.59",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:25:20Z",
+      "_value": "10.89",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:25:40Z",
+      "_value": "9.58",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:26:00Z",
+      "_value": "10.12",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:26:20Z",
+      "_value": "8.58",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:26:40Z",
+      "_value": "6.49",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:27:00Z",
+      "_value": "10.29",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:27:20Z",
+      "_value": "10.8",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:27:40Z",
+      "_value": "8.67",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:28:00Z",
+      "_value": "7.83",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:28:20Z",
+      "_value": "12.58",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:28:40Z",
+      "_value": "9.35",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:29:00Z",
+      "_value": "10.52",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:29:20Z",
+      "_value": "12.84",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:29:40Z",
+      "_value": "2.01",
+      "_field": "load1",
+      "_measurement": "system"
+    },
+    {
+      "_time": "2026-12-04T02:20:20Z",
+      "_value": "55.65",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:20:40Z",
+      "_value": "55.1",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:21:00Z",
+      "_value": "55.65",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:21:20Z",
+      "_value": "55.65",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:21:40Z",
+      "_value": "55.65",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:22:00Z",
+      "_value": "55.65",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:22:20Z",
+      "_value": "56.2",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:22:40Z",
+      "_value": "56.2",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:23:00Z",
+      "_value": "56.2",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:23:20Z",
+      "_value": "55.65",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:23:40Z",
+      "_value": "63.35",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:24:00Z",
+      "_value": "67.75",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:24:20Z",
+      "_value": "67.75",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:24:40Z",
+      "_value": "67.75",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:25:00Z",
+      "_value": "71.05",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:25:20Z",
+      "_value": "71.6",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:25:40Z",
+      "_value": "70.5",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:26:00Z",
+      "_value": "71.6",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:26:20Z",
+      "_value": "69.95",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:26:40Z",
+      "_value": "67.2",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:27:00Z",
+      "_value": "71.6",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:27:20Z",
+      "_value": "73.25",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:27:40Z",
+      "_value": "69.95",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:28:00Z",
+      "_value": "68.3",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:28:20Z",
+      "_value": "71.05",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:28:40Z",
+      "_value": "71.6",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:29:00Z",
+      "_value": "69.95",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:29:20Z",
+      "_value": "71.6",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:29:40Z",
+      "_value": "60.6",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:20:20Z",
+      "_value": "51.404",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:20:40Z",
+      "_value": "51.985",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:21:00Z",
+      "_value": "51.404",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:21:20Z",
+      "_value": "51.985",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:21:40Z",
+      "_value": "51.404",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:22:00Z",
+      "_value": "51.404",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:22:20Z",
+      "_value": "51.404",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:22:40Z",
+      "_value": "51.985",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:23:00Z",
+      "_value": "51.985",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:23:20Z",
+      "_value": "51.985",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:23:40Z",
+      "_value": "51.985",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:24:00Z",
+      "_value": "55.472",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:24:20Z",
+      "_value": "56.053",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:24:40Z",
+      "_value": "56.053",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:25:00Z",
+      "_value": "55.472",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:25:20Z",
+      "_value": "56.053",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:25:40Z",
+      "_value": "56.053",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:26:00Z",
+      "_value": "56.634",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:26:20Z",
+      "_value": "56.634",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:26:40Z",
+      "_value": "54.891",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:27:00Z",
+      "_value": "56.053",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:27:20Z",
+      "_value": "56.053",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:27:40Z",
+      "_value": "56.634",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:28:00Z",
+      "_value": "53.729",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:28:20Z",
+      "_value": "56.053",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:28:40Z",
+      "_value": "56.053",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:29:00Z",
+      "_value": "56.053",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:29:20Z",
+      "_value": "56.053",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:29:40Z",
+      "_value": "50.823",
+      "_field": "temp",
+      "_measurement": "temp"
+    },
+    {
+      "_time": "2026-12-04T02:20:20Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:20:40Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:21:00Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:21:20Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:21:40Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:22:00Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:22:20Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:22:40Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:23:00Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:23:20Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:23:40Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:24:00Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:24:20Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:24:40Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:25:00Z",
+      "_value": "0.5003518098663122",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:25:20Z",
+      "_value": "0.5003518098663122",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:25:40Z",
+      "_value": "0.5003518098663122",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:26:00Z",
+      "_value": "0.5003518098663122",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:26:20Z",
+      "_value": "0.5003518098663122",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:26:40Z",
+      "_value": "0.5003518098663122",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:27:00Z",
+      "_value": "2.001407239465249",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:27:20Z",
+      "_value": "2.001407239465249",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:27:40Z",
+      "_value": "2.001407239465249",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:28:00Z",
+      "_value": "2.001407239465249",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:28:20Z",
+      "_value": "3.0021108591978733",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:28:40Z",
+      "_value": "8.505980767727308",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:29:00Z",
+      "_value": "14.009850676256743",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:29:20Z",
+      "_value": "27.519349542647177",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    },
+    {
+      "_time": "2026-12-04T02:29:40Z",
+      "_value": "0",
+      "_field": "used_percent",
+      "_measurement": "swap"
+    }
+  ],
+  "state": {
+    "observedAt": 1796351495.159,
+    "connected": false,
+    "database": "/home/ws/ugv_ws/rtabmap-test_20261204_102555_1dcb8d9e9e9d49999d97fb02620a1263.db",
+    "sensorGuard": {
+      "mode": "DISARMED",
+      "reason": "Operator arm required",
+      "charging_hold": false,
+      "forward_limit_mps": 0.30000000000000004,
+      "test_transport": false,
+      "bad_sources": [],
+      "receive_age": {
+        "odom": 0.074,
+        "scan": 0.008,
+        "camera": 0.03,
+        "mapping": 0.246
+      },
+      "last_output": [
+        0,
+        0
+      ],
+      "command_timeout": true,
+      "owner": "NONE",
+      "manual_armed": false,
+      "manual_reason": "No manual owner; explicit connection and arm required",
+      "lease_remaining_seconds": 0,
+      "lease_timeout_seconds": 0.4,
+      "manual_forward_limit_mps": 0.1,
+      "manual_yaw_limit_rad_s": 0.25,
+      "guard_mode": "DISARMED",
+      "guard_reason": "Operator arm required",
+      "control_owner": "NONE"
+    },
+    "goal": {
+      "id": "6Ir/feyMvFX2fjIaiISavQ==",
+      "state": "canceled",
+      "started": 1796351203.833363
+    },
+    "speed": 0,
+    "events": [
+      {
+        "sequence": 611054,
+        "time": 1796351258.861,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611055,
+        "time": 1796351259.887,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611056,
+        "time": 1796351260.845,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611057,
+        "time": 1796351261.86,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611058,
+        "time": 1796351262.687,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "error",
+        "message": "[Client 2d391ebd-fcda-477b-85bf-3b62a415c18a] [id: recording_path] call_service InvalidServiceException: Service /rtabmap/get_parameters does not exist",
+        "node": "vizanti_rosbridge"
+      },
+      {
+        "sequence": 611059,
+        "time": 1796351262.914,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611060,
+        "time": 1796351264.293,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611061,
+        "time": 1796351264.963,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611062,
+        "time": 1796351266.029,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611063,
+        "time": 1796351266.961,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "connection",
+        "message": "ROS bridge disconnected"
+      },
+      {
+        "sequence": 611064,
+        "time": 1796351277.026,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "connection",
+        "message": "ROS bridge connected"
+      },
+      {
+        "sequence": 611065,
+        "time": 1796351278.478,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "warning",
+        "message": "Waiting for laser_scans....",
+        "node": "rf2o_laser_odometry"
+      },
+      {
+        "sequence": 611066,
+        "time": 1796351278.743,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611067,
+        "time": 1796351279.8,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611068,
+        "time": 1796351280.841,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611069,
+        "time": 1796351281.832,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611070,
+        "time": 1796351282.856,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611071,
+        "time": 1796351283.887,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611072,
+        "time": 1796351284.884,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611073,
+        "time": 1796351285.914,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611074,
+        "time": 1796351286.973,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611075,
+        "time": 1796351288.036,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611076,
+        "time": 1796351289.062,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611077,
+        "time": 1796351290.081,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611078,
+        "time": 1796351291.134,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611079,
+        "time": 1796351292.164,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611080,
+        "time": 1796351293.166,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611081,
+        "time": 1796351294.559,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611082,
+        "time": 1796351295.334,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611083,
+        "time": 1796351296.289,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611084,
+        "time": 1796351297.302,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611085,
+        "time": 1796351298.329,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611086,
+        "time": 1796351299.369,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611087,
+        "time": 1796351300.431,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611088,
+        "time": 1796351301.518,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611089,
+        "time": 1796351302.522,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611090,
+        "time": 1796351303.522,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611091,
+        "time": 1796351304.87,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611092,
+        "time": 1796351305.535,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611093,
+        "time": 1796351306.574,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611094,
+        "time": 1796351307.621,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611095,
+        "time": 1796351308.613,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611096,
+        "time": 1796351309.744,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611097,
+        "time": 1796351310.894,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611098,
+        "time": 1796351311.681,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611099,
+        "time": 1796351312.747,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611100,
+        "time": 1796351313.748,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611101,
+        "time": 1796351314.77,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611102,
+        "time": 1796351315.788,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611103,
+        "time": 1796351317.125,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611104,
+        "time": 1796351317.829,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611105,
+        "time": 1796351318.824,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611106,
+        "time": 1796351319.871,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611107,
+        "time": 1796351320.957,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611108,
+        "time": 1796351321.975,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611109,
+        "time": 1796351323.107,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611110,
+        "time": 1796351324.025,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611111,
+        "time": 1796351325.021,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611112,
+        "time": 1796351326.064,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611113,
+        "time": 1796351327.065,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611114,
+        "time": 1796351328.116,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611115,
+        "time": 1796351329.145,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611116,
+        "time": 1796351330.179,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611117,
+        "time": 1796351331.222,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611118,
+        "time": 1796351332.266,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611119,
+        "time": 1796351333.313,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611120,
+        "time": 1796351334.273,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611121,
+        "time": 1796351335.276,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611122,
+        "time": 1796351336.416,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611123,
+        "time": 1796351337.344,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611124,
+        "time": 1796351338.376,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611125,
+        "time": 1796351339.422,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611126,
+        "time": 1796351340.513,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611127,
+        "time": 1796351341.412,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611128,
+        "time": 1796351342.465,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611129,
+        "time": 1796351343.555,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611130,
+        "time": 1796351344.564,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611131,
+        "time": 1796351345.585,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611132,
+        "time": 1796351346.785,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611133,
+        "time": 1796351347.625,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611134,
+        "time": 1796351348.616,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611135,
+        "time": 1796351349.624,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611136,
+        "time": 1796351350.707,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611137,
+        "time": 1796351351.725,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611138,
+        "time": 1796351352.88,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611139,
+        "time": 1796351353.824,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611140,
+        "time": 1796351354.831,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611141,
+        "time": 1796351355.895,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611142,
+        "time": 1796351356.927,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611143,
+        "time": 1796351357.974,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611144,
+        "time": 1796351358.986,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611145,
+        "time": 1796351360.018,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611146,
+        "time": 1796351361.066,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611147,
+        "time": 1796351362.074,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611148,
+        "time": 1796351363.086,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611149,
+        "time": 1796351364.111,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611150,
+        "time": 1796351365.125,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611151,
+        "time": 1796351366.17,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "operator_request",
+        "message": "Exploration pause requested"
+      },
+      {
+        "sequence": 611152,
+        "time": 1796351405.279,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "connection",
+        "message": "Stock app telemetry connected"
+      },
+      {
+        "sequence": 611153,
+        "time": 1796351411.095,
+        "robot": "ugv-rover",
+        "fleet": "home",
+        "kind": "connection",
+        "message": "ROS bridge disconnected"
+      }
+    ]
+  }
+}
