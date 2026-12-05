@@ -137,7 +137,9 @@ class Handler(BaseHTTPRequestHandler):
             text=request.get('text');mode=request.get('mode','fast');target=request.get('target')
             from ggwave_store import validate_message
             validate_message(text,mode)
-            if target=='station':result={'queued':True,'message_id':audio.store.enqueue(text,mode)}
+            if target=='station':
+                if not audio.available:raise ValueError('Communications add-on is not installed on this station')
+                result={'queued':True,'message_id':audio.store.enqueue(text,mode)}
             elif target=='rover':result=ssh('ggwave_send',{'text':text,'mode':mode})
             else:raise ValueError('Choose workstation or rover')
             self.reply(result)

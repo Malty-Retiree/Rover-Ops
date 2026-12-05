@@ -13,8 +13,11 @@ import time
 import urllib.parse
 import urllib.request
 import wave
-import ggwave
 from ggwave_store import Store,MODES
+try:
+    import ggwave
+except ImportError:
+    ggwave=None
 
 RATE=48000
 
@@ -24,21 +27,23 @@ class AudioService:
         self.state_dir=state_dir;self.spool_dir=spool_dir;self.stop=stop
         self.store=Store(state_dir/'messages.sqlite3')
         self.lock=threading.RLock();self.codec_lock=threading.Lock()
+        self.available=ggwave is not None
         self.capture_at=0.;self.error='';self.started=time.time();self.transmitting=False
         self.capture_restarts=0;self.decode_errors=0;self.last_decoded=None;self.last_decoded_at=0.;self.input_peak=0.;self.input_clipping=0;self.echoes=0;self.pending_payload=None;self.echo=threading.Event()
         self.echo_until=0.;self.last_tx_error='';self.last_signal_at=0.
-        ggwave.disableLog()
+        if self.available:ggwave.disableLog()
 
     def snapshot(self,after=0):
         with self.lock:
             now=time.time();ready=0<=now-self.capture_at<3
             state='Transmitting' if self.transmitting else 'Listening' if ready else 'Microphone unavailable'
+            if not self.available:state='Communications add-on unavailable'
             if self.stop.is_set():state='Stopped';ready=False
             return {'updated_at':now,'started_at':self.started,'listening':ready,'state':state,
                     'capture_device':self.capture_device,'playback_device':self.playback_device,
                     'capture_at':self.capture_at,'capture_error':self.error,'last_tx_error':self.last_tx_error,
                     'capture_restarts':self.capture_restarts,'self_echoes_suppressed':self.echoes,
-                    'raw_audio_saved':False,'decode_errors':self.decode_errors,'input_peak':self.input_peak,'input_clipping':self.input_clipping,**self.store.snapshot(after)}
+                    'raw_audio_saved':False,'communications_available':self.available,'decode_errors':self.decode_errors,'input_peak':self.input_peak,'input_clipping':self.input_clipping,**self.store.snapshot(after)}
 
     def decoded(self,payload):
         try:
@@ -58,6 +63,9 @@ class AudioService:
 
     def capture(self):
         while not self.stop.is_set():
+            if not self.available:
+                self.stop.wait(5)
+                continue
             process=None;instances=[]
             try:
                 with self.codec_lock:instances=[ggwave.init() for _ in range(3)]
@@ -98,6 +106,9 @@ class AudioService:
 
     def transmit(self):
         while not self.stop.is_set():
+            if not self.available:
+                self.stop.wait(5)
+                continue
             if time.time()-self.capture_at>=3:self.stop.wait(1);continue
             message=self.store.take()
             if not message:self.stop.wait(0.5);continue

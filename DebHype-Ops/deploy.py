@@ -1,7 +1,7 @@
 import argparse,base64,json,os,shlex,subprocess
 from pathlib import Path
 r=Path(__file__).resolve().parent
-names=['cli.py','server.py','joystick_service.py','manual_link.py','audio_service.py','ggwave_store.py','rover_control.py','settings.py','index.html','app.js','style.css','config.json','rover-ops.service']
+names=['cli.py','server.py','joystick_service.py','manual_link.py','audio_service.py','ggwave_store.py','rover_control.py','settings.py','index.html','app.js','style.css','config.json','requirements-core.txt','requirements-communications.txt','rover-ops.service']
 names.append('VERSION')
 files={n:base64.b64encode((r/n).read_bytes()).decode() for n in names if (r/n).is_file()}
 script=r"""

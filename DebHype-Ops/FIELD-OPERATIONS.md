@@ -2,7 +2,7 @@
 
 ## Baseline and live-state rule
 
-- This document describes the **0.10.0** operator workflow, not a claim about
+- This document describes the **0.10.1** operator workflow, not a claim about
   the rover's current power or ROS state. Verify the dashboard and physical
   rover before every session.
 - No map, recording, password, private key, or rover address is part of the

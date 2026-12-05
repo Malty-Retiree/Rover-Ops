@@ -19,7 +19,7 @@ Rover Ops brings the factory web page, ROS launch terminals, camera views, and m
 
 1. Read the [first-run guide](GETTING_STARTED.md). It covers the normal Waveshare AP-to-network step without assuming you are a developer.
 2. Check the [supported setup and limits](COMPATIBILITY.md).
-3. On a Debian station, run [`DebHype-Ops/install.sh`](DebHype-Ops/install.sh), enter the rover address in its local `config.json`, then run the read-only readiness check before a field session.
+3. On a Debian station, run [`DebHype-Ops/install.sh`](DebHype-Ops/install.sh), choose the optional communications/developer tools when prompted, enter the rover address in its local `config.json`, then run the read-only readiness check before a field session.
 4. Use the [field operations guide](DebHype-Ops/FIELD-OPERATIONS.md) for the current mapping sequence.
 5. Keep the [controller mapping checklist](docs/CONTROLLER-MAPPING-CHECKLIST.txt) beside the station during a first commissioning run.
 
@@ -42,6 +42,6 @@ This repository contains no passwords, private keys, maps, recordings, or workst
 
 ## Current release
 
-The current aligned product baseline is **0.10.0**. macOS and DebHype are
+The current aligned product baseline is **0.10.1**. macOS and DebHype are
 maintained as one Rover Ops product; platform-specific transport is allowed,
 but an operator capability must be aligned or documented as a parity gap.

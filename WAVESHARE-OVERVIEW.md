@@ -18,6 +18,8 @@ save the map, and review the result.
 - macOS Rover Ops for native map review and the Linux station for field use.
 - A read-only first-run preflight and a single local installer for a fresh
   Debian workstation.
+- A guided installer that treats GGWave communications as an optional add-on,
+  so the core mapping experience is not blocked by legacy audio packaging.
 
 ## Integration boundary
 

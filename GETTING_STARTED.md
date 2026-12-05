@@ -11,7 +11,20 @@ Rover Ops starts where many Waveshare rover owners start: the rover is new, it i
 
 Rover Ops deliberately does not try to silently reconfigure the rover's Wi-Fi. The manufacturer setup page remains the authority for that first network handoff.
 
-## 2. Make the station remember the rover
+## 2. Install the station
+
+On Debian, run the guided installer from the repository:
+
+```sh
+sh DebHype-Ops/install.sh
+```
+
+It installs the core dashboard and guarded manual-control path first, then
+offers the optional GGWave communications add-on and developer inspection
+tools. If GGWave is unavailable, the installer continues with communications
+marked unavailable; manual driving and mapping remain available.
+
+## 3. Make the station remember the rover
 
 On the Linux Rover Ops station, open **Tools & sensors → Connect a new rover**. Enter the address found above and the rover Linux account, then select **Save station connection**.
 
@@ -21,7 +34,7 @@ Saving changes only the local station configuration. It does not open a manual l
 python3 DebHype-Ops/preflight.py --network
 ```
 
-## 3. Verify before movement
+## 4. Verify before movement
 
 With the rover physically ready and an operator at the stop point:
 
