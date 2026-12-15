@@ -12,3 +12,7 @@ class DistributionPolicyTests(unittest.TestCase):
         policy = (Path(__file__).resolve().parents[1] / 'THIRD_PARTY_POLICY.md').read_text()
         self.assertIn('does not distribute, embed, download, sign, or install RTAB-Map', policy)
         self.assertIn('future iOS product bundle', policy)
+
+    def test_macos_build_copies_reviewed_profiles(self):
+        build = (Path(__file__).resolve().parent / 'build.sh').read_text()
+        self.assertIn('DebHype-Ops/profiles', build)

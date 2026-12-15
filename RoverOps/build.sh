@@ -7,9 +7,14 @@ swiftc -parse-as-library -module-cache-path /tmp/roverops-swift-cache -swift-ver
 if [ ! -f /tmp/RoverOpsBuild/RoverOps.icns ]; then
  swiftc -module-cache-path /tmp/roverops-swift-cache Icon.swift -o /tmp/RoverOpsBuild/rover-icon
  /tmp/RoverOpsBuild/rover-icon /tmp/RoverOpsBuild/RoverOps.iconset
- iconutil -c icns /tmp/RoverOpsBuild/RoverOps.iconset -o /tmp/RoverOpsBuild/RoverOps.icns
+ if ! iconutil -c icns /tmp/RoverOpsBuild/RoverOps.iconset -o /tmp/RoverOpsBuild/RoverOps.icns; then
+  # A missing icon must not invalidate an otherwise usable local development
+  # build (some minimal CI macOS images reject generated iconsets).
+  echo "Warning: icon conversion unavailable; building without a custom icon." >&2
+  rm -f /tmp/RoverOpsBuild/RoverOps.icns
+ fi
 fi
-cp /tmp/RoverOpsBuild/RoverOps.icns "$APP/Contents/Resources/"
+if [ -f /tmp/RoverOpsBuild/RoverOps.icns ]; then cp /tmp/RoverOpsBuild/RoverOps.icns "$APP/Contents/Resources/"; fi
 cp askpass "$APP/Contents/Resources/"
 cp Operator-Guide.txt "$APP/Contents/Resources/"
 cp MapReview.html "$APP/Contents/Resources/"

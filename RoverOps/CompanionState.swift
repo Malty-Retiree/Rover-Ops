@@ -151,7 +151,7 @@ enum JSONValue: Codable, Equatable {
             } catch { probe = nil; message = "Direct probe unavailable. Check the existing rover SSH connection." }
         }
     }
-    private static func assess(_ raw: [String: Any], profile: CompanionProfile) -> CompanionProbe {
+    static func assess(_ raw: [String: Any], profile: CompanionProfile) -> CompanionProbe {
         let rules = profile.probe ?? CompanionProfileCatalog.piROS2.probe!
         let files = raw["reviewed_files"] as? [String: Bool] ?? [:]
         let machine = raw["machine"] as? String

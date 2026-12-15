@@ -1,5 +1,16 @@
 # Compatibility and current scope
 
+## Device support matrix
+
+| Profile | Status | Rover Ops behavior |
+| --- | --- | --- |
+| `waveshare.ugv-rover.pi-ros2` | Supported after acceptance | Read-only identification, reviewed mapping deployment, guarded operation. |
+| `waveshare.ugv-rover.pi-ai` | Detect-only | Identification and evidence only; no deployment or Rover Ops drive authority. |
+| Waveshare Jetson, M2, Beast, WAVE ROVER, or unknown variants | Unreviewed | Do not select a substitute profile or deploy. Record inventory and mark `needs_review`. |
+
+See the [hardware acceptance checklist](docs/HARDWARE-ACCEPTANCE-CHECKLIST.md)
+before first supervised commissioning of the supported profile.
+
 ## Validated project configuration
 
 - Waveshare UGV Rover Pi ROS 2 platform using the vendor ROS 2 Humble environment.
