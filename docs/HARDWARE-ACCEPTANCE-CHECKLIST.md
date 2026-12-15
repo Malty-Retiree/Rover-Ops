@@ -8,6 +8,7 @@ the first drive-link checks.
 | Check | Evidence required | Pass |
 | --- | --- | --- |
 | Product identity | Kit, host (Pi 4/Pi 5), serial/asset identifier recorded | ☐ |
+| Station platform | Station model, CPU architecture, image version, and preflight platform classification recorded | ☐ |
 | Network handoff | Vendor AP setup completed; stable local address recorded | ☐ |
 | SSH trust | Dedicated operator key works; fingerprint independently verified and pinned | ☐ |
 | Profile | Companion profile selected: `waveshare.ugv-rover.pi-ros2` | ☐ |

@@ -20,6 +20,17 @@ jobs:
           python-version: '3.11'
       - run: make verify-linux
 
+  linux-arm64:
+    name: ARM64 Linux portable-core verification
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: test "$(uname -m)" = "aarch64"
+      - run: make verify-linux
+
   macos:
     name: macOS build and Companion contract
     runs-on: macos-14

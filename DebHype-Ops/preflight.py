@@ -14,6 +14,7 @@ import subprocess
 import sys
 
 from settings import camera_url, load_config, ssh_options, target
+from station_platform import classify_station
 
 
 def check(name, ok, detail):
@@ -33,6 +34,9 @@ def main():
         report.append(check("Station configuration", False, str(error)))
         config = None
     report.append(check("Python", sys.version_info >= (3, 9), sys.version.split()[0]))
+    platform_report = classify_station()
+    report.append(check("Station platform", platform_report["tier"] == "supported_core",
+                        platform_report["detail"] + " " + platform_report["peripherals"]))
     station_root = Path.home() / ".local/share/rover-ops"
     installed = (station_root / "server.py").is_file() and (station_root / ".venv/bin/python").exists()
     report.append(check("Rover Ops service", installed,
@@ -57,6 +61,7 @@ def main():
     else:
         report.append(check("Rover SSH", False, "Fix station configuration first"))
     result = {"ready": all(item["ok"] for item in report), "checks": report,
+              "platform": platform_report,
               "note": "This check never arms, moves, maps, or changes rover state."}
     if args.json:
         print(json.dumps(result, indent=2))
