@@ -10,6 +10,7 @@ import Foundation
         precondition(state.mayRecordInspection)
         precondition(!state.needsReview)
         precondition(state.probe?.findings.first?.expected == .strings(["aarch64"]))
+        precondition(CompanionProfileCatalog.piROS2.probe?.rosDistribution == "humble")
     }
 }
 #endif

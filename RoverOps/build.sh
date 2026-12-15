@@ -13,6 +13,7 @@ cp /tmp/RoverOpsBuild/RoverOps.icns "$APP/Contents/Resources/"
 cp askpass "$APP/Contents/Resources/"
 cp Operator-Guide.txt "$APP/Contents/Resources/"
 cp MapReview.html "$APP/Contents/Resources/"
+cp -R ../DebHype-Ops/profiles "$APP/Contents/Resources/"
 python3 - "$APP/Contents/Resources/rover_control.py" <<'PYBUNDLE'
 from pathlib import Path
 import sys

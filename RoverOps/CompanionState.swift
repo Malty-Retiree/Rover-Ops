@@ -9,6 +9,37 @@ struct CompanionProfile: Codable, Equatable {
     let product: String
     let support: String
     let capabilities: [String]
+    let probe: CompanionProbeRules?
+
+    enum CodingKeys: String, CodingKey { case id, version, manufacturer, product, support, capabilities, probe }
+}
+
+struct CompanionProbeRules: Codable, Equatable {
+    let architectures: [String]?
+    let osID: String?
+    let osCodename: String?
+    let rosDistribution: String?
+    let requiredFiles: [String]?
+
+    enum CodingKeys: String, CodingKey {
+        case architectures
+        case osID = "os_id"
+        case osCodename = "os_codename"
+        case rosDistribution = "ros_distribution"
+        case requiredFiles = "required_files"
+    }
+}
+
+enum CompanionProfileCatalog {
+    static let piROS2 = CompanionProfile(id: "waveshare.ugv-rover.pi-ros2", version: 1, manufacturer: "Waveshare", product: "UGV Rover Pi ROS 2", support: "supported", capabilities: ["camera", "lidar", "mapping", "manual_control", "lights", "telemetry"], probe: CompanionProbeRules(architectures: ["aarch64", "armv7l"], osID: "debian", osCodename: "bookworm", rosDistribution: "humble", requiredFiles: ["rover_mapping.launch.py", "rover_sensor_guard.py"]))
+
+    static func reviewedPiROS2() -> CompanionProfile {
+        guard let url = Bundle.main.url(forResource: "waveshare.ugv-rover.pi-ros2", withExtension: "json", subdirectory: "profiles"),
+              let data = try? Data(contentsOf: url),
+              let profile = try? JSONDecoder().decode(CompanionProfile.self, from: data),
+              profile.id == piROS2.id else { return piROS2 }
+        return profile
+    }
 }
 
 struct CompanionProbeFinding: Codable, Equatable {
@@ -115,26 +146,26 @@ enum JSONValue: Codable, Equatable {
             defer { running = false }
             do {
                 let raw = try await Task.detached { try connection.perform(action: "inspect") }.value
-                probe = Self.assess(raw)
+                probe = Self.assess(raw, profile: CompanionProfileCatalog.reviewedPiROS2())
                 message = probe?.compatible == true ? "Direct Mac probe matched the Waveshare Pi ROS 2 profile." : "Direct Mac probe needs review; no rover authority changed."
             } catch { probe = nil; message = "Direct probe unavailable. Check the existing rover SSH connection." }
         }
     }
-    private static func assess(_ raw: [String: Any]) -> CompanionProbe {
+    private static func assess(_ raw: [String: Any], profile: CompanionProfile) -> CompanionProbe {
+        let rules = profile.probe ?? CompanionProfileCatalog.piROS2.probe!
         let files = raw["reviewed_files"] as? [String: Bool] ?? [:]
         let machine = raw["machine"] as? String
         let osID = raw["os_id"] as? String
         let codename = raw["os_codename"] as? String
         let ros = raw["ros_distribution"] as? String
-        let findings = [
-            CompanionProbeFinding(name: "host architecture", expected: .strings(["aarch64", "armv7l"]), observed: machine.map(JSONValue.string) ?? .null, ok: ["aarch64", "armv7l"].contains(machine ?? "")),
-            CompanionProbeFinding(name: "operating-system id", expected: .string("debian"), observed: osID.map(JSONValue.string) ?? .null, ok: osID == "debian"),
-            CompanionProbeFinding(name: "operating-system codename", expected: .string("bookworm"), observed: codename.map(JSONValue.string) ?? .null, ok: codename == "bookworm"),
-            CompanionProbeFinding(name: "ROS distribution", expected: .string("humble"), observed: ros.map(JSONValue.string) ?? .null, ok: ros == "humble"),
-            CompanionProbeFinding(name: "reviewed resource rover_mapping.launch.py", expected: .string("present"), observed: .string(files["rover_mapping.launch.py"] == true ? "present" : "missing"), ok: files["rover_mapping.launch.py"] == true),
-            CompanionProbeFinding(name: "reviewed resource rover_sensor_guard.py", expected: .string("present"), observed: .string(files["rover_sensor_guard.py"] == true ? "present" : "missing"), ok: files["rover_sensor_guard.py"] == true)
+        var findings = [
+            CompanionProbeFinding(name: "host architecture", expected: .strings(rules.architectures ?? []), observed: machine.map(JSONValue.string) ?? .null, ok: rules.architectures?.contains(machine ?? "") ?? true),
+            CompanionProbeFinding(name: "operating-system id", expected: rules.osID.map(JSONValue.string) ?? .null, observed: osID.map(JSONValue.string) ?? .null, ok: rules.osID == nil || osID == rules.osID),
+            CompanionProbeFinding(name: "operating-system codename", expected: rules.osCodename.map(JSONValue.string) ?? .null, observed: codename.map(JSONValue.string) ?? .null, ok: rules.osCodename == nil || codename == rules.osCodename),
+            CompanionProbeFinding(name: "ROS distribution", expected: rules.rosDistribution.map(JSONValue.string) ?? .null, observed: ros.map(JSONValue.string) ?? .null, ok: rules.rosDistribution == nil || ros == rules.rosDistribution)
         ]
-        return CompanionProbe(profileID: "waveshare.ugv-rover.pi-ros2", profileVersion: 1, compatible: raw["read_only"] as? Bool == true && findings.allSatisfy(\.ok), readOnly: raw["read_only"] as? Bool == true, checkedAt: Date().timeIntervalSince1970, findings: findings)
+        for filename in rules.requiredFiles ?? [] { findings.append(CompanionProbeFinding(name: "reviewed resource "+filename, expected: .string("present"), observed: .string(files[filename] == true ? "present" : "missing"), ok: files[filename] == true)) }
+        return CompanionProbe(profileID: profile.id, profileVersion: profile.version, compatible: raw["read_only"] as? Bool == true && findings.allSatisfy(\.ok), readOnly: raw["read_only"] as? Bool == true, checkedAt: Date().timeIntervalSince1970, findings: findings)
     }
 }
 
