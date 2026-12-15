@@ -80,9 +80,13 @@ VENV="$DEST/.venv"
 
 # Core station: dashboard, guarded manual link, configuration, and read-only
 # readiness checks. Communications and developer tools are added below.
-CORE_FILES="app.js audio_service.py cli.py config.example.json ggwave_store.py index.html joystick_service.py manual_link.py preflight.py requirements-core.txt requirements-communications.txt requirements.txt rover-ops.service rover_control.py server.py settings.py style.css VERSION"
+CORE_FILES="app.js audio_service.py cli.py companion.html companion.js config.example.json ggwave_store.py index.html joystick_service.py manual_link.py onboarding.py preflight.py probe.py profiles.py requirements-core.txt requirements-communications.txt requirements.txt rover-ops.service rover_control.py server.py settings.py style.css VERSION"
 for file in $CORE_FILES; do
   install -m 0644 "$ROOT/$file" "$DEST/$file"
+done
+mkdir -p "$DEST/profiles"
+for file in "$ROOT"/profiles/*.json; do
+  install -m 0644 "$file" "$DEST/profiles/$(basename "$file")"
 done
 
 if [ "$DEVELOPER" -eq 1 ]; then
@@ -112,7 +116,7 @@ if [ "$COMMUNICATIONS" -eq 1 ]; then
   fi
 fi
 
-PY_FILES="cli.py rover_control.py server.py settings.py joystick_service.py manual_link.py ggwave_store.py audio_service.py preflight.py"
+PY_FILES="cli.py rover_control.py server.py settings.py joystick_service.py manual_link.py onboarding.py probe.py profiles.py ggwave_store.py audio_service.py preflight.py"
 if [ "$DEVELOPER" -eq 1 ]; then PY_FILES="$PY_FILES audio_probe.py controller_profile.py joystick_inspect.py"; fi
 (cd "$DEST" && "$VENV/bin/python" -m py_compile $PY_FILES)
 

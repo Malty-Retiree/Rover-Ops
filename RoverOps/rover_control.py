@@ -6,7 +6,7 @@ ROOT = Path('/home/ws/ugv_ws')
 CONTAINER = 'ugv_rpi_ros_humble'
 ACTION = sys.argv[1] if len(sys.argv) in (2,3) else ''
 PAYLOAD = json.loads(base64.b64decode(sys.argv[2], validate=True)) if len(sys.argv)==3 else {}
-ALLOWED = {'status', 'prepare', 'explore', 'stop', 'save', 'control', 'clear_hold', 'new_map', 'test_map', 'accessory_status', 'lights', 'gimbal', 'gimbal_stop', 'camera_start', 'capability_status', 'ggwave_send'}
+ALLOWED = {'status', 'inspect', 'prepare', 'explore', 'stop', 'save', 'control', 'clear_hold', 'new_map', 'test_map', 'accessory_status', 'lights', 'gimbal', 'gimbal_stop', 'camera_start', 'capability_status', 'ggwave_send'}
 
 def run(args, timeout=60, check=True):
     p = subprocess.run(args, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
@@ -197,15 +197,34 @@ def start_mapping(launch_path=None):
          '>> /home/ws/ugv_ws/rover-ops-explore.log 2>&1'])
     return {'message':'Mapping starting, stationary. Wait for fresh sensors, then choose Explore.'}
 
+def inspection():
+    """Read-only platform inventory for direct macOS Companion parity."""
+    release={}
+    try:
+        for line in Path('/etc/os-release').read_text().splitlines():
+            if '=' in line:
+                key,value=line.split('=',1);release[key]=value.strip().strip('"')
+    except OSError:pass
+    container=run(['sudo','-n','docker','inspect','--format','{{.State.Running}}',CONTAINER],check=False)
+    running=container.returncode==0 and container.stdout.strip()=='true'
+    humble=running and run(['sudo','-n','docker','exec',CONTAINER,'test','-f','/opt/ros/humble/setup.bash'],check=False).returncode==0
+    required=['rover_mapping.launch.py','rover_sensor_guard.py']
+    return {'read_only':True,'machine':run(['uname','-m'],check=False).stdout.strip(),'os_id':release.get('ID'),
+            'os_codename':release.get('VERSION_CODENAME'),'ros_distribution':'humble' if humble else None,
+            'container_running':running,'reviewed_files':{name:(ROOT/name).is_file() for name in required}}
+
 def main():
     if ACTION not in ALLOWED: raise RuntimeError('Unknown operation')
-    if ACTION in {'stop','status','accessory_status','gimbal_stop','capability_status','ggwave_send'}: return operation()
+    if ACTION in {'stop','status','inspect','accessory_status','gimbal_stop','capability_status','ggwave_send'}: return operation()
     with open('/tmp/rover-ops-operation.lock', 'a') as lock:
         try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError: raise RuntimeError('Another rover operation is still running.')
         return operation()
 
 def operation():
+    if ACTION=='inspect':
+        if PAYLOAD:raise ValueError('Inspection does not accept parameters')
+        return inspection()
     if ACTION in {'capability_status','ggwave_send'}:
         return capability_perform(ACTION, PAYLOAD)
     if ACTION in {'accessory_status','lights','gimbal','gimbal_stop','camera_start'}:

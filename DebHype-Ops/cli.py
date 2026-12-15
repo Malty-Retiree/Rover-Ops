@@ -28,6 +28,25 @@ def state():
         raise RuntimeError('Workstation service unavailable. Check: systemctl --user status rover-ops') from error
 
 
+def companion_request(path, payload=None):
+    snapshot=state()
+    if payload is None:
+        try:
+            with urllib.request.urlopen(BASE+path,timeout=6) as response:return json.load(response)
+        except (OSError,ValueError) as error:
+            raise RuntimeError('Companion API unavailable') from error
+    request=urllib.request.Request(BASE+path,data=json.dumps(payload).encode(),headers={
+        'Content-Type':'application/json','Origin':BASE,'X-CSRF-Token':snapshot['csrf_token']})
+    try:
+        with urllib.request.urlopen(request,timeout=6) as response:return json.load(response)
+    except urllib.error.HTTPError as error:
+        try:message=json.load(error).get('error','Companion request refused')
+        except (ValueError,AttributeError):message='Companion request refused'
+        raise RuntimeError(message) from error
+    except OSError as error:
+        raise RuntimeError('Companion result unconfirmed; inspect rover-ops companion status before retrying') from error
+
+
 def send(text,target='station',mode='fast'):
     if not text.strip() or len(text.encode('utf-8'))>120:raise ValueError('Enter 1–120 UTF-8 bytes of text')
     snapshot=state()
@@ -225,6 +244,10 @@ def main():
     sender=sub.add_parser('send');sender.add_argument('text');sender.add_argument('--from',dest='target',choices=['station','rover'],default='station');sender.add_argument('--mode',choices=['normal','fast','fastest'],default='fast');sender.add_argument('--wait',action='store_true');sender.add_argument('--timeout',type=int,default=40)
     commands=sub.add_parser('robot',help='Existing guarded operations; explicit commands only')
     commands.add_argument('action',choices=['status','stop','save','prepare','new-map','explore','control','clear-hold']);commands.add_argument('--confirm',action='store_true');commands.add_argument('--lead-clear',action='store_true');commands.add_argument('--speed',type=float,default=0.5)
+    companion=sub.add_parser('companion',help='Read-only rover-profile onboarding; never grants motion authority')
+    companion.add_argument('action',choices=['profiles','status','select','trust','inspect','probe'])
+    companion.add_argument('profile_id',nargs='?')
+    companion.add_argument('--confirm',action='store_true',help='Required when recording manual host-key verification')
     args=parser.parse_args();command=args.command or ('console' if sys.stdin.isatty() else 'status')
     try:
         if command=='console':
@@ -257,6 +280,18 @@ def main():
             if args.action in ('prepare','new-map','explore','clear-hold') and not args.lead_clear:raise ValueError('Confirm supply disconnected and power lead clear with --lead-clear')
             if args.action in ('prepare','new-map','explore','control','clear-hold') and not args.confirm:raise ValueError('Review this robot operation, then repeat with --confirm to request it explicitly')
             print(json.dumps(robot(args.action,args.speed),indent=2,ensure_ascii=False))
+        elif command=='companion':
+            if args.action=='profiles':result=companion_request('/api/v1/profiles')
+            elif args.action=='status':result=companion_request('/api/v1/onboarding')
+            elif args.action=='select':
+                if not args.profile_id:raise ValueError('Select requires a reviewed profile id; use rover-ops companion profiles')
+                result=companion_request('/api/v1/onboarding',{'action':'select_profile','profile_id':args.profile_id})
+            elif args.action=='trust':
+                if not args.confirm:raise ValueError('Trust records manual host-key verification; repeat with --confirm after checking the pinned fingerprint')
+                result=companion_request('/api/v1/onboarding',{'action':'advance','target':'trusted'})
+            elif args.action=='inspect':result=companion_request('/api/v1/onboarding',{'action':'advance','target':'inspected'})
+            else:result=companion_request('/api/v1/probe',{'action':'inspect'})
+            print(json.dumps(result,indent=2,ensure_ascii=False))
     except KeyboardInterrupt:return
     except (RuntimeError,ValueError,OSError,subprocess.TimeoutExpired,curses.error) as error:parser.exit(1,safe(str(error))+'\n')
 

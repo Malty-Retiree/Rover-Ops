@@ -7,6 +7,11 @@ Open Connection & access and connect with the rover's SSH login.
 The rover password is held in memory for this app session; no Keychain lookup is used.
 Map and sensor status are read from the existing ROS bridge.
 
+Rover identity & readiness is a separate read-only Companion-station view. It
+uses the local station URL shown in the panel and displays its selected rover
+profile and compatibility findings. It cannot deploy, arm, move, configure, or
+authorize the rover.
+
 Prepare mapping starts stationary. Confirm supply disconnected; lead clear,
 wait for healthy sensors, then explicitly choose Explore to start movement.
 In ROS mode, Stop is available without an unlock. Confirm DISARMED afterward.
@@ -178,8 +183,8 @@ points); Show files reveals the complete PLY and PGM/YAML alongside map.db.
 Review files live in ~/Library/Application Support/RoverOps/MapReviews/<UUID>/.
 There is currently no delete function; remove/export management is deferred.
 
-Preparing NEW reviews currently requires the RTAB-Map desktop app installed on
-this Mac. Rover Ops automatically checks /Applications/RTABMap.app and the
+Preparing NEW reviews optionally uses an RTAB-Map desktop app separately installed
+on this Mac; it is not included, installed, or downloaded by Rover Ops. Rover Ops automatically checks /Applications/RTABMap.app and the
 user's Applications folder. Choose RTAB-Map… selects a compatible installation.
 Its Contents/bin/rtabmap-export and Contents/Frameworks are used for that process
 only. Tested with RTAB-Map 0.24.2. The processing runtime is not bundled into

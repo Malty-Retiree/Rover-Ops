@@ -24,7 +24,7 @@ offers the optional GGWave communications add-on and developer inspection
 tools. If GGWave is unavailable, the installer continues with communications
 marked unavailable; manual driving and mapping remain available.
 
-## 3. Make the station remember the rover
+## 3. Identify the rover and make the station remember it
 
 On the Linux Rover Ops station, open **Tools & sensors → Connect a new rover**. Enter the address found above and the rover Linux account, then select **Save station connection**.
 
@@ -33,6 +33,35 @@ Saving changes only the local station configuration. It does not open a manual l
 ```sh
 python3 DebHype-Ops/preflight.py --network
 ```
+
+Before deploying any reviewed mapping resources, select the matching rover
+profile using the local Companion API. The initial supported profile is
+`waveshare.ugv-rover.pi-ros2`; `waveshare.ugv-rover.pi-ai` is inventory-only.
+Profile selection and read-only inspection never arm, move, configure, or deploy
+to a rover. The profile and onboarding endpoints are documented in
+[`DebHype-Ops/openapi-v1.yaml`](DebHype-Ops/openapi-v1.yaml).
+
+On a headless Linux station, the same local-only flow is available through the
+launcher after installation:
+
+```sh
+rover-ops companion profiles
+rover-ops companion select waveshare.ugv-rover.pi-ros2
+rover-ops companion trust --confirm
+rover-ops companion probe
+rover-ops companion inspect
+```
+
+`trust` records that the operator checked an existing, pinned SSH host key; it
+does not create one or accept an unknown fingerprint. `probe` makes a
+read-only inventory request and compares its host architecture, Debian/ROS
+baseline, and reviewed mapping files with the selected profile. `inspect`
+records only a fresh read-only rover status connection after that evidence has
+been reviewed.
+
+For the graphical local flow, open `http://127.0.0.1:9475/companion.html` on
+the Rover Ops station. The page is intentionally served only on the station;
+it is not a mobile or public control page.
 
 ## 4. Verify before movement
 

@@ -27,7 +27,7 @@ struct SSH: Sendable {
             guard download.range(of:"^/home/ws/ugv_ws/[A-Za-z0-9_.-]+$",options:.regularExpression) != nil else {throw failure("Unexpected export path; transfer refused.")}
             args += ["cat -- '"+download+"'"]
         } else {
-            guard let action=action,["status","prepare","explore","stop","save","control","clear_hold","new_map","test_map","accessory_status","lights","gimbal","gimbal_stop","camera_start","capability_status","ggwave_send"].contains(action) else {throw failure("Unknown operation")}
+            guard let action=action,["status","inspect","prepare","explore","stop","save","control","clear_hold","new_map","test_map","accessory_status","lights","gimbal","gimbal_stop","camera_start","capability_status","ggwave_send"].contains(action) else {throw failure("Unknown operation")}
             let encoded=try JSONSerialization.data(withJSONObject:messagePayload != nil ? messagePayload! as Any : payload as Any).base64EncodedString()
             args += ["python3 - "+action+" "+encoded]
         }
@@ -131,7 +131,10 @@ struct Grid {
     @Published var lastSavedBytes:Int64?
     @Published var showMapReviews=false
     @Published var showCapabilities=false
+    @Published var showCompanion=false
     let reviews=MapReviewStore()
+    let companion=CompanionStore()
+    let directProbe=DirectRoverProbeStore()
     @Published var loops=0
     @Published var slamID=0
     @Published var leadClear=false
@@ -488,6 +491,7 @@ struct ActionButton:View {let title:String;let subtitle:String;let icon:String;v
         Text(r.controlMode == "factory" ? "Stop driving in standard controls.":r.freshGuard && r.guardMode == "DISARMED" ? "Stopped · motors disarmed":"After Stop, check the SAFETY status.").font(.system(size:10)).foregroundStyle(.secondary).padding(.bottom,22)
         Button{r.showTools=true}label:{Label("Tools & sensors",systemImage:"slider.horizontal.3")}.buttonStyle(.plain).foregroundStyle(.secondary).padding(.bottom,22)
         Button{r.showMapReviews=true}label:{Label("Saved maps",systemImage:"cube.transparent")}.buttonStyle(.plain).foregroundStyle(.secondary).padding(.bottom,22)
+        Button{r.showCompanion=true;r.companion.refresh()}label:{Label("Rover identity & readiness",systemImage:"checklist")}.buttonStyle(.plain).foregroundStyle(.secondary).padding(.bottom,22)
         Button{r.settings=true}label:{Label("Connection & access",systemImage:"key.horizontal")}.buttonStyle(.plain).foregroundStyle(.secondary)
         Divider().padding(.vertical,22)
         Text("ACTIVE LIMIT\n"+r.activeSpeedText+"\nSENSOR GUARD REQUIRED").font(.system(size:9,design:.monospaced)).foregroundStyle(.tertiary).lineSpacing(5)
@@ -503,6 +507,7 @@ struct ActionButton:View {let title:String;let subtitle:String;let icon:String;v
  .sheet(isPresented:$r.showDiagnostics){VStack(alignment:.leading){HStack{Text("Status & diagnostics").font(.title2);Spacer();Button("Close"){r.showDiagnostics=false}};ScrollView{MissionStatusPanel(r:r)}}.padding(20).frame(width:1000,height:740).background(base).preferredColorScheme(.dark)}
  .sheet(isPresented:$r.showOperatorGuide){OperatorGuideView()}
  .sheet(isPresented:$r.showCapabilities){VStack(alignment:.leading,spacing:16){HStack{Text("Communications & sensors").font(.title2.bold());Spacer();Button("Close"){r.showCapabilities=false}};RoverCapabilitiesPanel(rover:r,capabilities:r.capabilities)}.padding(24).frame(width:1100).background(base).preferredColorScheme(.dark)}
+ .sheet(isPresented:$r.showCompanion){CompanionStatusPanel(store:r.companion,direct:r.directProbe,connection:r.ssh,authenticated:r.authenticated)}
  .sheet(isPresented:$r.showMapReviews){MapReviewLibrary(rover:r,store:r.reviews)}
  .sheet(isPresented:$r.settings){VStack(alignment:.leading,spacing:18){Text("Connection & access").font(.title2.bold());Text("Your rover SSH login authorizes mission actions. Mode changes may also request a Mac unlock.").font(.callout).foregroundStyle(.secondary)
     TextField("Tailscale address",text:$r.host);TextField("SSH username",text:$r.user);SecureField("Rover SSH password · kept only until the app quits",text:$r.password)

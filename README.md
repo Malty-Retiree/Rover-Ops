@@ -14,14 +14,22 @@ Rover Ops brings the factory web page, ROS launch terminals, camera views, and m
 - A map-first workflow: start stationary, drive manually, then stop and save a verified map database.
 - A portable station setting for the rover address. After the vendor AP setup joins the rover to a network, enter its new address once under **Tools & sensors → Connect a new rover**.
 - macOS Rover Ops for native map review and Linux/DebHype Rover Ops for an always-ready operations station.
+- A read-only macOS **Rover identity & readiness** panel can display the
+  Companion station's selected profile and compatibility evidence. It does not
+  add a Mac control path or change rover authority.
+
+RTAB-Map processing is optional and external: Rover Ops does not bundle it on
+macOS or iOS. See [third-party component policy](THIRD_PARTY_POLICY.md).
 
 ## Start here
 
 1. Read the [first-run guide](GETTING_STARTED.md). It covers the normal Waveshare AP-to-network step without assuming you are a developer.
-2. Check the [supported setup and limits](COMPATIBILITY.md).
-3. On a Debian station, run [`DebHype-Ops/install.sh`](DebHype-Ops/install.sh), choose the optional communications/developer tools when prompted, enter the rover address in its local `config.json`, then run the read-only readiness check before a field session.
-4. Use the [field operations guide](DebHype-Ops/FIELD-OPERATIONS.md) for the current mapping sequence.
-5. Keep the [controller mapping checklist](docs/CONTROLLER-MAPPING-CHECKLIST.txt) beside the station during a first commissioning run.
+2. Use [the reproduction guide](REPRODUCE.md) when building a new station or
+   validating the project from source.
+3. Check the [supported setup and limits](COMPATIBILITY.md).
+4. On a Debian station, run [`DebHype-Ops/install.sh`](DebHype-Ops/install.sh), choose the optional communications/developer tools when prompted, enter the rover address in its local `config.json`, then run the read-only readiness check before a field session.
+5. Use the [field operations guide](DebHype-Ops/FIELD-OPERATIONS.md) for the current mapping sequence.
+6. Keep the [controller mapping checklist](docs/CONTROLLER-MAPPING-CHECKLIST.txt) beside the station during a first commissioning run.
 
 For a concise partner-facing description, see [Waveshare partner overview](WAVESHARE-OVERVIEW.md).
 
@@ -31,6 +39,7 @@ For a concise partner-facing description, see [Waveshare partner overview](WAVES
 | --- | --- |
 | `RoverOps/` | Native macOS mission-control app and local saved-map review. |
 | `DebHype-Ops/` | Local Linux station dashboard, controller bridge, configuration, and service. |
+| `DebHype-Ops/profiles/` | Reviewed device definitions used by the local Companion onboarding API. |
 | `docs/` | Human-facing controller checklist and archived engineering records. |
 | Root `rover_*.py` | Shared mapping, sensor guard, manual-lease, camera-preview, and speed-control resources deployed to the rover. |
 
@@ -39,6 +48,14 @@ For a concise partner-facing description, see [Waveshare partner overview](WAVES
 The sensor guard is the only writer at the motor serial boundary. Manual driving obtains a short-lived lease through that guard rather than starting a second motor publisher. A mapping session begins disarmed. No setting, camera action, dashboard load, reconnect, or network change can arm the rover automatically.
 
 This repository contains no passwords, private keys, maps, recordings, or workstation configuration. See [CONTRIBUTING.md](CONTRIBUTING.md) before changing control behavior and [SECURITY.md](SECURITY.md) before reporting a concern.
+
+## Companion onboarding API
+
+The Linux station exposes a local, versioned Companion API for profile selection
+and read-only onboarding progress. It remains bound to `127.0.0.1`; it is not a
+LAN/mobile control service. Profiles are descriptive only and cannot arm,
+deploy, or broaden control authority. See
+[`DebHype-Ops/openapi-v1.yaml`](DebHype-Ops/openapi-v1.yaml) for the contract.
 
 ## Current release
 

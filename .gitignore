@@ -1,5 +1,6 @@
 # Local credentials, workstation settings, and generated caches
 DebHype-Ops/config.json
+DebHype-Ops/.development-state/
 **/__pycache__/
 *.py[cod]
 *.log

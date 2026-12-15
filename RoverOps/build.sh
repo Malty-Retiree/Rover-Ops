@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 APP="/tmp/RoverOpsBuild/Rover Ops.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-swiftc -parse-as-library -module-cache-path /tmp/roverops-swift-cache -swift-version 5 -O -target arm64-apple-macosx14.0 -framework SwiftUI -framework AppKit -framework Security -framework LocalAuthentication -framework WebKit -lsqlite3 RoverOps.swift MissionStatus.swift CameraFeed.swift RoverConsole.swift LoginPipe.swift ReviewEngine.swift MapReviews.swift RoverCapabilities.swift CobraFlex.swift CobraConsole.swift -o "$APP/Contents/MacOS/RoverOps"
+swiftc -parse-as-library -module-cache-path /tmp/roverops-swift-cache -swift-version 5 -O -target arm64-apple-macosx14.0 -framework SwiftUI -framework AppKit -framework Security -framework LocalAuthentication -framework WebKit -lsqlite3 RoverOps.swift MissionStatus.swift CameraFeed.swift RoverConsole.swift LoginPipe.swift ReviewEngine.swift MapReviews.swift RoverCapabilities.swift CompanionState.swift CobraFlex.swift CobraConsole.swift -o "$APP/Contents/MacOS/RoverOps"
 if [ ! -f /tmp/RoverOpsBuild/RoverOps.icns ]; then
  swiftc -module-cache-path /tmp/roverops-swift-cache Icon.swift -o /tmp/RoverOpsBuild/rover-icon
  /tmp/RoverOpsBuild/rover-icon /tmp/RoverOpsBuild/RoverOps.iconset

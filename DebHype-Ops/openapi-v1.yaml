@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: Rover Ops Companion Station API
+  version: v1
+  description: Local-only station API. Onboarding endpoints never create motion authority.
+paths:
+  /api/v1/state:
+    get:
+      summary: Read current station, rover, and onboarding state
+      responses:
+        '200': {description: Current state}
+  /api/v1/profiles:
+    get:
+      summary: List reviewed rover profiles
+      responses:
+        '200': {description: Reviewed profiles only}
+  /api/v1/onboarding:
+    get:
+      summary: Read persisted onboarding progress
+      responses:
+        '200': {description: Current onboarding state}
+    post:
+      summary: Select a reviewed profile or advance a read-only onboarding check
+      parameters:
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  required: [action, profile_id]
+                  additionalProperties: false
+                  properties:
+                    action: {type: string, enum: [select_profile]}
+                    profile_id: {type: string}
+                - type: object
+                  required: [action, target]
+                  additionalProperties: false
+                  properties:
+                    action: {type: string, enum: [advance]}
+                    target: {type: string, enum: [trusted, inspected]}
+      responses:
+        '200': {description: Updated onboarding state}
+        '400': {description: Invalid request or unsafe transition}
+        '403': {description: Local origin or CSRF check failed}
+  /api/v1/probe:
+    post:
+      summary: Collect a read-only rover inventory and assess it against the selected profile
+      parameters:
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [action]
+              properties:
+                action: {type: string, enum: [inspect]}
+      responses:
+        '200': {description: Read-only inventory and compatibility findings}
+        '400': {description: No reviewed profile is selected or request is invalid}
+        '503': {description: Rover is unavailable or inspection could not be confirmed}
+components:
+  schemas:
+    OnboardingState:
+      type: object
+      required: [state, profile_id, profile_version, updated_at, profile, probe]
+      properties:
+        state:
+          type: string
+          enum: [unidentified, identified, trusted, inspected, commissioned, operational, needs_review]
+        profile_id: {type: [string, 'null']}
+        profile_version: {type: [integer, 'null']}
+        updated_at: {type: [number, 'null']}
+        profile: {type: [object, 'null']}
+        probe: {type: [object, 'null']}

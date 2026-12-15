@@ -1,0 +1,18 @@
+{
+  "id": "waveshare.ugv-rover.pi-ai",
+  "version": 1,
+  "manufacturer": "Waveshare",
+  "product": "UGV Rover Pi AI",
+  "support": "detect_only",
+  "hosts": ["raspberry-pi-4", "raspberry-pi-5"],
+  "capabilities": ["camera", "telemetry"],
+  "optional_capabilities": ["pan_tilt", "lights"],
+  "probe": {},
+  "onboarding": {
+    "vendor_network_setup_required": true,
+    "requires_pinned_ssh_host_key": true,
+    "requires_read_only_inspection": true,
+    "requires_supervised_motion_commissioning": true
+  },
+  "notes": "This non-ROS variant can be recorded and inspected, but Rover Ops does not deploy or operate it."
+}

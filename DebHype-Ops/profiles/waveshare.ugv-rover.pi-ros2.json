@@ -1,0 +1,26 @@
+{
+  "id": "waveshare.ugv-rover.pi-ros2",
+  "version": 1,
+  "manufacturer": "Waveshare",
+  "product": "UGV Rover Pi ROS 2",
+  "support": "supported",
+  "hosts": ["raspberry-pi-4", "raspberry-pi-5"],
+  "operating_system": "Debian Bookworm",
+  "ros_distribution": "Humble",
+  "capabilities": ["camera", "lidar", "mapping", "manual_control", "lights", "telemetry"],
+  "optional_capabilities": ["pan_tilt", "communications"],
+  "probe": {
+    "architectures": ["aarch64", "armv7l"],
+    "os_id": "debian",
+    "os_codename": "bookworm",
+    "ros_distribution": "humble",
+    "required_files": ["rover_mapping.launch.py", "rover_sensor_guard.py"]
+  },
+  "onboarding": {
+    "vendor_network_setup_required": true,
+    "requires_pinned_ssh_host_key": true,
+    "requires_read_only_inspection": true,
+    "requires_supervised_motion_commissioning": true
+  },
+  "notes": "Rover Ops supports only the reviewed ROS 2 mapping deployment. Vendor first-use networking remains vendor-managed."
+}

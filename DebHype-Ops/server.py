@@ -5,12 +5,18 @@ from pathlib import Path
 from audio_service import AudioService
 from joystick_service import JoystickService
 from manual_link import ManualLink
+from onboarding import Onboarding
+from probe import assess
+from profiles import all_profiles, get_profile, public_profile
 from settings import camera_url, load_config, save_connection, ssh_options, target
 ROOT=Path(__file__).resolve().parent
 PRODUCT_VERSION=(ROOT/'VERSION').read_text().strip() if (ROOT/'VERSION').is_file() else '0.10.0'
 os.umask(0o077)
-DATA=Path.home()/'.local/state/rover-ops';DATA.mkdir(parents=True,exist_ok=True)
+# Production keeps state in the operator account. Tests and development previews
+# may supply an isolated, explicitly named state directory instead.
+DATA=Path(os.environ.get('ROVER_OPS_STATE_DIR',str(Path.home()/'.local/state/rover-ops'))).expanduser();DATA.mkdir(parents=True,exist_ok=True)
 SPOOL=DATA/'sounds';SPOOL.mkdir(exist_ok=True)
+onboarding=Onboarding(DATA/'onboarding.json')
 STOP=threading.Event();TOKEN=secrets.token_urlsafe(32)
 joystick=JoystickService(STOP)
 manual=ManualLink(STOP,joystick)
@@ -68,6 +74,14 @@ def joystick_status():
     enabled=m.get('manual_armed') if m.get('connected') else None
     return {**joystick.snapshot(),'manual':m,'motor_output_enabled':enabled,'preview_only':enabled is not True}
 
+def onboarding_status():
+    """Configuration progress is descriptive only; it never grants control."""
+    flow=onboarding.read()
+    profile=None
+    if flow['profile_id'] is not None:
+        profile=public_profile(get_profile(flow['profile_id']))
+    return {**flow,'profile':profile}
+
 def status():
     with lock:r=dict(rover)
     if time.time()-r.get('checked_at',0)>15:r['connected']=False
@@ -75,7 +89,7 @@ def status():
     for p in Path('/sys/class/input').glob('js*/device/name'):
         try:devices.append(p.read_text().strip())
         except OSError:pass
-    return {'station':audio.snapshot(),'rover':r,'joysticks':devices,'joystick':joystick_status(),'manual':manual.snapshot(),'stock':stock if time.time()-stock.get('updated_at',0)<15 else {},'csrf_token':TOKEN,'station_name':'DebHype','product_version':PRODUCT_VERSION,'station_connection':{'rover_host':config['rover_host'],'rover_user':config['rover_user']},'camera_url':camera_url(config),'updated_at':time.time()}
+    return {'api_version':'v1','station':audio.snapshot(),'rover':r,'joysticks':devices,'joystick':joystick_status(),'manual':manual.snapshot(),'stock':stock if time.time()-stock.get('updated_at',0)<15 else {},'csrf_token':TOKEN,'station_name':'DebHype','product_version':PRODUCT_VERSION,'station_connection':{'rover_host':config['rover_host'],'rover_user':config['rover_user']},'camera_url':camera_url(config),'onboarding':onboarding_status(),'updated_at':time.time()}
 
 class Handler(BaseHTTPRequestHandler):
     def authorized(self):
@@ -87,28 +101,51 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Length',str(len(payload)));self.end_headers();self.wfile.write(payload)
     def do_GET(self):
         if not self.authorized():self.send_error(403);return
-        if self.path=='/api/state':self.reply(status());return
+        if self.path in ('/api/state','/api/v1/state'):self.reply(status());return
         if self.path=='/api/health':self.reply({'ok':True,'service':'rover-ops','product_version':PRODUCT_VERSION,'updated_at':time.time()});return
         if self.path=='/api/joystick':self.reply(joystick_status());return
-        if self.path not in ('/','/app.js','/style.css'):self.send_error(404);return
+        if self.path=='/api/v1/profiles':self.reply({'profiles':[public_profile(profile) for profile in all_profiles()]});return
+        if self.path=='/api/v1/onboarding':self.reply(onboarding_status());return
+        if self.path not in ('/','/app.js','/style.css','/companion.html','/companion.js'):self.send_error(404);return
         file='index.html' if self.path=='/' else self.path[1:]
         payload=(ROOT/file).read_bytes().replace(b'__CSRF_TOKEN__',TOKEN.encode())
-        self.send_response(200);self.send_header('Content-Type',{'index.html':'text/html; charset=utf-8','app.js':'application/javascript','style.css':'text/css'}[file])
+        self.send_response(200);self.send_header('Content-Type',{'index.html':'text/html; charset=utf-8','companion.html':'text/html; charset=utf-8','app.js':'application/javascript','companion.js':'application/javascript','style.css':'text/css'}[file])
         self.send_header('Cache-Control','no-store');self.send_header('X-Frame-Options','DENY');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Length',str(len(payload)));self.end_headers();self.wfile.write(payload)
     def do_POST(self):
+        global config
         if not self.authorized() or self.headers.get('X-CSRF-Token')!=TOKEN:self.send_error(403);return
         if self.headers.get('Origin')!='http://'+self.headers.get('Host'):self.send_error(403);return
-        if self.path not in ('/api/send','/api/manual','/api/robot','/api/station'):self.send_error(404);return
+        if self.path not in ('/api/send','/api/manual','/api/robot','/api/station','/api/v1/onboarding','/api/v1/probe'):self.send_error(404);return
         try:
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=4096:raise ValueError('Invalid request size')
             if self.headers.get_content_type()!='application/json':raise ValueError('JSON required')
             request=json.loads(self.rfile.read(n))
+            if self.path=='/api/v1/probe':
+                if request != {'action':'inspect'}:raise ValueError('Invalid read-only inspection request')
+                flow=onboarding.read()
+                if flow['profile_id'] is None:raise ValueError('Select a reviewed rover profile before inspection')
+                assessment=assess(get_profile(flow['profile_id']),ssh('inspect'))
+                with lock:onboarding.record_probe(assessment)
+                self.reply(assessment)
+                return
+            if self.path=='/api/v1/onboarding':
+                action=request.get('action')
+                if action=='select_profile' and set(request)=={'action','profile_id'}:
+                    with lock: value=onboarding.select_profile(request['profile_id'])
+                    self.reply({**value,'profile':public_profile(get_profile(value['profile_id']))})
+                    return
+                if action=='advance' and set(request)=={'action','target'}:
+                    with lock:
+                        pinned=Path(config['known_hosts_path']).is_file() and Path(config['known_hosts_path']).stat().st_size>0
+                        value=onboarding.advance(request['target'],host_key_pinned=pinned,rover_connected=bool(rover.get('connected')))
+                    self.reply({**value,'profile':public_profile(get_profile(value['profile_id']))})
+                    return
+                raise ValueError('Invalid onboarding request')
             if self.path=='/api/manual':self.reply(manual.action(request));return
             if self.path=='/api/station':
                 if request.get('action')!='connection' or set(request)!={'action','rover_host','rover_user'}:
                     raise ValueError('Enter a rover address and Linux account')
-                global config
                 updated=save_connection(ROOT,request['rover_host'],request['rover_user'])
                 manual.reconfigure(updated)
                 config=updated
