@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from onboarding import Onboarding
+from onboarding import Onboarding, connection_plan
 
 
 class OnboardingTests(unittest.TestCase):
@@ -31,3 +31,12 @@ class OnboardingTests(unittest.TestCase):
             state = flow.record_probe({"profile_id":"waveshare.ugv-rover.pi-ros2", "compatible":False, "findings":[]})
             self.assertEqual(state["state"], "needs_review")
             self.assertFalse(state["probe"]["compatible"])
+
+    def test_connection_plan_is_local_and_does_not_claim_vendor_setup(self):
+        profile = {"id": "waveshare.test", "support": "supported", "onboarding": {
+            "vendor_network_setup_required": True, "requires_pinned_ssh_host_key": True,
+            "requires_read_only_inspection": True}}
+        plan = connection_plan(profile, {"rover_host": "", "rover_user": "ws",
+                                         "ssh_key_path": "/does/not/exist", "known_hosts_path": "/does/not/exist"})
+        self.assertFalse(next(step for step in plan["steps"] if step["id"] == "vendor_network")["complete"])
+        self.assertIn("does not contact", plan["note"])

@@ -5,7 +5,7 @@ from pathlib import Path
 from audio_service import AudioService
 from joystick_service import JoystickService
 from manual_link import ManualLink
-from onboarding import Onboarding
+from onboarding import Onboarding, connection_plan
 from probe import assess
 from profiles import all_profiles, get_profile, public_profile
 from settings import camera_url, load_config, save_connection, ssh_options, target
@@ -82,6 +82,12 @@ def onboarding_status():
         profile=public_profile(get_profile(flow['profile_id']))
     return {**flow,'profile':profile}
 
+def onboarding_plan():
+    flow = onboarding.read()
+    if flow['profile_id'] is None:
+        return {'profile_id': None, 'steps': [], 'note': 'Select a reviewed rover profile to generate a local connection plan.'}
+    return connection_plan(get_profile(flow['profile_id']), config)
+
 def status():
     with lock:r=dict(rover)
     if time.time()-r.get('checked_at',0)>15:r['connected']=False
@@ -106,6 +112,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/api/joystick':self.reply(joystick_status());return
         if self.path=='/api/v1/profiles':self.reply({'profiles':[public_profile(profile) for profile in all_profiles()]});return
         if self.path=='/api/v1/onboarding':self.reply(onboarding_status());return
+        if self.path=='/api/v1/onboarding/plan':self.reply(onboarding_plan());return
         if self.path not in ('/','/app.js','/style.css','/companion.html','/companion.js'):self.send_error(404);return
         file='index.html' if self.path=='/' else self.path[1:]
         payload=(ROOT/file).read_bytes().replace(b'__CSRF_TOKEN__',TOKEN.encode())

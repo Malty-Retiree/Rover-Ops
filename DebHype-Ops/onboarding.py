@@ -11,6 +11,39 @@ STATES = ("unidentified", "identified", "trusted", "inspected", "commissioned", 
 DEFAULT = {"state": "unidentified", "profile_id": None, "profile_version": None, "updated_at": None, "probe": None}
 
 
+def connection_plan(profile, config):
+    """Describe prerequisites without probing or changing a rover.
+
+    Values are deliberately limited to station-local configuration facts. This
+    makes the first-use path useful while a Waveshare rover is powered off.
+    """
+    onboarding = profile["onboarding"]
+    host = config.get("rover_host", "")
+    user = config.get("rover_user", "")
+    key = Path(config.get("ssh_key_path", "")).expanduser()
+    known_hosts = Path(config.get("known_hosts_path", "")).expanduser()
+    steps = []
+    if onboarding.get("vendor_network_setup_required"):
+        steps.append({"id": "vendor_network", "complete": False,
+                      "detail": "Complete the vendor's first-use network setup and record a stable rover address."})
+    steps.extend([
+        {"id": "rover_address", "complete": bool(host),
+         "detail": "Station rover address: " + (host or "not configured")},
+        {"id": "rover_account", "complete": bool(user),
+         "detail": "Station Linux account: " + (user or "not configured")},
+        {"id": "operator_key", "complete": key.is_file(),
+         "detail": "Operator SSH key: " + (str(key) if key.is_file() else "not found")},
+    ])
+    if onboarding.get("requires_pinned_ssh_host_key"):
+        steps.append({"id": "pinned_host_key", "complete": known_hosts.is_file() and known_hosts.stat().st_size > 0,
+                      "detail": "Pinned SSH host-key record: " + ("present" if known_hosts.is_file() and known_hosts.stat().st_size > 0 else "not found")})
+    if onboarding.get("requires_read_only_inspection"):
+        steps.append({"id": "read_only_probe", "complete": False,
+                      "detail": "After the above is verified, run the read-only compatibility probe."})
+    return {"profile_id": profile["id"], "support": profile["support"], "steps": steps,
+            "note": "This plan is local evidence only. It does not contact, trust, arm, deploy, or move a rover."}
+
+
 class Onboarding:
     def __init__(self, path):
         self.path = Path(path)
