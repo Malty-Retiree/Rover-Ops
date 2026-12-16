@@ -20,3 +20,5 @@ RoverOps/Rover-Ops.zip
 RoverOps/Distribution/*.app
 .build/
 .DS_Store
+**/xcuserdata/
+**/*.xcworkspace/
