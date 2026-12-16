@@ -5,6 +5,8 @@ import Foundation
         let handoff = try! PairingHandoff("Abcd_12345678:2RU7Q8MW")
         precondition(handoff.pairingID == "Abcd_12345678")
         precondition(handoff.code == "2RU7Q8MW")
+        let mixedCaseID = try! PairingHandoff("o0o9TDI2iMWxQWkEcqCPc5hk:MCNXKPH5")
+        precondition(mixedCaseID.pairingID == "o0o9TDI2iMWxQWkEcqCPc5hk")
         for value in ["", "missing-colon", "short:2RU7Q8MW", "Abcd_12345678:O0O0O0O0", "Abcd_12345678:TOO-LONG"] {
             do { _ = try PairingHandoff(value); preconditionFailure("Invalid handoff accepted") } catch { }
         }
