@@ -2,6 +2,8 @@ import base64
 from pathlib import Path
 import tempfile
 import unittest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from pairing import PairingStore, READINESS_SCOPE
 
@@ -11,7 +13,9 @@ class PairingTests(unittest.TestCase):
         self.clock = [1000.0]
         self.directory = tempfile.TemporaryDirectory()
         self.store = PairingStore(Path(self.directory.name) / "pairings.json", now=lambda: self.clock[0])
-        self.key = base64.urlsafe_b64encode(bytes(32)).decode().rstrip("=")
+        self.private_key = Ed25519PrivateKey.generate()
+        raw = self.private_key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+        self.key = base64.urlsafe_b64encode(raw).decode().rstrip("=")
 
     def tearDown(self):
         self.directory.cleanup()
@@ -44,3 +48,14 @@ class PairingTests(unittest.TestCase):
         start = self.store.begin("Demo Mac")
         with self.assertRaises(ValueError):
             self.store.complete(start["pairing_id"], start["code"], "Demo Mac", "short")
+
+    def test_signed_request_is_single_use(self):
+        start = self.store.begin("Demo Mac")
+        device = self.store.complete(start["pairing_id"], start["code"], "Demo Mac", self.key)
+        nonce = base64.urlsafe_b64encode(b"a" * 16).decode().rstrip("=")
+        body = b'{"request":"readiness"}'
+        message = b"1000\n" + nonce.encode() + b"\nGET\n/api/v1/paired/readiness\n" + __import__("hashlib").sha256(body).hexdigest().encode()
+        signature = base64.urlsafe_b64encode(self.private_key.sign(message)).decode().rstrip("=")
+        self.assertEqual(device["id"], self.store.authorize(device["id"], 1000, nonce, "GET", "/api/v1/paired/readiness", body, signature)["id"])
+        with self.assertRaises(ValueError):
+            self.store.authorize(device["id"], 1000, nonce, "GET", "/api/v1/paired/readiness", body, signature)

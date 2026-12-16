@@ -12,6 +12,8 @@ import os
 import secrets
 import time
 from pathlib import Path
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 
 READINESS_SCOPE = "readiness.read"
@@ -29,12 +31,14 @@ class PairingStore:
 
     def _read(self):
         if not self.path.exists():
-            return {"station_secret": secrets.token_urlsafe(32), "pending": [], "devices": []}
+            return {"station_secret": secrets.token_urlsafe(32), "pending": [], "devices": [], "used_nonces": []}
         try:
             value = json.loads(self.path.read_text())
         except (OSError, json.JSONDecodeError) as error:
             raise ValueError("Pairing record is invalid") from error
-        if set(value) != {"station_secret", "pending", "devices"} or not isinstance(value["station_secret"], str) or not isinstance(value["pending"], list) or not isinstance(value["devices"], list):
+        if set(value) == {"station_secret", "pending", "devices"}:
+            value["used_nonces"] = []
+        if set(value) != {"station_secret", "pending", "devices", "used_nonces"} or not isinstance(value["station_secret"], str) or not isinstance(value["pending"], list) or not isinstance(value["devices"], list) or not isinstance(value["used_nonces"], list):
             raise ValueError("Pairing record is invalid")
         return value
 
@@ -74,6 +78,16 @@ class PairingStore:
     def _purge(self, record):
         current = self.now()
         record["pending"] = [item for item in record["pending"] if item["expires_at"] > current]
+        record["used_nonces"] = [item for item in record["used_nonces"] if item["expires_at"] > current]
+
+    @staticmethod
+    def _decode(value):
+        if not isinstance(value, str):
+            raise ValueError("Paired request is invalid")
+        try:
+            return base64.urlsafe_b64decode(value + "=" * (-len(value) % 4))
+        except (ValueError, UnicodeEncodeError) as error:
+            raise ValueError("Paired request is invalid") from error
 
     def station(self):
         record = self._read()
@@ -125,4 +139,37 @@ class PairingStore:
         if device["revoked_at"] is None:
             device["revoked_at"] = self.now()
             self._write(record)
+        return {key: value for key, value in device.items() if key != "client_public_key"}
+
+    def authorize(self, device_id, timestamp, nonce, method, path, body, signature, required_scope=READINESS_SCOPE):
+        """Verify a signed, timestamped request and consume its nonce.
+
+        The future opt-in TLS listener uses this device authentication layer in
+        addition to its pinned station certificate.
+        """
+        if not isinstance(device_id, str) or not isinstance(timestamp, int) or not isinstance(method, str) or not isinstance(path, str) or not isinstance(body, bytes):
+            raise ValueError("Paired request is invalid")
+        current = self.now()
+        if abs(current - timestamp) > 60:
+            raise ValueError("Paired request expired")
+        nonce_bytes = self._decode(nonce)
+        if not 16 <= len(nonce_bytes) <= 64:
+            raise ValueError("Paired request is invalid")
+        record = self._read()
+        self._purge(record)
+        if any(item["device_id"] == device_id and item["nonce"] == nonce for item in record["used_nonces"]):
+            self._write(record)
+            raise ValueError("Paired request replayed")
+        device = next((item for item in record["devices"] if item["id"] == device_id), None)
+        if device is None or device["revoked_at"] is not None or device["scope"] != required_scope:
+            self._write(record)
+            raise ValueError("Paired device is not authorized")
+        message = (str(timestamp) + "\n" + nonce + "\n" + method.upper() + "\n" + path + "\n" + hashlib.sha256(body).hexdigest()).encode()
+        try:
+            Ed25519PublicKey.from_public_bytes(self._decode(device["client_public_key"])).verify(self._decode(signature), message)
+        except (ValueError, InvalidSignature):
+            self._write(record)
+            raise ValueError("Paired request signature is invalid")
+        record["used_nonces"].append({"device_id": device_id, "nonce": nonce, "expires_at": current + 120})
+        self._write(record)
         return {key: value for key, value in device.items() if key != "client_public_key"}
