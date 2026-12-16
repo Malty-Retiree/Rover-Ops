@@ -5,13 +5,16 @@
 # off the system volume.  Override either value for a CI workspace.
 ROVER_OPS_STORE_DERIVED_DATA ?= $(CURDIR)/.build/DerivedData/RoverOpsStore
 ROVER_OPS_STORE_ARCHIVE ?= $(CURDIR)/.build/Archives/RoverOpsStore-Local.xcarchive
+# Point this at a Companion installation's .venv/bin/python when the host
+# Python does not include the project's pinned cryptography dependency.
+ROVER_OPS_PYTHON ?= python3
 
 verify-linux:
-	python3 -m unittest discover -s DebHype-Ops -p 'test_*.py' -v
-	PYTHONPATH=. python3 RoverOps/test_control.py
-	PYTHONPATH=. python3 RoverOps/test_capabilities.py
-	python3 -m unittest discover -s RoverOps -p 'test_distribution_policy.py' -v
-	python3 -m unittest discover -s RoverOpsStore -p 'test_store_policy.py' -v
+	$(ROVER_OPS_PYTHON) -m unittest discover -s DebHype-Ops -p 'test_*.py' -v
+	PYTHONPATH=. $(ROVER_OPS_PYTHON) RoverOps/test_control.py
+	PYTHONPATH=. $(ROVER_OPS_PYTHON) RoverOps/test_capabilities.py
+	$(ROVER_OPS_PYTHON) -m unittest discover -s RoverOps -p 'test_distribution_policy.py' -v
+	$(ROVER_OPS_PYTHON) -m unittest discover -s RoverOpsStore -p 'test_store_policy.py' -v
 
 verify-macos:
 	cd RoverOps && ./build.sh
