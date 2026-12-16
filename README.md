@@ -62,6 +62,15 @@ The App Store delivery path is a distinct paired-client architecture, not an
 exception to the localhost rule. See [Store-client architecture](docs/STORE-CLIENT-ARCHITECTURE.md)
 and the [Companion pairing protocol](docs/COMPANION-PAIRING-PROTOCOL.md).
 
+## Mac App Store release materials
+
+The sandboxed macOS Store client has a separate submission handoff: its
+metadata draft, privacy policy, App Review notes, export-compliance handoff,
+and Store archive source/license inventory live in `RoverOpsStore/` and
+`docs/STORE_SOURCE_AND_LICENSE_INVENTORY.md`. They describe the read-only
+Store client only; they do not represent the Linux Companion or development
+control tools as bundled Store software.
+
 ## Current release
 
 The current aligned product baseline is **0.10.1**. macOS and DebHype are

@@ -46,6 +46,18 @@ class StorePolicyTests(unittest.TestCase):
         self.assertIn("if demoMode { useOfflineDemo(); return }", source)
         self.assertIn("does not require a Linux Companion", guide)
 
+    def test_submission_handoff_describes_the_store_boundary(self):
+        metadata = (ROOT / "APP_STORE_METADATA.md").read_text()
+        privacy = (ROOT / "PRIVACY_POLICY.md").read_text()
+        review = (ROOT / "APP_REVIEW_NOTES.md").read_text()
+        export = (ROOT / "EXPORT_COMPLIANCE.md").read_text()
+        inventory = (ROOT.parent / "docs" / "STORE_SOURCE_AND_LICENSE_INVENTORY.md").read_text()
+        self.assertIn("read-only", metadata)
+        self.assertIn("does not provide accounts", privacy)
+        self.assertIn("offline", review)
+        self.assertIn("App Store Connect", export)
+        self.assertIn("RTAB-Map / RTABMap.app | No", inventory)
+
 
 if __name__ == "__main__":
     unittest.main()

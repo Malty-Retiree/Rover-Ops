@@ -1,4 +1,4 @@
-.PHONY: verify-linux verify-macos verify-store archive-store-local verify
+.PHONY: verify-linux verify-macos verify-store archive-store-local audit-store-archive verify
 
 # Keep Xcode's generated output beside the checkout.  A checkout on an
 # external development volume therefore keeps both DerivedData and archives
@@ -32,5 +32,8 @@ archive-store-local:
 	mkdir -p "$(ROVER_OPS_STORE_DERIVED_DATA)" "$(dir $(ROVER_OPS_STORE_ARCHIVE))"
 	xcodebuild -project RoverOpsStore/RoverOpsStore.xcodeproj -scheme RoverOpsStore -configuration Release -derivedDataPath "$(ROVER_OPS_STORE_DERIVED_DATA)" -archivePath "$(ROVER_OPS_STORE_ARCHIVE)" CODE_SIGNING_ALLOWED=NO archive
 	plutil -p "$(ROVER_OPS_STORE_ARCHIVE)/Info.plist"
+
+audit-store-archive:
+	sh ./scripts/audit_store_archive.sh "$(ROVER_OPS_STORE_ARCHIVE)"
 
 verify: verify-linux
