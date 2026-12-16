@@ -14,6 +14,14 @@ make verify-store
 make archive-store-local
 ```
 
+The Companion test suite needs the pinned Python dependencies.  On a Linux
+Companion installation, run it with that installation's environment rather
+than installing packages into the system interpreter:
+
+```sh
+make verify-linux ROVER_OPS_PYTHON="$HOME/.local/share/rover-ops/.venv/bin/python"
+```
+
 Both commands place generated output in `.build/` beside the checkout.  If
 the checkout lives on an external development drive, so do DerivedData and
 the unsigned archive.  `archive-store-local` intentionally uses no signing
