@@ -27,6 +27,8 @@ class StorePolicyTests(unittest.TestCase):
         self.assertIn("PinnedTrustDelegate", source)
         self.assertIn("X-Rover-Signature", source)
         self.assertIn("PairingHandoff", source)
+        self.assertIn("CompanionEndpoint", source)
+        self.assertIn("TLSFingerprint", source)
 
     def test_offline_demo_is_explicit_and_connection_free(self):
         source = (ROOT / "RoverOpsStore" / "PairedCompanionClient.swift").read_text()
