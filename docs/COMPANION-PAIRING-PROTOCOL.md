@@ -9,8 +9,8 @@ LAN unchanged.
 
 - The Companion binds its paired-client listener only after an operator enables
   remote Companion access locally.
-- Remote traffic uses TLS 1.3 or later. A client pins the Companion's public
-  key fingerprint during pairing and rejects a changed identity.
+- Remote traffic uses TLS 1.3 or later. A client pins the Companion's
+  certificate fingerprint during pairing and rejects a changed identity.
 - Pairing needs a short-lived, single-use code displayed by the local Companion
   operator. Discovery alone never authenticates a client.
 - Each successful pairing creates one device identity with explicit scopes.
@@ -44,8 +44,9 @@ approval at both client and station, and safety review.
    client display name, public key, creation time, and `readiness.read` scope.
 4. The client stores only its private device key and pinned station identity in
    its sandboxed Keychain/container.
-5. Every later request is mutually authenticated and authorization is checked
-   against the station's local pairing record.
+5. Every later request is authenticated with the paired client's Ed25519 key,
+   a timestamp, and a single-use nonce; authorization is checked against the
+   station's local pairing record.
 
 ## Failure behavior
 

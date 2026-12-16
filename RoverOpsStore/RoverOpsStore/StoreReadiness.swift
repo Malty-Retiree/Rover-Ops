@@ -8,14 +8,20 @@ struct StoreCompanionState: Equatable {
 
 struct StoreReadinessView: View {
     let model: StoreCompanionState
+    @StateObject private var client = PairedCompanionClient()
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             VStack(alignment: .leading, spacing: 8) { Text("Rover Ops").font(.largeTitle.weight(.semibold)); Text("Companion readiness").font(.title3).foregroundStyle(.secondary) }
             Divider()
             Grid(alignment: .leading, horizontalSpacing: 28, verticalSpacing: 16) { row("Station", model.stationName); row("Connection", model.connection); row("Profile", model.profile); row("Platform", model.platform); row("Status", model.readiness) }
+            TextField("Companion URL", text: $client.endpoint).textFieldStyle(.roundedBorder)
+            TextField("TLS fingerprint", text: $client.fingerprint).textFieldStyle(.roundedBorder)
+            TextField("Pairing ID:code", text: $client.code).textFieldStyle(.roundedBorder)
+            if let state = client.state { Text("Paired state: \(state.onboarding.state) · \(state.platform.prettyName) · \(state.platform.architecture)").font(.callout) }
             Spacer()
             Label(model.safetyNote, systemImage: "shield.lefthalf.filled").font(.callout).foregroundStyle(.secondary)
-            HStack { Spacer(); Button("Pair with Companion") {}.disabled(true).help("Pairing becomes available after the Linux Companion pairing service is implemented.") }
+            HStack { Spacer(); Button("Pair with Companion") { client.enroll() }.disabled(client.busy); Button("Refresh") { Task { await client.refresh() } }.disabled(client.busy) }
+            Text(client.message).font(.caption).foregroundStyle(.secondary)
         }.padding(32).accessibilityElement(children: .contain)
     }
     @ViewBuilder private func row(_ label: String, _ value: String) -> some View { GridRow { Text(label).foregroundStyle(.secondary); Text(value) } }
