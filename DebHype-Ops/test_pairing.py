@@ -23,6 +23,7 @@ class PairingTests(unittest.TestCase):
     def test_begin_is_short_lived_and_does_not_enable_transport(self):
         first = self.store.begin("Demo Mac")
         self.assertEqual(READINESS_SCOPE, first["scope"])
+        self.assertEqual(first["pairing_id"] + ":" + first["code"], first["handoff"])
         self.assertEqual("not_enabled", first["station"]["transport"])
         self.assertEqual(1300.0, first["expires_at"])
         self.assertTrue(first["station"]["fingerprint"].startswith("SHA256:"))

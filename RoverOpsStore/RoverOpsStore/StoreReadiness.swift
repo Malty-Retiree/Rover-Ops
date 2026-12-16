@@ -17,12 +17,12 @@ struct StoreReadinessView: View {
             TextField("Companion URL", text: $client.endpoint).textFieldStyle(.roundedBorder)
             TextField("TLS fingerprint", text: $client.fingerprint).textFieldStyle(.roundedBorder)
             TextField("Pairing ID:code", text: $client.code).textFieldStyle(.roundedBorder)
-            if let state = client.state { Text("Paired state: \(state.onboarding.state) · \(state.platform.prettyName) · \(state.platform.architecture)").font(.callout) }
+            if let state = client.state { Text("Companion state: \(state.onboarding.state) · \(state.platform.prettyName) · \(state.platform.architecture)").font(.callout) }
             Spacer()
             Label(model.safetyNote, systemImage: "shield.lefthalf.filled").font(.callout).foregroundStyle(.secondary)
-            HStack { Spacer(); Button("Pair with Companion") { client.enroll() }.disabled(client.busy); Button("Refresh") { Task { await client.refresh() } }.disabled(client.busy) }
+            HStack { Button("Use offline demonstration") { client.useOfflineDemo() }.disabled(client.busy); Spacer(); Button("Pair with Companion") { client.enroll() }.disabled(client.busy); Button("Refresh") { Task { await client.refresh() } }.disabled(client.busy) }
             Text(client.message).font(.caption).foregroundStyle(.secondary)
-        }.padding(32).accessibilityElement(children: .contain)
+        }.padding(32).accessibilityElement(children: .contain).task { client.useOfflineDemo() }
     }
     @ViewBuilder private func row(_ label: String, _ value: String) -> some View { GridRow { Text(label).foregroundStyle(.secondary); Text(value) } }
 }

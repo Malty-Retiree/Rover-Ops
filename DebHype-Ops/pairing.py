@@ -105,7 +105,7 @@ class PairingStore:
         code_hash = hmac.new(record["station_secret"].encode(), (pairing_id + ":" + code).encode(), hashlib.sha256).hexdigest()
         record["pending"].append({"id": pairing_id, "client_name": name, "code_hash": code_hash, "expires_at": expires_at})
         self._write(record)
-        return {"pairing_id": pairing_id, "code": code, "expires_at": expires_at, "station": {"fingerprint": self._fingerprint(record["station_secret"]), "transport": "not_enabled"}, "scope": READINESS_SCOPE}
+        return {"pairing_id": pairing_id, "code": code, "handoff": pairing_id + ":" + code, "expires_at": expires_at, "station": {"fingerprint": self._fingerprint(record["station_secret"]), "transport": "not_enabled"}, "scope": READINESS_SCOPE}
 
     def complete(self, pairing_id, code, client_name, client_public_key):
         if not isinstance(pairing_id, str) or not isinstance(code, str):

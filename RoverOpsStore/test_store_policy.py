@@ -1,0 +1,40 @@
+from pathlib import Path
+import unittest
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+class StorePolicyTests(unittest.TestCase):
+    def test_store_target_has_minimal_sandbox_entitlements(self):
+        entitlements = (ROOT / "RoverOpsStore" / "RoverOpsStore.entitlements").read_text()
+        self.assertIn("com.apple.security.app-sandbox", entitlements)
+        self.assertIn("com.apple.security.network.client", entitlements)
+        self.assertNotIn("network.server", entitlements)
+
+    def test_store_metadata_has_no_broad_transport_bypass(self):
+        info = (ROOT / "RoverOpsStore" / "Info.plist").read_text()
+        self.assertNotIn("NSAllowsArbitraryLoads", info)
+        self.assertIn("NSLocalNetworkUsageDescription", info)
+
+    def test_store_sources_do_not_embed_legacy_transport_or_rtabmap(self):
+        sources = "\n".join(path.read_text() for path in (ROOT / "RoverOpsStore").glob("*.swift"))
+        for forbidden in ("/usr/bin/ssh", "SSH_ASKPASS", "Process(", "RTABMap.app", "RTAB-Map"):
+            self.assertNotIn(forbidden, sources)
+
+    def test_store_client_uses_pinned_pairing_boundary(self):
+        source = (ROOT / "RoverOpsStore" / "PairedCompanionClient.swift").read_text()
+        self.assertIn("PinnedTrustDelegate", source)
+        self.assertIn("X-Rover-Signature", source)
+        self.assertIn("PairingHandoff", source)
+
+    def test_offline_demo_is_explicit_and_connection_free(self):
+        source = (ROOT / "RoverOpsStore" / "PairedCompanionClient.swift").read_text()
+        guide = (ROOT / "APP_REVIEW_DEMO.md").read_text()
+        self.assertIn("Offline demo active", source)
+        self.assertIn("if demoMode { useOfflineDemo(); return }", source)
+        self.assertIn("does not require a Linux Companion", guide)
+
+
+if __name__ == "__main__":
+    unittest.main()

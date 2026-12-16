@@ -28,8 +28,15 @@ private final class PinnedTrustDelegate: NSObject, URLSessionDelegate {
     @Published var state: PairedReadiness?
     @Published var message = "Pair with a Linux Companion to view read-only readiness."
     @Published var busy = false
+    @Published var demoMode = true
     private let keyService = "com.andrewtucker.roverops.store.pairing"
     private var deviceID: String? { UserDefaults.standard.string(forKey: "pairedCompanionDeviceID") }
+
+    func useOfflineDemo() {
+        demoMode = true
+        state = PairedReadiness.demo
+        message = "Offline demo active. No Companion or rover connection is attempted."
+    }
 
     private func key() throws -> Curve25519.Signing.PrivateKey {
         let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: keyService, kSecReturnData as String: true]
@@ -44,19 +51,24 @@ private final class PinnedTrustDelegate: NSObject, URLSessionDelegate {
     private func session() -> URLSession { URLSession(configuration: .ephemeral, delegate: PinnedTrustDelegate(fingerprint: fingerprint), delegateQueue: nil) }
 
     func enroll() {
+        demoMode = false
         busy = true; message = "Pairing with Companion…"
         Task { defer { busy = false }; do {
             let key = try key()
-            // The local Companion UI supplies the pairing identifier and code together as `id:code`.
-            let components = code.split(separator: ":", maxSplits: 1).map(String.init); guard components.count == 2 else { throw NSError(domain: "RoverOps", code: 2) }
-            let enrolledBody = try JSONSerialization.data(withJSONObject: ["pairing_id": components[0], "code": components[1], "client_name": Host.current().localizedName ?? "Rover Ops", "client_public_key": key.publicKey.rawRepresentation.base64EncodedString().replacingOccurrences(of: "=", with: "")])
+            let handoff = try PairingHandoff(code)
+            let enrolledBody = try JSONSerialization.data(withJSONObject: ["pairing_id": handoff.pairingID, "code": handoff.code, "client_name": Host.current().localizedName ?? "Rover Ops", "client_public_key": key.publicKey.rawRepresentation.base64EncodedString().replacingOccurrences(of: "=", with: "")])
             let (data, response) = try await session().data(for: request("api/v1/paired/enroll", method: "POST", body: enrolledBody)); guard (response as? HTTPURLResponse)?.statusCode == 200, let object = try JSONSerialization.jsonObject(with: data) as? [String: Any], let device = object["device"] as? [String: Any], let id = device["id"] as? String else { throw URLError(.userAuthenticationRequired) }
             UserDefaults.standard.set(id, forKey: "pairedCompanionDeviceID"); message = "Paired. Loading read-only readiness…"; await refresh()
         } catch { message = "Pairing was refused. Confirm the station address, certificate fingerprint, and one-time code." } }
     }
     func refresh() async {
+        if demoMode { useOfflineDemo(); return }
         busy = true; defer { busy = false }; do {
             guard let id = deviceID else { throw URLError(.userAuthenticationRequired) }; let key = try key(); let timestamp = Int(Date().timeIntervalSince1970); var bytes = [UInt8](repeating: 0, count: 16); guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else { throw URLError(.cannotCreateFile) }; let nonce = Data(bytes).base64EncodedString().replacingOccurrences(of: "=", with: ""); let path = "/api/v1/paired/readiness"; let digest = Data(SHA256.hash(data: Data())).map { String(format: "%02x", $0) }.joined(); let canonical = "\(timestamp)\n\(nonce)\nGET\n\(path)\n\(digest)"; var request = try request("api/v1/paired/readiness"); request.setValue(id, forHTTPHeaderField: "X-Rover-Device"); request.setValue(String(timestamp), forHTTPHeaderField: "X-Rover-Timestamp"); request.setValue(nonce, forHTTPHeaderField: "X-Rover-Nonce"); request.setValue(try key.signature(for: Data(canonical.utf8)).base64EncodedString().replacingOccurrences(of: "=", with: ""), forHTTPHeaderField: "X-Rover-Signature"); let (data, response) = try await session().data(for: request); guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.userAuthenticationRequired) }; state = try JSONDecoder().decode(PairedReadiness.self, from: data); message = "Read-only Companion readiness refreshed."
         } catch { state = nil; message = "Paired Companion unavailable or refused the request." }
     }
+}
+
+extension PairedReadiness {
+    static let demo = PairedReadiness(onboarding: .init(state: "demo_ready"), platform: .init(prettyName: "Offline demo station", architecture: "ARM64 reference"), readOnly: true)
 }
