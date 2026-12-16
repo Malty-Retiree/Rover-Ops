@@ -46,9 +46,9 @@ private final class PinnedTrustDelegate: NSObject, URLSessionDelegate {
         guard SecItemAdd(add as CFDictionary, nil) == errSecSuccess else { throw NSError(domain: "RoverOps", code: 1) }
         return key
     }
-    private func base() throws -> URL { guard let url = URL(string: endpoint), url.scheme == "https", !fingerprint.isEmpty else { throw URLError(.badURL) }; return url }
+    private func base() throws -> URL { try CompanionEndpoint(endpoint).url }
     private func request(_ path: String, method: String = "GET", body: Data = Data()) throws -> URLRequest { var request = URLRequest(url: try base().appendingPathComponent(path)); request.httpMethod = method; request.httpBody = body; request.setValue("application/json", forHTTPHeaderField: "Content-Type"); return request }
-    private func session() -> URLSession { URLSession(configuration: .ephemeral, delegate: PinnedTrustDelegate(fingerprint: fingerprint), delegateQueue: nil) }
+    private func session() throws -> URLSession { URLSession(configuration: .ephemeral, delegate: PinnedTrustDelegate(fingerprint: try TLSFingerprint(fingerprint).value), delegateQueue: nil) }
 
     func enroll() {
         demoMode = false
