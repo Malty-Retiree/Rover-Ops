@@ -17,6 +17,14 @@ class StorePolicyTests(unittest.TestCase):
         self.assertNotIn("NSAllowsArbitraryLoads", info)
         self.assertIn("NSLocalNetworkUsageDescription", info)
 
+    def test_store_target_has_a_compiled_app_icon_catalog(self):
+        project = (ROOT / "RoverOpsStore.xcodeproj" / "project.pbxproj").read_text()
+        icon_set = ROOT / "RoverOpsStore" / "Assets.xcassets" / "AppIcon.appiconset"
+        self.assertIn("ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon", project)
+        self.assertIn("Assets.xcassets in Resources", project)
+        self.assertTrue((icon_set / "Contents.json").is_file())
+        self.assertTrue((icon_set / "RoverOpsIcon-1024.png").is_file())
+
     def test_store_sources_do_not_embed_legacy_transport_or_rtabmap(self):
         sources = "\n".join(path.read_text() for path in (ROOT / "RoverOpsStore").glob("*.swift"))
         for forbidden in ("/usr/bin/ssh", "SSH_ASKPASS", "Process(", "RTABMap.app", "RTAB-Map"):

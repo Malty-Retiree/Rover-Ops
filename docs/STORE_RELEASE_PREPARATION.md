@@ -50,3 +50,29 @@ offline demonstration must also be exercised according to
 
 Signing certificates, provisioning profiles, Apple credentials, and App Store
 Connect submission stay outside this repository.
+
+## App Store Connect handoff
+
+Before submitting the first macOS version, the account holder completes these
+items in App Store Connect:
+
+1. Create the macOS app record with the registered bundle identifier and a
+   truthful Utilities category.  The product is a robotics utility, not a
+   social application.
+2. Supply a public privacy-policy URL.  The first release should state that
+   the Store client has no account, analytics, advertising, social feed, or
+   user-generated-content service, and that optional local pairing uses an
+   operator-selected Companion address.
+3. Answer age-rating and data-collection questions truthfully based on the
+   submitted binary.  Do not collect age or identity data for this app unless
+   a future feature genuinely requires it.
+4. Upload at least one opaque PNG or JPEG Mac screenshot at a supported 16:10
+   size: 1280x800, 1440x900, 2560x1600, or 2880x1800.  Show the actual
+   readiness interface or its offline demonstration, not a marketing mockup.
+5. In App Review notes, state that the app uses an operator-enabled Linux
+   Companion only for paired, read-only readiness.  Provide the offline-demo
+   steps in `RoverOpsStore/APP_REVIEW_DEMO.md`, so review does not require
+   rover hardware, credentials, or a reachable station.
+6. Archive in Xcode with the App Store distribution option, validate in the
+   Organizer, and upload.  Development-signed archives are useful local
+   checkpoints but are not upload artifacts.
