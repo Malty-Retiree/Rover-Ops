@@ -15,7 +15,7 @@ private final class PinnedTrustDelegate: NSObject, URLSessionDelegate {
     func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
         guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
               let trust = challenge.protectionSpace.serverTrust,
-              let certificate = SecTrustGetCertificateAtIndex(trust, 0) else { completionHandler(.performDefaultHandling, nil); return }
+              let certificate = (SecTrustCopyCertificateChain(trust) as? [SecCertificate])?.first else { completionHandler(.performDefaultHandling, nil); return }
         let actual = "SHA256:" + Data(SHA256.hash(data: SecCertificateCopyData(certificate) as Data)).base64EncodedString().replacingOccurrences(of: "=", with: "")
         completionHandler(actual == fingerprint ? .useCredential : .cancelAuthenticationChallenge, actual == fingerprint ? URLCredential(trust: trust) : nil)
     }
