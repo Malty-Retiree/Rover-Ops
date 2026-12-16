@@ -30,6 +30,24 @@ The preflight tool only reads local information (and, when asked, performs one
 read-only SSH identity check). It does not start mapping, arm a guard, or send
 a wheel command.
 
+## Field-verified reference platform
+
+The first recorded ARM64 station reference is a **FriendlyElec NanoPC-T4**
+(RK3399). On 2026-12-15, Rover Ops verified the following platform facts by a
+read-only SSH inventory command:
+
+| Item | Recorded value |
+| --- | --- |
+| Architecture | `aarch64` |
+| Image | Armbian `26.11.0-trunk.164` (Debian Trixie user space) |
+| Kernel | `6.18.67-current-rockchip64` |
+
+This confirms the portable-core target works on real NanoPC-T4 hardware. The
+host name, account, and network address are intentionally not published. The
+recorded image is a trunk build, so it is evidence for compatibility rather
+than a recommendation to deploy trunk images broadly; release selection and
+board support status must still be checked for each deployment.
+
 ## References
 
 - Armbian's [Board Support Rules](https://docs.armbian.com/User-Guide_Board-Support-Rules/)
