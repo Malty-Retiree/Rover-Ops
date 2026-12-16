@@ -13,7 +13,8 @@ Rover Ops brings the factory web page, ROS launch terminals, camera views, and m
 - An explicit, bounded control lease: new connections begin disarmed; controller stop, stale input, link loss, sensor faults, and mode changes remove drive authority.
 - A map-first workflow: start stationary, drive manually, then stop and save a verified map database.
 - A portable station setting for the rover address. After the vendor AP setup joins the rover to a network, enter its new address once under **Tools & sensors → Connect a new rover**.
-- macOS Rover Ops for native map review and Linux/DebHype Rover Ops for an always-ready operations station.
+- A future sandboxed macOS/iPadOS Rover Ops client paired to a Linux Companion
+  station; rover-specific transport remains on Linux.
 - A read-only macOS **Rover identity & readiness** panel can display the
   Companion station's selected profile and compatibility evidence. It does not
   add a Mac control path or change rover authority.
@@ -56,6 +57,10 @@ and read-only onboarding progress. It remains bound to `127.0.0.1`; it is not a
 LAN/mobile control service. Profiles are descriptive only and cannot arm,
 deploy, or broaden control authority. See
 [`DebHype-Ops/openapi-v1.yaml`](DebHype-Ops/openapi-v1.yaml) for the contract.
+
+The App Store delivery path is a distinct paired-client architecture, not an
+exception to the localhost rule. See [Store-client architecture](docs/STORE-CLIENT-ARCHITECTURE.md)
+and the [Companion pairing protocol](docs/COMPANION-PAIRING-PROTOCOL.md).
 
 ## Current release
 
