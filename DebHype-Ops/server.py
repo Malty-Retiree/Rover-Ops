@@ -6,6 +6,7 @@ from audio_service import AudioService
 from joystick_service import JoystickService
 from manual_link import ManualLink
 from onboarding import Onboarding, connection_plan
+from pairing import PairingStore
 from probe import assess
 from profiles import all_profiles, get_profile, public_profile
 from settings import camera_url, load_config, save_connection, ssh_options, target
@@ -17,6 +18,7 @@ os.umask(0o077)
 DATA=Path(os.environ.get('ROVER_OPS_STATE_DIR',str(Path.home()/'.local/state/rover-ops'))).expanduser();DATA.mkdir(parents=True,exist_ok=True)
 SPOOL=DATA/'sounds';SPOOL.mkdir(exist_ok=True)
 onboarding=Onboarding(DATA/'onboarding.json')
+pairings=PairingStore(DATA/'pairings.json')
 STOP=threading.Event();TOKEN=secrets.token_urlsafe(32)
 joystick=JoystickService(STOP)
 manual=ManualLink(STOP,joystick)
@@ -113,6 +115,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/api/v1/profiles':self.reply({'profiles':[public_profile(profile) for profile in all_profiles()]});return
         if self.path=='/api/v1/onboarding':self.reply(onboarding_status());return
         if self.path=='/api/v1/onboarding/plan':self.reply(onboarding_plan());return
+        if self.path=='/api/v1/pairings':self.reply({'station':pairings.station(),'devices':pairings.devices()});return
         if self.path not in ('/','/app.js','/style.css','/companion.html','/companion.js'):self.send_error(404);return
         file='index.html' if self.path=='/' else self.path[1:]
         payload=(ROOT/file).read_bytes().replace(b'__CSRF_TOKEN__',TOKEN.encode())
@@ -122,12 +125,21 @@ class Handler(BaseHTTPRequestHandler):
         global config
         if not self.authorized() or self.headers.get('X-CSRF-Token')!=TOKEN:self.send_error(403);return
         if self.headers.get('Origin')!='http://'+self.headers.get('Host'):self.send_error(403);return
-        if self.path not in ('/api/send','/api/manual','/api/robot','/api/station','/api/v1/onboarding','/api/v1/probe'):self.send_error(404);return
+        if self.path not in ('/api/send','/api/manual','/api/robot','/api/station','/api/v1/onboarding','/api/v1/probe','/api/v1/pairings'):self.send_error(404);return
         try:
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=4096:raise ValueError('Invalid request size')
             if self.headers.get_content_type()!='application/json':raise ValueError('JSON required')
             request=json.loads(self.rfile.read(n))
+            if self.path=='/api/v1/pairings':
+                action=request.get('action')
+                if action=='begin' and set(request)=={'action','client_name'}:
+                    self.reply(pairings.begin(request['client_name']));return
+                if action=='complete' and set(request)=={'action','pairing_id','code','client_name','client_public_key'}:
+                    self.reply(pairings.complete(request['pairing_id'],request['code'],request['client_name'],request['client_public_key']));return
+                if action=='revoke' and set(request)=={'action','device_id'}:
+                    self.reply(pairings.revoke(request['device_id']));return
+                raise ValueError('Invalid local pairing request')
             if self.path=='/api/v1/probe':
                 if request != {'action':'inspect'}:raise ValueError('Invalid read-only inspection request')
                 flow=onboarding.read()

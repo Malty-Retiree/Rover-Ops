@@ -48,6 +48,22 @@ paths:
         '200': {description: Updated onboarding state}
         '400': {description: Invalid request or unsafe transition}
         '403': {description: Local origin or CSRF check failed}
+  /api/v1/pairings:
+    get:
+      summary: Read local station pairing identity and paired-client summaries
+      responses:
+        '200': {description: Local pairing state; remote transport remains disabled}
+    post:
+      summary: Locally begin, complete, or revoke a future paired-client identity
+      description: This endpoint is localhost-only. It does not enable a LAN listener or rover control.
+      parameters:
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: Pairing record changed locally}
+        '400': {description: Invalid, expired, or reused pairing request}
   /api/v1/probe:
     post:
       summary: Collect a read-only rover inventory and assess it against the selected profile
