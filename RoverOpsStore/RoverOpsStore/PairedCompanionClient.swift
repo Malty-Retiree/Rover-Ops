@@ -17,7 +17,14 @@ private final class PinnedTrustDelegate: NSObject, URLSessionDelegate {
               let trust = challenge.protectionSpace.serverTrust,
               let certificate = (SecTrustCopyCertificateChain(trust) as? [SecCertificate])?.first else { completionHandler(.performDefaultHandling, nil); return }
         let actual = "SHA256:" + Data(SHA256.hash(data: SecCertificateCopyData(certificate) as Data)).base64EncodedString().replacingOccurrences(of: "=", with: "")
-        completionHandler(actual == fingerprint ? .useCredential : .cancelAuthenticationChallenge, actual == fingerprint ? URLCredential(trust: trust) : nil)
+        guard actual == fingerprint else { completionHandler(.cancelAuthenticationChallenge, nil); return }
+        // The Linux Companion has an operator-created self-signed identity.
+        // Trust only this exact pinned certificate, then retain normal hostname
+        // and validity checks before accepting the TLS session.
+        SecTrustSetAnchorCertificates(trust, [certificate] as CFArray)
+        SecTrustSetAnchorCertificatesOnly(trust, true)
+        guard SecTrustEvaluateWithError(trust, nil) else { completionHandler(.cancelAuthenticationChallenge, nil); return }
+        completionHandler(.useCredential, URLCredential(trust: trust))
     }
 }
 
@@ -59,7 +66,18 @@ private final class PinnedTrustDelegate: NSObject, URLSessionDelegate {
             let enrolledBody = try JSONSerialization.data(withJSONObject: ["pairing_id": handoff.pairingID, "code": handoff.code, "client_name": Host.current().localizedName ?? "Rover Ops", "client_public_key": key.publicKey.rawRepresentation.base64EncodedString().replacingOccurrences(of: "=", with: "")])
             let (data, response) = try await session().data(for: request("api/v1/paired/enroll", method: "POST", body: enrolledBody)); guard (response as? HTTPURLResponse)?.statusCode == 200, let object = try JSONSerialization.jsonObject(with: data) as? [String: Any], let device = object["device"] as? [String: Any], let id = device["id"] as? String else { throw URLError(.userAuthenticationRequired) }
             UserDefaults.standard.set(id, forKey: "pairedCompanionDeviceID"); message = "Paired. Loading read-only readiness…"; await refresh()
-        } catch { message = "Pairing was refused. Confirm the station address, certificate fingerprint, and one-time code." } }
+        } catch let error as PairingError {
+            message = error.errorDescription ?? "Check the Companion pairing details and try again."
+        } catch let error as URLError {
+            switch error.code {
+            case .cancelled, .secureConnectionFailed, .serverCertificateUntrusted:
+                message = "The Companion certificate was refused. Verify its SHA-256 fingerprint and station address."
+            default:
+                message = "The Companion could not be reached. Confirm it is running and reachable on the local network."
+            }
+        } catch {
+            message = "Pairing was refused by the Companion. Generate a fresh one-time code and try again."
+        } }
     }
     func refresh() async {
         if demoMode { useOfflineDemo(); return }

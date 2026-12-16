@@ -37,8 +37,21 @@ def ensure_identity(state_directory, host="localhost"):
     now = datetime.datetime.now(datetime.timezone.utc)
     certificate = (x509.CertificateBuilder().subject_name(subject).issuer_name(subject).public_key(key.public_key())
                    .serial_number(x509.random_serial_number()).not_valid_before(now - datetime.timedelta(minutes=5))
-                   .not_valid_after(now + datetime.timedelta(days=3650))
+                   # Keep the local TLS identity inside modern platform
+                   # certificate-validity limits so pinned clients can apply
+                   # their normal TLS policy rather than bypassing it.
+                   .not_valid_after(now + datetime.timedelta(days=397))
                    .add_extension(x509.SubjectAlternativeName(names), critical=False)
+                   # A paired station is a locally pinned trust anchor. macOS
+                   # requires constraints and key usage before it evaluates a
+                   # self-signed certificate as that anchor.
+                   .add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)
+                   .add_extension(x509.KeyUsage(digital_signature=True, content_commitment=False,
+                                                key_encipherment=True, data_encipherment=False,
+                                                key_agreement=False, key_cert_sign=True,
+                                                crl_sign=True, encipher_only=False,
+                                                decipher_only=False), critical=True)
+                   .add_extension(x509.ExtendedKeyUsage([x509.oid.ExtendedKeyUsageOID.SERVER_AUTH]), critical=False)
                    .sign(key, hashes.SHA256()))
     key_path.write_bytes(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
     cert_path.write_bytes(certificate.public_bytes(serialization.Encoding.PEM))
